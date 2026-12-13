@@ -62,10 +62,12 @@ to use. This covers generating, iterating on and discarding images for this site
 spending money elsewhere. The VidLab key lives in the owner's environment or VidLab setup; never write it
 into this repo.
 
-- **Imagined is not real:** a generated picture is "imagined" (an illustration, a mood or a lifestyle
-  scene), never shown as a photo of a real product, prototype or customer. Label product pictures that
-  are not renders of the real geometry or real photos, and check each one against the product's `spec.md`
-  in the private repo (shapes, counts, materials, finish) before it goes on a page.
+- **No captions on mood art (owner, 2026-12-12):** scenes, backgrounds and lifestyle pictures carry no
+  "imagined" or "AI" label; the owner decided the site does not owe visitors one. The one line that
+  stays: a picture standing in for a specific product (a product page, a listing, a "this is what you
+  get" picture) must be the real product or an accurate render of the real geometry, checked against the
+  product's `spec.md` in the private repo (shapes, counts, materials, finish). Generated art never
+  stands in for a product we sell.
 - **Prefer the real thing for products:** use the private repo's accurate renders and prototype photos
   first; use VidLab for atmosphere (Southern gardens, the BBQ, the garage) and for hero and background art.
 - **No fake origin cues:** generated images must not carry flags, "Made in USA" text or other origin

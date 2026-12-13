@@ -17,8 +17,8 @@ the grill and the garage. Details and the origin-wording rules are in `CLAUDE.md
 
 ## Images
 
-Images are the private repo's accurate renders and photos, plus imagined pictures made with VidLab
-(labelled as imagined). Shipped images live in `img/` with provenance in `img/CREDITS.md`. See `CLAUDE.md`.
+Images are the private repo's accurate renders and photos, plus generated mood pictures made with
+VidLab (never used in place of a real product). Shipped images live in `img/` with provenance in `img/CREDITS.md`. See `CLAUDE.md`.
 
 ## Layout
 

@@ -1,8 +1,8 @@
 # Image credits
 
-All four pictures are imagined scenes, not photographs of real products, places or people. They were
-generated with VidLab (Nano Banana Pro, 2K, 2026-12-12) and resized to WebP. Each is captioned "Imagined
-scene" on the page. Keep that label on any generated picture that is not a render of real geometry.
+All four pictures are generated scenes (mood art), not photographs of real products, places or people. They
+were made with VidLab (Nano Banana Pro, 2K, 2026-12-12) and resized to WebP. They carry no caption on the
+page by the owner's decision; they must never stand in for a specific product we sell (see `CLAUDE.md`).
 
 Shared style suffix: "Photorealistic, natural film look, warm late-afternoon golden hour light in the
 American South (south Georgia / north Florida), spanish moss and live oaks, humid soft haze. No text, no
