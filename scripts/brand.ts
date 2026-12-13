@@ -1,16 +1,11 @@
-// The favicon and the other icons, drawn from one SVG (a slab-serif H with a gold crossbar, the
-// shape of the headline type) so they never drift apart. Output goes to the site root.
+// The favicon and the other icons, rendered from the logo kit's small mark (assets/brand/icon.svg) so
+// they never drift apart from the logo. Output goes to the site root.
 import { Resvg } from '@resvg/resvg-js';
 
-const NIGHT = '#0d1f21', CREAM = '#f1e3cf', GOLD = '#e9b65a';
+import { readFileSync, existsSync } from 'node:fs';
 
-function mark(radius: number): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="${radius}" fill="${NIGHT}"/>`
-    + `<g fill="${CREAM}"><rect x="15" y="15" width="9" height="34"/><rect x="40" y="15" width="9" height="34"/>`
-    + `<rect x="10" y="13" width="19" height="5"/><rect x="10" y="46" width="19" height="5"/>`
-    + `<rect x="35" y="13" width="19" height="5"/><rect x="35" y="46" width="19" height="5"/></g>`
-    + `<rect x="22" y="28" width="20" height="7" fill="${GOLD}"/></svg>`;
-}
+const ROOT = new URL('..', import.meta.url).pathname;
+const brand = (f: string) => readFileSync(ROOT + 'assets/brand/' + f, 'utf8');
 
 const png = (svg: string, size: number) => new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().asPng();
 
@@ -31,7 +26,10 @@ function ico(sizes: number[], svg: string): Buffer {
 }
 
 export function brandFiles(name: string, themeColor: string): Record<string, Buffer | string> {
-  const rounded = mark(12), square = mark(0);
+  // icon.svg: the small mark on its rounded night square (favicon.svg, the .ico, the 192 and 512
+  // icons). icon-square.svg: the same, full bleed, for the apple-touch-icon.
+  const rounded = brand('icon.svg');
+  const square = existsSync(ROOT + 'assets/brand/icon-square.svg') ? brand('icon-square.svg') : rounded;
   return {
     'favicon.svg': rounded,
     'favicon.ico': ico([16, 32, 48], rounded),

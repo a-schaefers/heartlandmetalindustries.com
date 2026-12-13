@@ -190,6 +190,16 @@ pre-approved these additions: no asking, but every change goes through a branch,
 committed. The never-publish list above still binds (prices, costs, suppliers, demand, CAD, placeholders,
 unsupported claims). State between passes: `~/.cache/heartland-site-watch/last-sha`.
 
+## The logo (owner chose Porch-light Oak, 2026-12-12)
+
+- Header: `static/logo/lockup-horizontal.svg` (mark and name, outlined type, for the dark background); footer and
+  link-preview cards: `static/logo/mark.svg`. Icons (favicon.svg/.ico, apple-touch-icon, 192/512, manifest) are
+  rendered by `scripts/brand.ts` from `assets/brand/icon.svg` (the small mark on its rounded night square) and
+  `assets/brand/icon-square.svg` (full bleed, for iOS). To change the logo, replace those files (keep the file
+  names); the build, the header's width and the card hashes follow. Not trademark-cleared.
+- The kit (concepts, board, logs) is outside the repo; the first-round oak is a stand-in until the hand-redrawn
+  final kit replaces it.
+
 ## Hosting (read before merging or deploying)
 
 - GitHub repo: `a-schaefers/heartlandmetalindustries.com` (public). Cloudflare holds the zone.
