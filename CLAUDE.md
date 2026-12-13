@@ -42,8 +42,7 @@ there.
 
 ## Layout
 
-`content/` is what the site says. `index.org` holds the views tagged `:view:` (Home, About, Contact,
-Privacy and terms), each a heading with `:CUSTOM_ID:` (its address), `:DESCRIPTION:` and `:IMAGE:` (a
+`content/` is what the site says. `index.org` holds the views tagged `:view:` (Home, About, Contact), each a heading with `:CUSTOM_ID:` (its address), `:DESCRIPTION:` and `:IMAGE:` (a
 picture id, for its link preview) properties. `products.org` is the Products index and its three lanes
 (level-1 headings with `:SLUG:`, `:TAGLINE:`, `:INTRO:`, `:PIC:`, `:PIC_ALT:`, `:DESCRIPTION:`), and
 `products/<lane>/<slug>.org` is one design or idea (keywords below). `blog.org` and `blog/` are the blog.
@@ -55,9 +54,10 @@ neither is committed. Paths in Org files are the site's addresses (`blog/photo.j
 
 The routes: `/` (home), `/products/`, `/products/<garden|grill|garage>/`, `/products/<lane>/<slug>/` (a
 design's own page; an idea has none), `/blog/`, `/blog/2/`, `/blog/<slug>/`, `/about/`, `/contact/`,
-`/privacy/` ("Privacy and terms", one short page), `/sitemap/` (listed by `src/app.ts`, plus
-`sitemap.xml` for crawlers), and `404.html`. The menu is Products, Blog, About, Contact; the footer adds
-the Sitemap and Privacy and terms links, the strip of dusk (`assets/img/strip-*`) across the bottom, and
+`/sitemap/` (listed by `src/app.ts`, plus
+`sitemap.xml` for crawlers), and `404.html`. The menu is Products, Blog, About, Contact; the footer repeats
+those links (the Sitemap page exists but is not linked there, by the owner's call, 2026-12-13; there is no
+privacy page, and `/privacy/` redirects home), the strip of dusk (`assets/img/strip-*`) across the bottom, and
 "© <year>" which `src/app.ts` keeps current (the build writes 2026 as the fallback).
 
 ## How the build works
@@ -70,7 +70,7 @@ and `sh scripts/dist.sh` (assembles `public/`). `make run` (`scripts/dev.ts`) se
 the site serves it (wrangler dev, so `_headers` and the 404 are real), rebuilds on save and reloads the
 open page; it always has the drafts.
 
-- The home, About, Contact and Privacy views are exported from `index.org`. The Products index, the lanes
+- The home, About and Contact views are exported from `index.org`. The Products index, the lanes
   and the designs are HTML `site.el` writes from `products.org` and `products/` (`site--product-views`),
   so they show with no script; the blog's listing, entries and the sitemap are drawn by `src/app.ts` from
   `#site-data`, as on adamschaefers.com.
@@ -129,7 +129,7 @@ active sentences, no hype or slogans, no filler. Say what a thing is made of, ho
   headings follow the same rule.
 - **Do not keep saying nothing is for sale (owner, 2026-12-12):** the work moves fast and the site talks about
   designs and products in progress. No "nothing is for sale", "not built yet" or "coming soon" in About,
-  Privacy and terms, the home page, lane intros, descriptions, kickers or cards (it also costs search
+  the home page, lane intros, descriptions, kickers or cards (it also costs search
   ranking). The honest status belongs only on a specific product's page (its `#+STATUS:` line and its
   stage chip), where it stays. Never claim a product is available, though.
 - **No blog posts unless asked (owner, 2026-12-12):** never write or seed a blog post, draft or otherwise, that

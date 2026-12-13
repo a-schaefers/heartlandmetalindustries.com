@@ -36,11 +36,11 @@ const out = arg('out', mkdtempSync(join(tmpdir(), 'lighthouse-')));
 const only = arg('only', '');
 const onlyForm = arg('form', '');
 
-// One page of each kind (the sitemap, a lane, a design, the blog list and a post, the legal page,
+// One page of each kind (the sitemap, a lane, a design, the blog list and a post,
 // the form, and the 404 page by its file (/404.html: Lighthouse refuses to score a page that answers
 // HTTP 404, and its robots tag is noindex by design, so its SEO score is not held to MIN).
 const PAGES = ['/', '/products/', '/products/garage/', '/products/garage/power-tool-wall-station/', '/products/garden/',
-  '/blog/', '/blog/2026-12-12-the-over-built-drill-bit-stand/', '/about/', '/contact/', '/privacy/', '/sitemap/', '/404.html'];
+  '/blog/', '/blog/2026-12-12-the-over-built-drill-bit-stand/', '/about/', '/contact/', '/sitemap/', '/404.html'];
 const pages = only ? only.split(',') : PAGES;
 const FORMS = ['mobile', 'desktop'].filter((f) => !onlyForm || f === onlyForm);
 const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'] as const;
