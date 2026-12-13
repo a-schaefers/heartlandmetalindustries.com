@@ -1200,9 +1200,9 @@ the title as the page's h1, so site.css's rules apply."
     (concat
      "<li class=\"entry flow-root border-t border-t-ridge py-8 [&_p]:m-0 [&_p]:mb-3 [&_p]:text-bone\">"
      (if thumb
-         (format "<a class=\"float-right mb-2 ml-6 w-32 narrow:w-24\" href=\"%s\" tabindex=\"-1\" aria-hidden=\"true\"><img class=\"block aspect-[4/5] w-full bg-mesa object-cover\" src=\"%s\"%s%s%s alt=\"\" loading=\"lazy\" decoding=\"async\"></a>"
+         (format "<a class=\"float-right mb-2 ml-6 w-44 narrow:w-32\" href=\"%s\" tabindex=\"-1\" aria-hidden=\"true\"><img class=\"block aspect-[3/2] h-auto w-full bg-mesa object-cover\" src=\"%s\"%s%s%s alt=\"\" loading=\"lazy\" decoding=\"async\"></a>"
                  href (site--attr (or (alist-get 'featuredSrc e) thumb))
-                 (if (alist-get 'featuredSrcset e) (format " srcset=\"%s\" sizes=\"8rem\"" (alist-get 'featuredSrcset e)) "")
+                 (if (alist-get 'featuredSrcset e) (format " srcset=\"%s\" sizes=\"11rem\"" (alist-get 'featuredSrcset e)) "")
                  (if (alist-get 'featuredWidth e) (format " width=\"%d\"" (alist-get 'featuredWidth e)) "")
                  (if (alist-get 'featuredHeight e) (format " height=\"%d\"" (alist-get 'featuredHeight e)) "")) "")
      (site--dated e "text-[.875rem]")
