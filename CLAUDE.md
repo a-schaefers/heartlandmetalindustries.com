@@ -96,7 +96,8 @@ open page; it always has the drafts.
 - **A design or idea:** one file in `content/products/<lane>/`. Keywords: `#+TITLE`, `#+STAGE` (In design,
   Paused or Idea), `#+ORDER`, `#+SUMMARY` (the card), `#+DESCRIPTION` (the meta description), `#+PIC` and
   `#+PIC_ALT` (the concept picture), optionally `#+RENDER`, `#+RENDER_ALT`, `#+RENDER_NOTE` (an accurate
-  render of the real geometry, with its note), `#+STATUS`, `#+STORY` (a blog post's slug, linked as "Read
+  render of the real geometry, with its note), any number of `#+MORE: id|alt text` lines (more renders
+  and scenes, shown as a "More pictures" grid under the render), `#+STATUS`, `#+STORY` (a blog post's slug, linked as "Read
   the story"), `#+PAGE: no` (an idea has no page of its own). The body is the about text; a `* Facts`
   section of `- Label :: value` lines becomes the facts list. Put the pictures in `assets/img/`.
 - **A post:** `content/blog/YYYY-MM-DD-slug.org` with `#+TITLE`, `#+DESCRIPTION` (also its excerpt and the

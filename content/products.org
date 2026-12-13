@@ -12,8 +12,8 @@
 :PROPERTIES:
 :SLUG: garden
 :TAGLINE: Beds, trellises and porch pieces for the yard
-:INTRO: Things for the yard, the beds and the porch. These are ideas so far, and I would like to hear what you would use.
-:DESCRIPTION: Ideas for the yard: a trellis, a raised bed and a porch plant stand in steel.
+:INTRO: Things for the yard, the beds and the porch: a corner plant shelf, a raised bed and a trellis for a pot.
+:DESCRIPTION: For the yard and the porch: a corner plant shelf, a raised garden bed and a pot trellis.
 :PIC: garden
 :PIC_ALT: A green steel raised garden bed with a tall trellis of morning glories, a galvanized watering can and a basket of tomatoes on a brick path
 :END:
@@ -22,8 +22,8 @@
 :PROPERTIES:
 :SLUG: grill
 :TAGLINE: Racks and rests for the cookout
-:INTRO: Steel for the cookout: the smoker, the fire pit, the griddle and the tailgate. First, a caddy for the griddle's side shelf.
-:DESCRIPTION: Steel for the cookout, starting with a caddy that clamps to a flat-top griddle's side shelf.
+:INTRO: Steel for the cookout: the fire pit, the griddle and the tailgate. A stainless fire pit and two caddies for the griddle's side shelf so far.
+:DESCRIPTION: Steel for the cookout: a stainless octagon fire pit and caddies that clamp to a flat-top griddle's side shelf.
 :PIC: grill
 :PIC_ALT: A heavy steel grill with ribs and corn over glowing coals, a utensil rack, and mason jars of sweet tea on a picnic table under string lights
 :END:
@@ -33,7 +33,7 @@
 :SLUG: garage
 :TAGLINE: Stations and stands for the workbench and the wall
 :INTRO: This is where the first designs are. They are over-built on purpose.
-:DESCRIPTION: The first designs: two power tool wall stations and a stainless drill bit index stand, over-built on purpose.
+:DESCRIPTION: Two power tool wall stations, a stainless drill bit index stand and a shoe rack, over-built on purpose.
 :PIC: garage
 :PIC_ALT: A garage workshop in evening light: a wall-mounted steel tool station with drills and a drill bit stand over a wooden workbench
 :END:

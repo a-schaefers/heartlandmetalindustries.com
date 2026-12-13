@@ -8,6 +8,7 @@
 #+RENDER: render-griddle-caddy
 #+RENDER_ALT: Design render of the caddy: an open tub with two dividers hanging from a flat jaw on a shelf, a C-clamp at each end and a bar across the front
 #+RENDER_NOTE: Design render
+#+MORE: render-griddle-caddy-bottles|Design render of the caddy with three bottles in its three compartments
 #+STATUS: Pre-production concept. Not yet built, tested or available.
 
 The bottles and the spatulas at a flat-top griddle need somewhere to live that isn't the cooking surface. This caddy hangs off the side shelf: a flat jaw lies on top of the shelf, two ordinary C-clamps hold it down, and the tub hangs in front of the shelf edge.

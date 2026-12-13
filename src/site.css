@@ -261,6 +261,8 @@
   .render img, .render .post-zoom img { @apply block h-auto w-full rounded-[8px] bg-mesa; }
   .render figcaption { @apply mt-2 text-[.875rem] text-dust; }
   .render h2.group { @apply mt-12; }
+  .more-grid { @apply mb-8 grid gap-6 min-[48rem]:grid-cols-2; }
+  .more-grid figure { @apply max-w-none; }
   .product-status { @apply my-8 max-w-[44rem] rounded-[8px] border border-ridge bg-mesa px-5 py-4 font-semibold; border-left: 4px solid var(--accent); }
   .story, .cta { @apply my-4; }
 

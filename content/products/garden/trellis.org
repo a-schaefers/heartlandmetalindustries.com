@@ -1,0 +1,25 @@
+#+TITLE: Pot trellis
+#+STAGE: In design
+#+ORDER: 3
+#+SUMMARY: One piece of black aluminum lattice that pushes into a pot, with nothing to assemble.
+#+DESCRIPTION: A one-piece pot trellis in textured black aluminum: an arched fan of diamond lattice whose folded edges form its own stake. A pre-production concept.
+#+PIC: trellis
+#+PIC_ALT: An arched black lattice trellis standing in a terracotta pot with a young climbing plant, on a sunlit stone patio
+#+RENDER: render-trellis
+#+RENDER_ALT: Design render of the trellis: an arched fan of diamond openings standing in a pot on its own stake
+#+RENDER_NOTE: Design render
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+A trellis for a climbing plant in a pot. It is a single part: an arched fan of diamond lattice whose long edges fold back into one channel that works as the stake. Push it into the pot and it's done.
+
+It is made for pots 10 in across or larger.
+
+* Facts
+- Size :: 11 in wide and 30 in tall, about 24 in of it above the soil
+- Lattice :: 39 diamond openings in an arched fan
+- Stake :: The folded edges form one U-channel that goes 6 in into the pot
+- Material :: 0.063 in 5052 aluminum, laser cut, bent and deburred
+- Finish :: Textured black powder coat
+- Hardware :: None. One part, nothing to assemble
+- Weight :: About 1.2 lb, computed from the drawings
+- Planned origin :: Laser cut and bent in the USA. I'm confirming where the powder coating is done before I say more

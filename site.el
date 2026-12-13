@@ -546,6 +546,10 @@ tagged :noexport: are switched off; removing the tag switches one back on."
           (pic . ,(funcall k "PIC")) (alt . ,(or (funcall k "PIC_ALT") ""))
           (render . ,(funcall k "RENDER")) (render-alt . ,(or (funcall k "RENDER_ALT") ""))
           (render-note . ,(or (funcall k "RENDER_NOTE") ""))
+          ;; Any number of "#+MORE: id|alt text" lines: more renders and scenes, shown under the render.
+          (more . ,(org-element-map (org-element-parse-buffer) 'keyword
+                     (lambda (kw) (and (equal (org-element-property :key kw) "MORE")
+                                       (org-element-property :value kw)))))
           (status . ,(or (funcall k "STATUS") ""))
           (story . ,(funcall k "STORY"))
           (page . ,(not (member (funcall k "PAGE") '("no" "nil"))))
@@ -664,6 +668,16 @@ shows (the Products page's first card), which must not wait its turn behind the 
                                    (site--img (site--pic render (alist-get 'render-alt item)) nil "(min-width: 56rem) 40rem, 100vw")
                                    (site--attr (alist-get 'render-note item)))
                          "")
+                       (let ((more (alist-get 'more item)))
+                         (if (null more) ""
+                           (format "<section class=\"render more\"><h2 class=\"group\">More pictures</h2><div class=\"more-grid\">%s</div></section>"
+                                   (mapconcat (lambda (m)
+                                                (let* ((bar (string-search "|" m))
+                                                       (id (string-trim (substring m 0 bar)))
+                                                       (alt (string-trim (substring m (1+ bar)))))
+                                                  (format "<figure>%s</figure>"
+                                                          (site--img (site--pic id alt) nil "(min-width: 56rem) 36rem, 100vw"))))
+                                              more ""))))
                        (if (string-empty-p (alist-get 'status item)) ""
                          (format "<p class=\"product-status\">%s</p>" (site--attr (alist-get 'status item))))
                        (if story (format "<p class=\"story\"><a href=\"/blog/%s/\">Read the story</a></p>" story) "")
