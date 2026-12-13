@@ -14,6 +14,11 @@ See `CLAUDE.md` for the exact rules.
 Americana, warm and plain-spoken: teal, cream, coral and gold, serif type, light and dark mode. Gardens,
 the grill and the garage. Details and the origin-wording rules are in `CLAUDE.md`.
 
+## Images
+
+Images are the private repo's accurate renders and photos, plus imagined pictures made with VidLab
+(labelled as imagined). Shipped images live in `img/` with provenance in `img/CREDITS.md`. See `CLAUDE.md`.
+
 ## Layout
 
 - `index.html` is the placeholder home page (plain HTML and CSS, no build step).

@@ -44,6 +44,25 @@ look is warm, proud and plain-spoken.
   impression of origin, so keep stars and stripes as decoration, not as an origin claim, and re-check the
   wording whenever a part's source changes. See "Origin impression" in the private repo's `company/brand.md`.
 
+## Images and VidLab (owner, 2026-12-12, standing authorization)
+
+Claude may use the VidLab API (skill `vidlab`) for this site's images, video and voice whenever useful,
+without asking first. The owner put it plainly: the Nano Banana Pro image model ("banana pro") is Claude's
+to use. This covers generating, iterating on and discarding images for this site; it does not cover
+spending money elsewhere. The VidLab key lives in the owner's environment or VidLab setup; never write it
+into this repo.
+
+- **Imagined is not real:** a generated picture is "imagined" (an illustration, a mood or a lifestyle
+  scene), never shown as a photo of a real product, prototype or customer. Label product pictures that
+  are not renders of the real geometry or real photos, and check each one against the product's `spec.md`
+  in the private repo (shapes, counts, materials, finish) before it goes on a page.
+- **Prefer the real thing for products:** use the private repo's accurate renders and prototype photos
+  first; use VidLab for atmosphere (Southern gardens, the BBQ, the garage) and for hero and background art.
+- **No fake origin cues:** generated images must not carry flags, "Made in USA" text or other origin
+  claims the facts do not support (see Look and voice).
+- Keep generated assets that ship (web-sized `.webp` or `.jpg`, with alt text) in `img/`, and record the
+  model and prompt for each in `img/CREDITS.md`. Drop the rejects; do not commit them.
+
 ## Rules
 
 - Keep `CNAME` (contains `heartlandmetalindustries.com`) and `.nojekyll` in the repo root.
