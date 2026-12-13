@@ -209,6 +209,13 @@ pre-approved these additions: no asking, but every change goes through a branch,
 committed. The never-publish list above still binds (prices, costs, suppliers, demand, CAD, placeholders,
 unsupported claims). State between passes: `~/.cache/heartland-site-watch/last-sha`.
 
+**The sync marker (owner, 2026-12-13):** `.claude/product-sync` holds the private repo's commit the site was
+last brought into line with (8fcb347, 2026-12-13, when the owner called the website done). To see what
+might need to reach the site, diff `../domestic_product_manufacturing` from that commit to its HEAD. The
+skill `update-heartland-products` (`.claude/skills/`) is the whole procedure, for the watch and for the
+owner asking "update heartland metal products"; it moves the marker forward in the same pull request as
+the site change.
+
 ## The logo (owner chose Porch-light Oak, 2026-12-12)
 
 - Header: `static/logo/lockup-horizontal.svg` (mark and name, outlined type, for the dark background); footer and
