@@ -143,10 +143,12 @@
   .brand-logo { @apply block h-10 w-auto min-[40rem]:h-[52px]; }
   .site-nav .brand:hover { @apply opacity-90; }
   .site-tabs { @apply flex flex-wrap gap-x-6 gap-y-1; }
-  .site-tabs a { @apply border-b-2 border-transparent py-3 text-[1rem] font-semibold text-dust no-underline; }
+  .site-tabs a { @apply py-3 text-[1rem] font-semibold text-dust no-underline; }
   .site-tabs a:hover { @apply text-sand; }
   .site-tabs a[aria-current], .brand[aria-current] { @apply text-sand; }
-  .site-tabs a[aria-current] { @apply border-turq; }
+  /* The open tab is underlined with the text itself, close under the word (the link's tall padding is the tap
+     target, so a border at its bottom edge sat far below). */
+  .site-tabs a[aria-current] { @apply underline decoration-turq decoration-2 underline-offset-[.5rem]; }
 
   #app { @apply block min-w-0; }
   .outline-2 { @apply mx-auto max-w-[72rem] px-5 pt-8 pb-16; }
