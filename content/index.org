@@ -20,7 +20,8 @@
 # its own view, and the build draws that one in here too, so it's on screen before the
 # script runs. The products are Org too (products.org, products/), drawn by site.el the
 # same way. A picture is written <!--pic:ID|alt text--> in an export block (ID is a file
-# set in assets/img/, <!--pic:ID:eager|...--> for the first thing on a page).
+# set in assets/img/, <!--pic:ID:eager|...--> for the first thing on a page, and
+# <!--pic:ID~SIZES|alt--> to say how wide it is drawn, so a browser picks the right width).
 #+BEGIN_EXPORT html
 <main id="app"></main>
 #+END_EXPORT
@@ -38,7 +39,7 @@
 #+BEGIN_EXPORT html
 <section class="hero">
   <!--pic:hero:eager|Dusk in a Southern backyard: a black steel smoker, a raised metal garden bed full of tomatoes and zinnias, and a garage with its workbench lit up inside, under a live oak-->
-  <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture data-hls="/video/hero-v3/master.m3u8"></video>
+  <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture data-hls="/video/hero-v4/master.m3u8"></video>
   <div class="hero-copy">
     <h1>Heartland Metal Industries</h1>
     <p>Metal things for the garden, the grill and the garage</p>
@@ -46,15 +47,15 @@
 </section>
 <section class="home-lanes" id="categories" aria-label="What I am working on">
   <a class="lane-card" href="/products/garage/" data-theme="garage">
-    <!--pic:garage|-->
+    <!--pic:garage~(min-width: 72rem) 22rem, (min-width: 54rem) calc((100vw - 5.5rem) / 3), (min-width: 36rem) calc((100vw - 4rem) / 2), calc(100vw - 2.5rem)|-->
     <span class="lane-card-body"><strong>The garage</strong><span>First designs are here, over-built on purpose</span></span>
   </a>
   <a class="lane-card" href="/products/grill/" data-theme="grill">
-    <!--pic:grill|-->
+    <!--pic:grill~(min-width: 72rem) 22rem, (min-width: 54rem) calc((100vw - 5.5rem) / 3), (min-width: 36rem) calc((100vw - 4rem) / 2), calc(100vw - 2.5rem)|-->
     <span class="lane-card-body"><strong>The grill</strong><span>Racks and rests for the cookout</span></span>
   </a>
   <a class="lane-card" href="/products/garden/" data-theme="garden">
-    <!--pic:garden|-->
+    <!--pic:garden~(min-width: 72rem) 22rem, (min-width: 54rem) calc((100vw - 5.5rem) / 3), (min-width: 36rem) calc((100vw - 4rem) / 2), calc(100vw - 2.5rem)|-->
     <span class="lane-card-body"><strong>The garden</strong><span>Beds, trellises and porch pieces for the yard</span></span>
   </a>
 </section>

@@ -248,7 +248,7 @@ is also told to load first)."
           (if eager "fetchpriority=\"high\" decoding=\"async\"" "loading=\"lazy\" decoding=\"async\"")))
 
 (defun site--expand-pics (html)
-  "HTML with each <!--pic:ID[:eager]|ALT--> (written in an Org export block, where Org
+  "HTML with each <!--pic:ID[:eager][~SIZES]|ALT--> (written in an Org export block, where Org
 can't make a picture itself) made the picture it names (`site--img'), and each
 <!--include:PATH--> the contents of the file at PATH (under the repository's root)."
   (setq html (replace-regexp-in-string
@@ -261,12 +261,12 @@ can't make a picture itself) made the picture it names (`site--img'), and each
                     (buffer-string))))
               html t t))
   (replace-regexp-in-string
-   "<!--pic:\\([a-z0-9-]+\\)\\(:eager\\)?|\\([^>]*?\\)-->"
+   "<!--pic:\\([a-z0-9-]+\\)\\(:eager\\)?\\(~[^|>]*\\)?|\\([^>]*?\\)-->"
    (lambda (m)
      (save-match-data
-       (string-match "<!--pic:\\([a-z0-9-]+\\)\\(:eager\\)?|\\([^>]*?\\)-->" m)
-       (site--img (site--pic (match-string 1 m) (site--decode (match-string 3 m)))
-                  nil nil (and (match-string 2 m) t))))
+       (string-match "<!--pic:\\([a-z0-9-]+\\)\\(:eager\\)?\\(~[^|>]*\\)?|\\([^>]*?\\)-->" m)
+       (site--img (site--pic (match-string 1 m) (site--decode (match-string 4 m)))
+                  nil (and (match-string 3 m) (substring (match-string 3 m) 1)) (and (match-string 2 m) t))))
    html t t))
 
 (defun site--alternate-figures (html right-first)
@@ -589,12 +589,17 @@ does).  Standard buttons in one row; on a phone the labels shorten so both fit s
             "")
           "</p>"))
 
+(defvar site--eager-cards 0
+  "How many of the next cards drawn get an eager, high-priority picture: the first thing a page
+shows (the Products page's first card), which must not wait its turn behind the lazy ones.")
+
 (defun site--item-card (item lane)
   "ITEM's card: its picture, stage, name and summary; a link to its page when it has one."
   (let* ((page (alist-get 'page item))
          (href (site--href (site--item-path item)))
          (pic (site--pic (alist-get 'pic item) (alist-get 'alt item)))
-         (img (site--img pic nil "(min-width: 56rem) 33vw, 100vw")))
+         (eager (when (> site--eager-cards 0) (setq site--eager-cards (1- site--eager-cards)) t))
+         (img (site--img pic nil "(min-width: 56rem) 33vw, 100vw" eager)))
     (format "<article class=\"card%s\" data-lane=\"%s\">%s<div class=\"card-body\">%s<h3>%s</h3><p>%s</p></div></article>"
             (if page "" " card-idea") (alist-get 'slug lane)
             (if page (format "<a class=\"card-media\" href=\"%s\" tabindex=\"-1\" aria-hidden=\"true\">%s</a>" href img)
@@ -671,6 +676,8 @@ to the lane's as it crosses the window)."
                      (mapconcat
                       (lambda (lane)
                         (let ((slug (alist-get 'slug lane)))
+                          ;; The first lane's first card is above the fold, the rest below it.
+                          (setq site--eager-cards (if (eq lane (car lanes)) 1 0))
                           (format "<section class=\"lane\" id=\"lane-%s\" data-theme=\"%s\"><h2><a href=\"%s\">%s</a></h2><p class=\"lede\">%s</p>%s</section>"
                                   slug slug (site--href (site--lane-path lane)) (site--attr (alist-get 'name lane))
                                   (site--attr (alist-get 'tagline lane))
