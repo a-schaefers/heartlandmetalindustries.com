@@ -83,6 +83,9 @@ into this repo.
   facts (for example "Laser cut and bent in the USA") and only once it is true.
 - Prices, specs and claims on the site must match the private repo's records (recommended retail price
   is fine to publish; cost and margin figures are not); do not invent figures.
+- House rules from the unslop pass (2026-12-12): spacing in multiples of 4px; one accent (gold) used
+  sparingly, with coral kept to the top band; short strings and single-sentence taglines end without a
+  period; no durability, lifetime or strength claims until the private repo's records support them.
 - Make pages responsive down to phone width, keep text readable and focus visible, and use no external
   scripts, trackers or hosted fonts (fonts are self-hosted in `fonts/`) unless the owner asks.
 

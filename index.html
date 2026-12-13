@@ -34,20 +34,20 @@
     .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
     .hero::after { content: ""; position: absolute; inset: 0;
       background: linear-gradient(to top, var(--night) 4%, rgba(13,31,33,.86) 38%, rgba(13,31,33,0) 70%); }
-    .hero-copy { position: relative; z-index: 1; width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 20px clamp(2rem, 6vw, 4.5rem); }
+    .hero-copy { position: relative; z-index: 1; width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 20px clamp(32px, 6vw, 72px); }
     h1 { margin: 0; font: 400 clamp(2.6rem, 9.5vw, 6.6rem)/.98 "Bevan", Georgia, serif; letter-spacing: -.005em; text-wrap: balance; }
-    .hero-copy p { margin: 1.1rem 0 0; max-width: 34rem; font-size: clamp(1.1rem, 2.4vw, 1.4rem); line-height: 1.5; color: var(--cream); }
-    .plaque { display: inline-block; margin-top: 1.6rem; padding: .45rem 1rem; background: var(--gold); color: var(--deep);
-      font-weight: 600; font-size: 1rem; border-radius: 2px; }
+    .hero-copy p { margin: 16px 0 0; max-width: 34rem; font-size: clamp(1.1rem, 2.4vw, 1.4rem); line-height: 1.5; color: var(--cream); }
+    .plaque { display: inline-block; margin-top: 24px; padding: 8px 16px; background: var(--gold); color: var(--deep);
+      font-weight: 600; font-size: 1rem; border-radius: 4px; }
 
     /* The three lanes. */
-    .lanes { max-width: 72rem; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) 20px 0; display: grid; gap: clamp(3rem, 8vw, 6.5rem); }
-    .lane { display: grid; gap: 1.5rem 3rem; align-items: center; }
+    .lanes { max-width: 72rem; margin: 0 auto; padding: clamp(48px, 8vw, 96px) 20px 0; display: grid; gap: clamp(48px, 8vw, 104px); }
+    .lane { display: grid; gap: 24px 48px; align-items: center; }
     .lane figure { margin: 0; }
     .lane img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-    h2 { margin: 0 0 .6rem; font: 400 clamp(1.9rem, 5vw, 2.9rem)/1.08 "Bevan", Georgia, serif; }
-    .lane p { margin: 0 0 .9rem; max-width: 32rem; color: var(--cream); }
-    .lane .state { margin: 0; color: var(--gold); font-weight: 600; font-size: 1rem; }
+    h2 { margin: 0 0 8px; font: 400 clamp(1.9rem, 5vw, 2.9rem)/1.08 "Bevan", Georgia, serif; }
+    .lane p { margin: 0 0 12px; max-width: 32rem; color: var(--cream); }
+    .lane .state { margin: 0; color: var(--muted); font-weight: 600; font-size: 1rem; }
     @media (min-width: 52rem) {
       .lane { grid-template-columns: 7fr 5fr; }
       .lane:nth-child(even) { grid-template-columns: 5fr 7fr; }
@@ -55,13 +55,13 @@
     }
 
     /* The promise. */
-    .promise { max-width: 72rem; margin: clamp(3.5rem, 9vw, 7rem) auto 0; padding: 0 20px; }
-    .promise div { border-top: 4px solid var(--coral); padding-top: 1.6rem; max-width: 44rem; }
+    .promise { max-width: 72rem; margin: clamp(56px, 9vw, 112px) auto 0; padding: 0 20px; }
+    .promise div { border-top: 4px solid var(--gold); padding-top: 24px; max-width: 44rem; }
     .promise p { margin: 0; font: 400 clamp(1.5rem, 4vw, 2.3rem)/1.25 "Bevan", Georgia, serif; text-wrap: balance; }
-    .promise small { display: block; margin-top: 1rem; font-size: 1rem; color: var(--muted); max-width: 34rem; }
+    .promise small { display: block; margin-top: 16px; font-size: 1rem; color: var(--muted); max-width: 34rem; }
 
-    footer { margin-top: clamp(3.5rem, 9vw, 7rem); background: var(--deep); }
-    footer div { max-width: 72rem; margin: 0 auto; padding: 1.6rem 20px 2rem; color: var(--muted); font-size: .95rem; }
+    footer { margin-top: clamp(56px, 9vw, 112px); background: var(--deep); }
+    footer div { max-width: 72rem; margin: 0 auto; padding: 24px 20px 32px; color: var(--muted); font-size: .95rem; }
   </style>
 </head>
 <body>
@@ -72,7 +72,7 @@
          alt="A Southern backyard at golden hour under a live oak: a black steel smoker, a raised metal garden bed full of tomatoes and zinnias, and a garage with its workbench lit up inside.">
     <div class="hero-copy">
       <h1>Heartland Metal Industries</h1>
-      <p>Metal things for the garden, the grill and the garage.</p>
+      <p>Metal things for the garden, the grill and the garage</p>
       <span class="plaque">Coming soon</span>
     </div>
   </header>
@@ -86,7 +86,7 @@
         </figure>
         <div>
           <h2>The garden</h2>
-          <p>Beds, trellises and porch pieces that stand up to a wet Georgia summer, priced so you can fill the yard.</p>
+          <p>Beds, trellises and porch pieces for the yard, priced so you can fill it</p>
           <p class="state">On the list</p>
         </div>
       </section>
@@ -98,7 +98,7 @@
         </figure>
         <div>
           <h2>The grill</h2>
-          <p>Racks and rests for the cookout: heavy steel for the smoker, the fire pit and the tailgate.</p>
+          <p>Racks and rests for the cookout: steel for the smoker, the fire pit and the tailgate</p>
           <p class="state">On the list</p>
         </div>
       </section>
@@ -110,7 +110,7 @@
         </figure>
         <div>
           <h2>The garage</h2>
-          <p>Over-built for the workbench and the wall, meant to outlast the tools it holds.</p>
+          <p>Stations and stands for the workbench and the wall, over-built on purpose</p>
           <p class="state">First designs underway</p>
         </div>
       </section>
@@ -118,8 +118,8 @@
 
     <section class="promise">
       <div>
-        <p>We have our parts made in the United States wherever we can.</p>
-        <small>When a product ships, we will say exactly which steps happen where.</small>
+        <p>We have our parts made in the United States wherever we can</p>
+        <small>When a product ships, we will say exactly which steps happen where</small>
       </div>
     </section>
   </main>
