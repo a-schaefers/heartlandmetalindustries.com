@@ -178,7 +178,12 @@ VidLab setup; never write it into this repo.
   the real product or an accurate render of the real geometry, checked against the product's `spec.md` in
   the private repo (shapes, counts, materials, finish). A concept picture made from a design's own render
   (the product pages' scenes) is fine as the page's picture while the page says the product is a concept;
-  the real renders carry their note ("Design render. The drills are plain cylinders...").
+  the real renders are labelled "Design render" and nothing more.
+- **No disclaimers, no AI people, photoreal (owner, 2026-12-13):** pictures carry no disclaimers or
+  caveats (no "illustrative", "stand-ins", "colours not final", "AI sketch"); a Blender render is plainly a
+  render and is called one. Never ship an AI picture with people, faces, hands or body parts in it: products,
+  tools and places only. Keep generated pictures highly photorealistic, and drop any that show a readable
+  brand or logo.
 - **Prefer the real thing for products:** use the private repo's accurate renders and prototype photos
   first; use VidLab for atmosphere (Southern gardens, the BBQ, the garage) and for hero and background art.
 - **Show the work, freely (owner, 2026-12-13):** 3D renders and Banana Pro pictures are welcome all over the

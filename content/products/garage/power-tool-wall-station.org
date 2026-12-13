@@ -4,10 +4,10 @@
 #+SUMMARY: A wall-mounted station for the garage: a drill deck, a charger shelf, an open shelf and a hook rail, each tray lagged to the studs on its own.
 #+DESCRIPTION: A wall-mounted tool station for the garage: a deck for eight drills, a charger shelf, an open shelf and a hook rail in textured black steel. A pre-production concept.
 #+PIC: wall-flagship
-#+PIC_ALT: Four black steel trays on a garage wall: a deck holding eight cordless drills by their chucks, a charger shelf, an open shelf and a rail of S-hooks
+#+PIC_ALT: Four black steel trays on a garage wall: a deck with eight cordless drills hanging handle-down, a charger shelf with chargers and a power strip, an open shelf with a tool bag and a case, and a rail of S-hooks with pliers, gloves and a cord
 #+RENDER: render-wall-flagship
-#+RENDER_ALT: Design render of the four trays on a wall: eight chuck slots on the top deck, a charger shelf with a strip plate, an open shelf and a hook rail
-#+RENDER_NOTE: Design render. The drills are plain cylinders and the colours are not final. The drill slots shown are an earlier version.
+#+RENDER_ALT: Design render of the four trays on a wall: eight drills hanging handle-down from the top deck, a charger shelf with a strip plate, an open shelf and a hook rail
+#+RENDER_NOTE: Design render
 #+STATUS: Pre-production concept. Not yet built, tested or available.
 
 A garage wall is where cordless tools end up scattered. This station gives every drill a slot, every charger a shelf and every small tool a hook, in steel heavy enough that it is easy to trust.
@@ -15,14 +15,14 @@ A garage wall is where cordless tools end up scattered. This station gives every
 Each tray is mounted on its own, with no uprights and no shared bracket, so one crooked stud does not spoil the rest.
 
 * Facts
-- Size :: 32 in wide, 36 in tall, deepest shelf 11.5 in
+- Size :: 32 in wide, 37 in tall, deepest shelf 11.5 in
 - Steel :: 0.104 in cold rolled steel, laser cut and bent
 - Finish :: Textured black powder coat
-- Drill deck :: Eight drill slots. I'm reworking their shape, so the pictures show an earlier version
+- Drill deck :: Eight open-front slots, 1.90 in wide. A drill hangs handle-down, its top resting on the steel and its battery below
 - Charger shelf :: A plate that holds a power strip (the strip is bought separately and not chosen yet)
 - Open shelf :: One plain shelf for bags and cases
 - Hook rail :: Twelve slots and twelve S-hooks
 - Mounting :: Each tray lags to wood studs. Slots reach studs 5 to 27 in apart, so 16 in and 24 in spacing both work
 - In the kit :: 16 lag screws plus 4 spares, and a printed full-size stud ladder
-- Weight :: About 45 lb of steel, computed from the drawings
+- Weight :: About 43 lb of steel, computed from the drawings
 - Planned origin :: Laser cut and bent in the USA. I'm confirming where the powder coating is done before I say more

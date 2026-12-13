@@ -4,21 +4,21 @@
 #+SUMMARY: The same idea in a lighter, plainer form: three galvanized steel trays for the drills, the chargers and the hooks.
 #+DESCRIPTION: A lighter wall station for the garage: three galvanized steel trays for eight drills, the chargers and the hooks. A pre-production concept.
 #+PIC: wall-lite
-#+PIC_ALT: Three light galvanized steel trays on a garage wall: a deck holding eight cordless drills, a charger shelf and a hook shelf
+#+PIC_ALT: Three bare galvanized steel trays on a garage wall: a deck with eight cordless drills hanging handle-down, a shelf of chargers, and a hook shelf holding a hammer, pliers and a tape measure
 #+RENDER: render-wall-lite
-#+RENDER_ALT: Design render of the lite station: a drill deck with eight chuck slots above two plain shelves
-#+RENDER_NOTE: Design render. The drills are plain cylinders and the finish is shown as plain gray. The drill slots shown are an earlier version.
+#+RENDER_ALT: Design render of the lite station: eight drills hanging handle-down from the deck, above two plain shelves
+#+RENDER_NOTE: Design render
 #+STATUS: Pre-production concept. Not yet built, tested or available.
 
 The lite station keeps what matters (a slot for every drill, a shelf for the chargers and a rail of hooks) and drops the paint and the extra weight.
 
 * Facts
-- Size :: 32 in wide, 25.9 in tall, deepest shelf 9.0 in
+- Size :: 32 in wide, 27.9 in tall, deepest shelf 9.0 in
 - Steel :: 0.074 in G90 galvanized steel, laser cut and bent, left unpainted
-- Drill deck :: Eight drill slots. I'm reworking their shape, so the pictures show an earlier version
+- Drill deck :: Eight open-front slots, 1.90 in wide. A drill hangs handle-down, its top resting on the steel and its battery below
 - Charger shelf :: A plain shelf. Outlet not included
 - Hook shelf :: Ten slots and ten S-hooks
 - Mounting :: Each tray lags to wood studs
 - In the kit :: 12 lag screws plus 4 spares, and a printed full-size stud ladder
-- Weight :: About 23 lb of steel, computed from the drawings
+- Weight :: About 22 lb of steel, computed from the drawings
 - Planned origin :: Laser cut and bent in the USA
