@@ -11,7 +11,7 @@ Two optical sizes, same idea:
 - **Full mark** (`mark*.svg`): crown, two limbs, five strands of moss, a lantern with a framed pane. Use at 64 px and larger.
 - **Small mark** (`mark-small*.svg`, favicon): bolder crown and trunk, three moss strands, thicker ring, the lantern as one gold dot. Use below 64 px.
 
-Lockups: `lockup-horizontal` (small mark, for site headers 40 to 64 px tall), `lockup-stacked` (full mark), `seal` (full mark inside the name band). Each has three files: default (for dark #0d1f21), `-on-light` (for cream or white), `-mono` (one colour, no accent, for laser cutting, engraving and stamping).
+Lockups: `lockup-horizontal` (full mark, so the lantern reads as a lantern; for site headers 48 px tall and up), `lockup-stacked` (full mark), `seal` (full mark inside the name band). Each has three files: default (for dark #0d1f21), `-on-light` (for cream or white), `-mono` (one colour, no accent, for laser cutting, engraving and stamping).
 
 ## Colours
 
@@ -47,7 +47,7 @@ Laser cutting: the thinnest features are the moss tips (about 2 percent of the m
 
 ## Do
 
-- Use the small mark and the horizontal lockup in headers and at small sizes.
+- Use the horizontal lockup in headers, and the small mark at small sizes (favicons, icons).
 - Put the default files on #0d1f21 and the `-on-light` files on cream or white.
 - Use the `-mono` files for anything cut, stamped, engraved or printed in one ink.
 - Leave the clear space; scale the artwork evenly.
@@ -59,7 +59,7 @@ Laser cutting: the thinnest features are the moss tips (about 2 percent of the m
 - Do not stretch, rotate, outline, shade, add shadows or place the mark on a photograph without a solid area behind it.
 - Do not retype the name in another font or change its case, spacing or line breaks.
 - Do not add flags, stars, eagles or "Made in USA" or "American-made" to the mark or lockups; origin is stated separately and only in process-only wording that is true of the product.
-- Do not use the full mark below 64 px; use the small mark.
+- Do not use the full mark below 64 px on its own (the horizontal lockup, 48 px and up, is the exception); use the small mark.
 
 ## Files
 
