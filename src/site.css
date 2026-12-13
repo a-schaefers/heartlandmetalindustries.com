@@ -43,6 +43,7 @@
   --color-dust: #b3beb6;
   --color-chile: #de7856;
   --color-teal: #3f8f93;
+  --color-gold: #e9b65a;
 
   --font-*: initial;
   --font-sans: "Libre Franklin", "Libre Franklin Fallback", ui-sans-serif, system-ui, sans-serif;
@@ -148,7 +149,8 @@
   .site-tabs a[aria-current], .brand[aria-current] { @apply text-sand; }
   /* The open tab is underlined with the text itself, close under the word (the link's tall padding is the tap
      target, so a border at its bottom edge sat far below). */
-  .site-tabs a[aria-current] { @apply underline decoration-turq decoration-2 underline-offset-[.5rem]; }
+  /* Always the one gold: the lane accent (turq) changes colour as the Products page scrolls. */
+  .site-tabs a[aria-current] { @apply underline decoration-gold decoration-2 underline-offset-[.5rem]; }
 
   #app { @apply block min-w-0; }
   .outline-2 { @apply mx-auto max-w-[72rem] px-5 pt-8 pb-16; }
