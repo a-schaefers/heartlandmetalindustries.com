@@ -62,6 +62,9 @@ const files = new Map(paths.map((p) => [relative(PUBLIC, p), p]));
 for (const page of ['index.html', '404.html']) if (!files.has(page)) fail(`public/ has no ${page}`);
 const big = [...files].filter(([, p]) => statSync(p).size > LIMIT).map(([k]) => k);
 if (big.length) fail(`over 25 MiB, too big for a static asset: ${big.join(', ')}`);
+// Workers Static Assets refuses a _headers file of more than 100 rules, and the whole deploy with it.
+const rules = readFileSync(join(PUBLIC, '_headers'), 'utf8').split('\n').filter((l) => l.startsWith('/')).length;
+if (rules > 100) fail(`_headers has ${rules} rules, Cloudflare allows 100 (scripts/dist.sh writes them)`);
 
 // No draft. Each draft is known by its collection's folder (its route) and its slug, found
 // on disk, so a draft is caught whatever the build made of it.

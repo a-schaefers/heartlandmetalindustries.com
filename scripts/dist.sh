@@ -53,9 +53,15 @@ done < build/assets.txt
 cp site-worker/_redirects "$out/_redirects"
 {
   cat site-worker/_headers
-  while read -r file hashed; do
-    printf '\n/%s\n  Cache-Control: public, max-age=31536000, immutable\n' "$hashed"
-  done < build/assets.txt
+  # One rule per folder that holds only hashed files (img/, fonts/), else one per file (the stylesheet
+  # at the root, js/ beside its plain-named source map): a rule per picture passed Cloudflare's limit of
+  # 100 _headers rules, and the deploy refused the whole file (scripts/check-dist.ts counts them).
+  cut -d' ' -f2 build/assets.txt | while read -r hashed; do
+    d=$(dirname "$hashed")
+    if [ "$d" != . ] && ! ls "$out/$d" | grep -qv -E '\.[0-9a-f]{10}\.[a-z0-9]+$'; then echo "/$d/*"; else echo "/$hashed"; fi
+  done | sort -u | while read -r rule; do
+    printf '\n%s\n  Cache-Control: public, max-age=31536000, immutable\n' "$rule"
+  done
   # A card's name has a hash of what is on it.
   printf '\n/cards/*\n  Cache-Control: public, max-age=31536000, immutable\n'
   # Early Hints (the zone has them on: Cloudflare turns a page's Link headers into a 103 sent before the page
