@@ -998,6 +998,11 @@ but the home page."
     (format "<script type=\"application/ld+json\">%s</script>"
             (site--json `((\@context . "https://schema.org") (\@graph . ,(vconcat (nreverse graph))))))))
 
+(defconst site-social-video '("video/hero-social-v3.mp4" 1280 720)
+  "The home page's link preview plays this file where the platform can (Open Graph video: Discord,
+Telegram and others; the rest show the card image, which stays in every page's tags): a small
+progressive MP4 of the hero loop (the HLS ladder is for this site's own pages; crawlers want a file).")
+
 (defun site--meta (page)
   "PAGE's tags: description, canonical, Open Graph, Twitter, and structured data."
   (let* ((path (alist-get 'path page))
@@ -1006,7 +1011,8 @@ but the home page."
          (url (concat site-url (if (string-empty-p path) "" (concat path "/"))))
          (image (site--card page))
          (alt (alist-get 'alt page))
-         (type (if (eq (alist-get 'kind page) 'entry) "article" "website")))
+         (video (and (string-empty-p path) site-social-video))
+         (type (cond (video "video.other") ((eq (alist-get 'kind page) 'entry) "article") (t "website"))))
     (mapconcat
      #'identity
      (append
@@ -1021,8 +1027,14 @@ but the home page."
             (format "<meta property=\"og:image\" content=\"%s\">" image)
             "<meta property=\"og:image:width\" content=\"1200\">"
             "<meta property=\"og:image:height\" content=\"630\">"
-            (format "<meta property=\"og:image:alt\" content=\"%s\">" (site--attr alt))
-            "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+            (format "<meta property=\"og:image:alt\" content=\"%s\">" (site--attr alt)))
+      (and video
+           (list (format "<meta property=\"og:video\" content=\"%s%s\">" site-url (car video))
+                 (format "<meta property=\"og:video:secure_url\" content=\"%s%s\">" site-url (car video))
+                 "<meta property=\"og:video:type\" content=\"video/mp4\">"
+                 (format "<meta property=\"og:video:width\" content=\"%d\">" (nth 1 video))
+                 (format "<meta property=\"og:video:height\" content=\"%d\">" (nth 2 video))))
+      (list "<meta name=\"twitter:card\" content=\"summary_large_image\">"
             (format "<meta name=\"twitter:title\" content=\"%s\">" (site--attr title))
             (format "<meta name=\"twitter:description\" content=\"%s\">" (site--attr description))
             (format "<meta name=\"twitter:image\" content=\"%s\">" image)

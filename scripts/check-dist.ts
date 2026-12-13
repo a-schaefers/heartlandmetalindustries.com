@@ -221,6 +221,19 @@ for (const [key, path] of pages) {
       if (!size || size[0] !== 1200 || size[1] !== 630) bad(`og:image ${file} is ${size?.join('x') ?? 'not a JPEG'}, not 1200x630`);
     }
   }
+  // A page that offers a video to link previews (og:video) offers a real MP4 over https, says what it is and
+  // how big, and keeps its card image as the fallback for platforms that cannot play it.
+  const video = meta('property', 'og:video');
+  if (video) {
+    const file = target(video);
+    if (file === null || !files.has(file)) bad(`og:video ${video} is not a file in public/`);
+    else if (!/\.mp4$/.test(file)) bad(`og:video ${file} is not an .mp4`);
+    if (!video.startsWith('https://')) bad(`og:video ${video} is not https`);
+    if (meta('property', 'og:video:secure_url') !== video) bad('og:video:secure_url is not og:video');
+    if (meta('property', 'og:video:type') !== 'video/mp4') bad('og:video:type is not video/mp4');
+    for (const n of ['og:video:width', 'og:video:height']) if (!/^\d+$/.test(meta('property', n) ?? '')) bad(`${n} is not a number`);
+    if (!image) bad('og:video without an og:image to fall back to');
+  }
   for (const rel of ['icon" href="/favicon.ico', 'icon" href="/favicon.svg', 'apple-touch-icon" href="/apple-touch-icon.png', 'manifest" href="/manifest.webmanifest']) {
     if (!html.includes(`<link rel="${rel}"`)) bad(`no <link rel="${rel.split('"')[0]}"> to ${rel.split('"')[2]}`);
   }

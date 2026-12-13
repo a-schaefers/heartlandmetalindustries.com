@@ -135,6 +135,12 @@ active sentences, no hype or slogans, no filler. Say what a thing is made of, ho
 - **No blog posts unless asked (owner, 2026-12-12):** never write or seed a blog post, draft or otherwise, that
   the owner did not ask for. The blog has the owner's own posts only (the site watch may suggest a milestone
   post in its summary, never create one).
+- **Link previews and the video (owner, 2026-12-12):** the home page's tags also carry `og:video` (a small MP4 of
+  the hero loop, `static/video/hero-social-v3.mp4`, 1280x720, `site-social-video` in `site.el`) with the card
+  image still in `og:image`, so Discord, Telegram and the like play it and every other platform shows the image;
+  its `og:type` is `video.other`. `check-dist` requires the file, https, the type and sizes. X/Twitter and
+  iMessage show the image (`summary_large_image`). A new loop gets a new social file name (`-v4`), since
+  `/video/*` is cached for good.
 - **The one flag (owner, 2026-12-12):** a United States flag (inline SVG, accurate stripes and fifty stars)
   sits beside the promise line on the home page and nowhere else. It goes with that exact statement. Keep
   every other origin claim process-only as above, and do not put the flag on product pages, cards or pictures.
