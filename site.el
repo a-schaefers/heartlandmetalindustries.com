@@ -247,10 +247,28 @@ is also told to load first)."
           (alist-get 'width pic) (alist-get 'height pic) (site--attr (alist-get 'alt pic))
           (if eager "fetchpriority=\"high\" decoding=\"async\"" "loading=\"lazy\" decoding=\"async\"")))
 
+(defun site--wash (id)
+  "The tiny blurred-wash picture for ID (assets/img/ID-wash.webp, or its smallest width
+as a fallback), hashed and published, as an <img> for a carousel slide's backdrop."
+  (let* ((wash (format "%s%s-wash.webp" site-img-dir id))
+         (file (if (file-exists-p wash) wash
+                 (let* ((re (format "\\`%s-\\([0-9]+\\)\\.webp\\'" (regexp-quote id)))
+                        (w (car (sort (mapcar (lambda (f) (string-to-number (progn (string-match re f) (match-string 1 f))))
+                                              (directory-files site-img-dir nil re))
+                                      #'<))))
+                   (unless w (error "site: no wash or picture %s in %s" id site-img-dir))
+                   (format "%s%s-%d.webp" site-img-dir id w))))
+         (name (concat "img/" (file-name-nondirectory file)))
+         (url (concat "/" (site--asset file name)))
+         (size (site--webp-size file)))
+    (format "<img src=\"%s\" alt=\"\" loading=\"lazy\" decoding=\"async\" width=\"%d\" height=\"%d\">"
+            url (car size) (cdr size))))
+
 (defun site--expand-pics (html)
   "HTML with each <!--pic:ID[:eager][~SIZES]|ALT--> (written in an Org export block, where Org
-can't make a picture itself) made the picture it names (`site--img'), and each
-<!--include:PATH--> the contents of the file at PATH (under the repository's root)."
+can't make a picture itself) made the picture it names (`site--img'), each
+<!--include:PATH--> the contents of the file at PATH (under the repository's root), and each
+<!--featured:LANE/SLUG ...--> the featured designs carousel (`site--featured-html')."
   (setq html (replace-regexp-in-string
               "<!--include:\\([a-z0-9./-]+\\)-->"
               (lambda (m)
@@ -259,6 +277,13 @@ can't make a picture itself) made the picture it names (`site--img'), and each
                   (with-temp-buffer
                     (insert-file-contents (expand-file-name (match-string 1 m) (site--root)))
                     (buffer-string))))
+              html t t))
+  (setq html (replace-regexp-in-string
+              "<!--featured:\\([^>]+\\)-->"
+              (lambda (m)
+                (save-match-data
+                  (string-match "<!--featured:\\([^>]+\\)-->" m)
+                  (site--featured-html (split-string (match-string 1 m) "[ \t\n,]+" t))))
               html t t))
   (replace-regexp-in-string
    "<!--pic:\\([a-z0-9-]+\\)\\(:eager\\)?\\(~[^|>]*\\)?|\\([^>]*?\\)-->"
@@ -704,11 +729,12 @@ to the lane's as it crosses the window)."
 
 (defun site--product-views ()
   "Every products view: the index, each lane and each design, as `site--views' makes them,
-with the items (alists) under `site--items-by-lane'."
+with the lanes under `site--lanes' and the items (alists) under `site--items-by-lane'."
   (let* ((index (site--products-index))
          (lanes (alist-get 'lanes index))
          (lane-items (mapcar (lambda (l) (cons (alist-get 'slug l) (site--items (alist-get 'slug l)))) lanes)))
-    (setq site--items-by-lane lane-items)
+    (setq site--lanes lanes
+          site--items-by-lane lane-items)
     (cons (site--index-view index lanes lane-items)
           (mapcan (lambda (lane)
                     (let ((items (cdr (assoc (alist-get 'slug lane) lane-items))))
@@ -717,8 +743,76 @@ with the items (alists) under `site--items-by-lane'."
                                     (seq-filter (lambda (i) (alist-get 'page i)) items)))))
                   lanes))))
 
+(defvar site--lanes nil
+  "This build's lanes (alists from `site--products-index').")
+
 (defvar site--items-by-lane nil
   "This build's items: (LANE-SLUG . ITEMS).")
+
+(defun site--featured-item (spec)
+  "Look up SPEC (\"LANE/SLUG\") in `site--lanes' and `site--items-by-lane', as (LANE . ITEM)."
+  (let* ((parts (split-string spec "/" t))
+         (lane-slug (car parts))
+         (slug (cadr parts))
+         (lane (seq-find (lambda (l) (equal (alist-get 'slug l) lane-slug)) site--lanes))
+         (item (and lane (seq-find (lambda (i) (equal (alist-get 'slug i) slug))
+                                   (cdr (assoc lane-slug site--items-by-lane))))))
+    (unless (and lane item (alist-get 'page item))
+      (error "site: featured design %s not found (or has no page)" spec))
+    (cons lane item)))
+
+(defun site--featured-html (specs)
+  "The home page's featured designs carousel for SPECS (a list of \"LANE/SLUG\" strings),
+built like press.merecatholicity.com's Featured reads: each design's picture on a blurred
+wash of itself, its words beside it, scrolling and snapping natively; src/carousel.ts adds
+the arrows, dots, drag, ring wrap and slow turn."
+  (let* ((pairs (mapcar #'site--featured-item specs))
+         (n (length pairs)))
+    (if (= n 0) ""
+      (concat
+       "<section class=\"featured\" aria-roledescription=\"carousel\" aria-labelledby=\"featured-head\">"
+       "<h2 class=\"rule-head\" id=\"featured-head\"><span>Featured designs</span></h2>"
+       "<div class=\"featured-track\" tabindex=\"0\" aria-live=\"off\">"
+       (let ((i 0))
+         (mapconcat
+          (lambda (pair)
+            (setq i (1+ i))
+            (let* ((lane (car pair))
+                   (item (cdr pair))
+                   (slug (alist-get 'slug lane))
+                   (lane-name (alist-get 'name lane))
+                   (lane-href (site--href (site--lane-path lane)))
+                   (href (site--href (site--item-path item)))
+                   (title (alist-get 'title item))
+                   (pic-id (alist-get 'pic item))
+                   (pic (site--pic pic-id (alist-get 'alt item)))
+                   (img (site--img pic nil "(max-width: 45rem) calc(100vw - 4.5rem), min(30rem, 44vw)"))
+                   (more-label (concat "More in " (replace-regexp-in-string "\\`The " "the " lane-name t))))
+              (format "<article class=\"slide\" data-theme=\"%s\" aria-roledescription=\"slide\" aria-label=\"%d of %d: %s\"><div class=\"slide-wash\" aria-hidden=\"true\">%s</div><a class=\"slide-media\" href=\"%s\" tabindex=\"-1\" aria-hidden=\"true\">%s</a><div class=\"slide-text\"><p class=\"slide-kicker\">%s</p><h3 class=\"slide-title\"><a href=\"%s\">%s</a></h3><p class=\"slide-lead\">%s</p><p class=\"slide-actions\"><a class=\"button\" href=\"%s\">See the design</a><a class=\"slide-more\" href=\"%s\">%s</a></p></div></article>"
+                      slug i n (site--attr title)
+                      (site--wash pic-id)
+                      href img
+                      (site--attr lane-name)
+                      href (site--attr title)
+                      (site--attr (alist-get 'summary item))
+                      href lane-href (site--attr more-label))))
+          pairs ""))
+       "</div>"
+       "<div class=\"featured-nav\">"
+       "<button type=\"button\" class=\"featured-step\" data-step=\"-1\" aria-label=\"Previous design\">‹</button>"
+       "<span class=\"featured-dots\">"
+       (let ((i -1))
+         (mapconcat
+          (lambda (pair)
+            (setq i (1+ i))
+            (let ((slug (alist-get 'slug (car pair)))
+                  (title (alist-get 'title (cdr pair))))
+              (format "<button type=\"button\" class=\"featured-dot\" data-theme=\"%s\" data-to=\"%d\" aria-label=\"Show %s\"%s></button>"
+                      slug i (site--attr title) (if (= i 0) " aria-current=\"true\"" ""))))
+          pairs ""))
+       "</span>"
+       "<button type=\"button\" class=\"featured-step\" data-step=\"1\" aria-label=\"Next design\">›</button>"
+       "</div></section>"))))
 
 
 ;;; Collections
@@ -1477,8 +1571,9 @@ same page at every view's address under build/."
      (with-current-buffer (find-file-noselect (concat site-content "index.org"))
        ;; The paths below are the repository's, not content/'s.
        (let* ((default-directory root)
-              (org-views (site--views))
+              ;; Products first so index.org's <!--featured:...--> carousel can read them.
               (products (site--product-views))
+              (org-views (site--views))
               (views (append org-views products))
               (site--sections (append (mapcar (lambda (v) (cons (let ((id (alist-get 'id v))) id) (site--section-html v))) views)
                                       (site--collection-sections views collections)))

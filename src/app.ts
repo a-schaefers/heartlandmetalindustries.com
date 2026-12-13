@@ -17,6 +17,7 @@ import { html, render, nothing } from 'lit-html';
 import { unsafeHTML } from 'lit-html/directives/unsafe-html.js';
 import { ifDefined } from 'lit-html/directives/if-defined.js';
 import { mountContactForms } from './contact.ts';
+import { bindCarousel } from './carousel.ts';
 import { heroVideo, parkHero } from './herovideo.ts';
 import { watchVersion } from './version.ts';
 import { zoomable } from './zoom.ts';
@@ -381,6 +382,7 @@ function show() {
     }
     mountContactForms(app);
     heroVideo(app);
+    bindCarousel(app);
     zoomPictures(app);
     linkHeadings(app);
     anchorLinks(app, at);

@@ -106,6 +106,11 @@ open page; it always has the drafts.
   `#+CAPTION:` and `#+ATTR_HTML: :alt ... :class wide` above it). A draft goes in `content/blog/drafts/`
   (shown by `make run` and a local build, never by CI or `DRAFTS=0`); publishing is moving it up a folder.
   `DRAFTS=0 make build` builds exactly what is served, and `make check` builds that way.
+- **Featured designs on the home page:** `<!--featured:LANE/SLUG ...-->` in `content/index.org`
+  (between the hero and `#categories`). `site.el` draws each design from its product file (with an
+  optional 48px-wide `assets/img/<pic>-wash.webp` for its blurred backdrop; falls back to the smallest
+  width) and `src/carousel.ts` drives the ring carousel (arrows, dots, keyboard, drag and 7 s turn,
+  matching `../merecatholicity.com/press/`).
 - **A page of words:** a `:view:` heading in `index.org`, then a tab or link to it in `site-tabs` in
   `site.el` and `SHOWS` or `PAGES` in `src/app.ts`.
 - Build files are tracked by git for `dist.sh` (`git ls-files`): `git add` a new picture before `make build`
