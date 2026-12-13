@@ -26,7 +26,12 @@ for i in $(seq 1 12); do
 done
 
 h=$(curl -fsSI "$site/?probe=$nonce") || fail "/ doesn't answer"
-got=$(curl -fsS "$site/version.json?probe=$nonce") || fail "/version.json doesn't answer"
+# A new version can take a few seconds to reach every edge: ask again for up to a minute before failing.
+for try in 1 2 3 4 5 6 7 8 9 10 11 12; do
+  got=$(curl -fsS "$site/version.json?probe=$nonce-$try") || fail "/version.json doesn't answer"
+  [ "$got" = "$(cat public/version.json)" ] && break
+  sleep 5
+done
 [ "$got" = "$(cat public/version.json)" ] || fail "/version.json is $got, not this build's $(cat public/version.json)"
 header "$h" cache-control | grep -qi 'must-revalidate\|max-age=0\|no-cache' || fail "/ isn't revalidated: $(header "$h" cache-control)"
 header "$h" content-security-policy | grep -q . || fail "/ has no Content-Security-Policy"
