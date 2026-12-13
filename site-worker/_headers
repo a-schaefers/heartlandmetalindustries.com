@@ -1,5 +1,6 @@
 # Headers for the built site, read by Workers Static Assets (make dist copies this into
-# public/ and adds a rule per hashed file, which browsers keep for good).
+# public/ and adds a rule per folder of hashed files, or per hashed file elsewhere, which browsers keep
+# for good; Cloudflare allows 100 rules in all).
 # Pages, the feed and everything else keep the default: public, max-age=0, must-revalidate,
 # with an ETag, so each visit checks for a newer deploy and a 304 answers when there's none.
 # Never "cache" in site-worker/wrangler.jsonc: it would bill these requests as the Worker's.
