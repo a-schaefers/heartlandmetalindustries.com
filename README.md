@@ -3,8 +3,11 @@
 Public website for Heartland Metal Industries, served by GitHub Pages at
 <https://heartlandmetalindustries.com>.
 
-This repository holds only the public site. The company's planning, designs and research live in a
-separate private repository and must never be copied here.
+This repository holds only the public site. Product information, images and prototype photos come from
+the company's private repository, `../domestic_product_manufacturing` (a sibling checkout; its existence is
+not a secret). Only finished, public-ready product text and pictures are copied from it. Its CAD and
+design files, supplier quotes and costs, and business research stay private and must never be copied here.
+See `CLAUDE.md` for the exact rules.
 
 ## Layout
 
