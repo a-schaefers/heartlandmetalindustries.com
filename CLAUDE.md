@@ -162,6 +162,20 @@ VidLab setup; never write it into this repo.
   claims the facts do not support.
 - Record the model and prompt of each generated picture that ships in `assets/img/CREDITS.md`.
 
+## Site watch (owner, 2026-12-12, standing authorization)
+
+Agents keep developing products in `../domestic_product_manufacturing`. Every 30 minutes (a Claude Code
+cron job, `11,41 * * * *`, which lives only while a session is open and must be re-created in a new session,
+and which expires after 30 days) a pass checks that repo for work that is **website-worthy and complete**
+(a settled spec, accurate renders or prototype photos, honest origin wording, nothing failing an audit gate
+in a way that would make a public fact wrong) and puts it in the right lane (garage, grill or garden): a
+product page with its design render, Banana Pro concept pictures checked against the spec, the facts, and a
+blog post only for a milestone. It also corrects existing pages when the private repo changes. The owner has
+pre-approved these additions: no asking, but every change goes through a branch, a pull request and the
+`check`, and the merge deploys. Half-done work waits for a later pass; with nothing to add, nothing is
+committed. The never-publish list above still binds (prices, costs, suppliers, demand, CAD, placeholders,
+unsupported claims). State between passes: `~/.cache/heartland-site-watch/last-sha`.
+
 ## Hosting (read before merging or deploying)
 
 - GitHub repo: `a-schaefers/heartlandmetalindustries.com` (public). Cloudflare holds the zone.
