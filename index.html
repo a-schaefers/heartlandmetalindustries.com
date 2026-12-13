@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heartland Metal Industries</title>
+  <meta name="description" content="Heartland Metal Industries: well-built metal products, designed in the heartland. Coming soon.">
+  <style>
+    :root { --bg: #f4f1ec; --fg: #1d1f21; --muted: #5b6168; --accent: #b4491f; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #16181a; --fg: #ecebe8; --muted: #9aa0a6; --accent: #e07a4f; }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: var(--bg); color: var(--fg);
+      font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { padding: 2rem 16px; max-width: 36rem; text-align: center; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 7vw, 3rem); letter-spacing: .02em; }
+    .rule { width: 4rem; height: 4px; margin: 1rem auto; background: var(--accent); border: 0; }
+    p { margin: .5rem 0; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Heartland Metal Industries</h1>
+    <hr class="rule">
+    <p>Well-built metal products, designed in the heartland.</p>
+    <p><strong>Coming soon.</strong></p>
+  </main>
+</body>
+</html>
