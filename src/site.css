@@ -118,6 +118,9 @@
   a { @apply text-turq underline decoration-turq/40 decoration-1 underline-offset-4; }
   a:hover { @apply text-surf decoration-current; }
   :focus-visible { @apply rounded-[4px] outline-[3px] outline-turq outline-offset-4; }
+  /* A heading, or the page, takes focus when a view opens (src/app.ts: so a screen reader lands on it); it is
+     not a control, so it gets no ring (a touch on mobile used to draw one round the whole title). */
+  :is(h1, h2, main, section, div)[tabindex="-1"]:focus-visible { outline: none; }
   b, strong { @apply font-semibold; }
   code { @apply rounded-sm bg-mesa px-[.35em] py-[.1em] font-mono text-[.85em] leading-[normal] font-normal; }
   h1, h2, h3 { @apply font-display font-normal; text-wrap: balance; }
