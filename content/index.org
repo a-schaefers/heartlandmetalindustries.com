@@ -1,0 +1,126 @@
+#+TITLE: Heartland Metal Industries
+#+AUTHOR: Heartland Metal Industries
+#+HTML_DOCTYPE: html5
+#+OPTIONS: html-style:nil
+#+OPTIONS: num:nil
+#+OPTIONS: toc:nil
+#+OPTIONS: title:nil
+
+#+HTML_HEAD: <meta name="theme-color" content="#0d1f21">
+#+HTML_HEAD: <meta name="color-scheme" content="dark">
+#+HTML_HEAD: <link rel="icon" href="/favicon.ico" sizes="48x48">
+#+HTML_HEAD: <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+#+HTML_HEAD: <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+#+HTML_HEAD: <link rel="manifest" href="/manifest.webmanifest">
+# The page's styles are site.css (Tailwind): the classes in the HTML blocks below are
+# styled there, by name. The fonts are site.css's too, served from here.
+
+# The sections tagged :view: aren't in index.html: site.el puts them in the page's data
+# and src/app.ts shows one at a time here, picked from the menu. Each page's address has
+# its own view, and the build draws that one in here too, so it's on screen before the
+# script runs. The products are Org too (products.org, products/), drawn by site.el the
+# same way. A picture is written <!--pic:ID|alt text--> in an export block (ID is a file
+# set in assets/img/, <!--pic:ID:eager|...--> for the first thing on a page).
+#+BEGIN_EXPORT html
+<main id="app"></main>
+#+END_EXPORT
+
+* Home :view:
+:PROPERTIES:
+:CUSTOM_ID: home
+:HIDE_TITLE: t
+:DESCRIPTION: Heartland Metal Industries designs metal things for the garden, the grill and the garage, and has its parts made in the United States wherever it can. Coming soon.
+:IMAGE: hero
+:IMAGE_ALT: Dusk in a Southern backyard: a black steel smoker, a raised metal garden bed full of tomatoes and zinnias, and a garage with its workbench lit up inside, under a live oak
+:KICKER: Coming soon
+:END:
+
+#+BEGIN_EXPORT html
+<section class="hero">
+  <!--pic:hero:eager|Dusk in a Southern backyard: a black steel smoker, a raised metal garden bed full of tomatoes and zinnias, and a garage with its workbench lit up inside, under a live oak-->
+  <div class="hero-copy">
+    <h1>Heartland Metal Industries</h1>
+    <p>Metal things for the garden, the grill and the garage</p>
+    <span class="plaque">Coming soon</span>
+  </div>
+</section>
+<section class="home-lanes" aria-label="What we are working on">
+  <a class="lane-card" href="/products/garage/" data-theme="garage">
+    <!--pic:garage|-->
+    <span class="lane-card-body"><strong>The garage</strong><span>First designs are here, over-built on purpose</span></span>
+  </a>
+  <a class="lane-card" href="/products/grill/" data-theme="grill">
+    <!--pic:grill|-->
+    <span class="lane-card-body"><strong>The grill</strong><span>Racks and rests for the cookout</span></span>
+  </a>
+  <a class="lane-card" href="/products/garden/" data-theme="garden">
+    <!--pic:garden|-->
+    <span class="lane-card-body"><strong>The garden</strong><span>Beds, trellises and porch pieces for the yard</span></span>
+  </a>
+</section>
+<section class="promise">
+  <p class="promise-line">We have our parts made in the United States wherever we can</p>
+  <p class="promise-note">When a product ships, we will say exactly which steps happen where</p>
+</section>
+<section class="nudge">
+  <p>Tell us what you would like us to build</p>
+  <a class="button" href="/contact/">Write to us</a>
+</section>
+#+END_EXPORT
+
+* About :view:
+:PROPERTIES:
+:CUSTOM_ID: about
+:DESCRIPTION: Just a guy in New Mexico making things with CAD and having fun with it, looking at selling through Amazon, Etsy, Stripe direct and more.
+:IMAGE: me
+:IMAGE_ALT: A smiling man in a backwards black cap, a mustache and a patterned short-sleeved shirt
+:KICKER: About
+:END:
+
+#+BEGIN_EXPORT html
+<div class="about">
+<figure class="portrait"><!--pic:me|A smiling man in a backwards black cap, a mustache and a patterned short-sleeved shirt--></figure>
+<div class="about-text">
+#+END_EXPORT
+I'm just a dude based in New Mexico, USA, making stuff with CAD and having fun with it. I'm looking at selling through Amazon, Etsy, Stripe direct and more.
+
+To learn more about me, see @@html:<a href="https://adamschaefers.com" target="_blank" rel="noopener">adamschaefers.com</a>@@.
+
+Right now we are designing. Nothing on this site is for sale yet.
+#+BEGIN_EXPORT html
+</div>
+</div>
+#+END_EXPORT
+
+* Contact :view:
+:PROPERTIES:
+:CUSTOM_ID: contact
+:DESCRIPTION: Write to Heartland Metal Industries: ask about something we are working on, or tell us what you would like us to build.
+:IMAGE: hero
+:IMAGE_ALT: Dusk in a Southern backyard: a black steel smoker, a raised metal garden bed full of tomatoes and zinnias, and a garage with its workbench lit up inside, under a live oak
+:KICKER: Contact
+:END:
+
+Ask about something we are working on, or tell us what you would like us to build. We read every message.
+
+#+BEGIN_EXPORT html
+<div id="contact-mount"></div>
+<noscript><p>The form needs JavaScript for its bot check.</p></noscript>
+#+END_EXPORT
+
+* Privacy and terms :view:
+:PROPERTIES:
+:CUSTOM_ID: privacy
+:DESCRIPTION: We collect nothing when you visit. If you write to us through the contact form, we get what you type, and nothing here is for sale yet.
+:IMAGE: hero
+:IMAGE_ALT: Dusk in a Southern backyard: a black steel smoker, a raised metal garden bed full of tomatoes and zinnias, and a garage with its workbench lit up inside, under a live oak
+:KICKER: Privacy and terms
+:END:
+
+We collect nothing when you visit this site: no accounts, no ads, no analytics and no cookies of our own.
+
+If you write to us through the contact form, we receive the name, email address and message you type, and we use them to reply. Cloudflare runs the form's bot check.
+
+Nothing here is for sale yet. Pictures of products that are not built are concepts, and sizes and weights are planning figures that can change.
+
+Use this site as you like, and please do not copy our pictures or designs without asking.

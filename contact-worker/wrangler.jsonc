@@ -1,0 +1,22 @@
+// The contact form's handler (the form in ../index.html). Deploy: cd contact-worker && npx wrangler deploy
+// One-time secrets (never committed): wrangler secret put TURNSTILE_SECRET, wrangler secret put CONTACT_TO
+{
+  "name": "heartlandmetalindustries-contact",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-01",
+  "observability": { "enabled": true },
+  // No fixed destination here: the inbox is the CONTACT_TO secret, so no personal address is in this
+  // public repo. It must be a verified Email Routing destination address on the account.
+  "send_email": [{ "name": "EMAIL" }],
+  // 3 sends per minute per IP. Turnstile is the first gate in front of it.
+  "ratelimits": [
+    { "name": "SEND_LIMIT", "namespace_id": "3002", "simple": { "limit": 3, "period": 60 } }
+  ],
+  "vars": {
+    "TURNSTILE_HOSTNAME": "heartlandmetalindustries.com"
+  },
+  "routes": [{ "pattern": "contact-api.heartlandmetalindustries.com", "custom_domain": true }],
+  // Only at contact-api.heartlandmetalindustries.com: no workers.dev or preview addresses.
+  "workers_dev": false,
+  "preview_urls": false
+}

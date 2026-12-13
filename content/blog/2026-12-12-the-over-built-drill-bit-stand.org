@@ -1,0 +1,40 @@
+#+TITLE: The over-built drill bit stand
+#+DESCRIPTION: A stainless stand for 29 drill bits, over-built on purpose.
+#+FEATURED: blog/drill-stand-scene-2.jpg
+#+IMAGE: blog/drill-stand-scene-2.jpg
+
+I wanted to see how far I could take a drill bit stand, so I over-built one.
+
+It holds 29 fractional bits, 1/16 in to 1/2 in by 64ths, each in its own hole in size order. Three stainless steel parts, four screws, four rubber feet, rounded corners and deburred edges, and nothing painted that could chip into the bits. I drew it in CAD, checked it in 3D, and put it through round after round of review.
+
+The facts are on @@html:<a href="/products/garage/drill-bit-index-stand/">the stand's own page</a>@@. It is not built yet, so the pictures below are renders of the design and concept pictures made from it.
+
+#+CAPTION: Design render, three quarter view, with no bits in it.
+#+ATTR_HTML: :alt Design render of the stand seen from a corner, a low stainless base with a long row of empty holes :class wide
+[[file:blog/drill-stand-render-3q.jpg]]
+
+#+CAPTION: Design render, front view.
+#+ATTR_HTML: :alt Design render of the stand seen from the front, with no bits in it :class wide
+[[file:blog/drill-stand-render-front.jpg]]
+
+#+CAPTION: Design render with illustrative bits. The bits are stand-ins and the colours are not the stainless finish.
+#+ATTR_HTML: :alt Design render of the stand from a corner with twenty-nine illustrative bits standing in two rows, tallest at one end :class wide
+[[file:blog/drill-stand-render-3q-bits.jpg]]
+
+#+CAPTION: Design render from the front, with illustrative bits.
+#+ATTR_HTML: :alt Design render of the stand from the front with illustrative bits standing in two rows :class wide
+[[file:blog/drill-stand-render-front-bits.jpg]]
+
+#+CAPTION: Concept picture of the stand on a bench, made from the design render.
+#+ATTR_HTML: :alt A stainless stand on a wooden workbench holding drill bits upright in two rows, tallest to shortest, with a pencil and shavings beside it :class wide
+[[file:blog/drill-stand-scene-1.jpg]]
+
+#+CAPTION: Another concept picture, made from the design render.
+#+ATTR_HTML: :alt A stainless stand on a cluttered wooden workbench holding drill bits upright, with jars of screws behind it :class wide
+[[file:blog/drill-stand-scene-3.jpg]]
+
+#+CAPTION: An AI sketch of how it might look on a bench. The real stand will differ in details.
+#+ATTR_HTML: :alt A stainless steel stand on a workbench with drill bits in two staggered rows, in soft window light :class wide
+[[file:blog/drill-stand-ai-bench.jpg]]
+
+It was a lot of fun, and I'm not done yet. I just wish it wasn't so expensive, because I don't know how to sell it this way without losing money, yet. To be continued.

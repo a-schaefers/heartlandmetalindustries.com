@@ -1,0 +1,8 @@
+#+TITLE: Raised garden bed
+#+STAGE: Idea
+#+ORDER: 9
+#+SUMMARY: A flat-pack steel raised bed with clean bent corners.
+#+DESCRIPTION: An idea: a flat-pack steel raised garden bed.
+#+PIC: idea-raised-bed
+#+PIC_ALT: A black steel raised garden bed planted with tomatoes, peppers and herbs beside a wooden fence
+#+PAGE: no
