@@ -125,7 +125,7 @@
   button, input, textarea { font: inherit; }
   /* hidden hides, whatever display a class gives. */
   [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
-  img { @apply max-w-full; }
+  img { @apply h-auto max-w-full; }
   @variant motion-safe {
     a, button { transition: color .15s, background-color .15s, text-decoration-color .15s; }
   }

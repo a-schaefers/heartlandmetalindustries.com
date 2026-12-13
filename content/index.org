@@ -105,7 +105,7 @@ To learn more about me, see @@html:<a href="https://adamschaefers.com" target="_
 :KICKER: Contact
 :END:
 
-Ask about something I am working on, or tell me what you would like me to build. I read every message.
+Ask about something I am working on, or tell me what you would like me to build.
 
 #+BEGIN_EXPORT html
 <div id="contact-mount"><!--include:src/contact-form.html--></div>
