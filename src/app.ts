@@ -5,7 +5,7 @@
 // drawn, so it shows before this script runs), so the address bar always holds a link that
 // shares as the view on screen:
 //   /  /products/  /products/garage/  /products/garage/power-tool-wall-station/
-//   /about/  /contact/  /privacy/  /sitemap/
+//   /about/  /contact/  /sitemap/
 //   /blog/  /blog/2/  /blog/<entry slug>/
 //   (and in a local build, /blog/<draft slug>/: the address it will have once it's live)
 // Any other path gets 404.html, which shows Page not found.
@@ -66,9 +66,7 @@ const SHOWS: Omit<View, 'label'>[] = [
 const published = (v: Omit<View, 'label'>) => !v.section || v.section in sections;
 const TABS: View[] = SHOWS.filter(published).map(t => ({ ...t, label: data.tabs[t.route] }));
 // Views that aren't in the menu.
-const PAGES: View[] = ([
-    { route: 'privacy', label: 'Privacy and terms', section: 'privacy' },
-] as View[]).filter(published);
+const PAGES: View[] = [];
 const HOME = 'home';
 const RSS_ICON = '<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.2"/>';
 

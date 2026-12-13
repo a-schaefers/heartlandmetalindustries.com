@@ -35,7 +35,7 @@ done
 [ "$got" = "$(cat public/version.json)" ] || fail "/version.json is $got, not this build's $(cat public/version.json)"
 header "$h" cache-control | grep -qi 'must-revalidate\|max-age=0\|no-cache' || fail "/ isn't revalidated: $(header "$h" cache-control)"
 header "$h" content-security-policy | grep -q . || fail "/ has no Content-Security-Policy"
-for path in products/ products/garage/ blog/ about/ contact/ privacy/ sitemap/; do
+for path in products/ products/garage/ blog/ about/ contact/ sitemap/; do
   curl -fsS -o /dev/null "$site/$path?probe=$nonce" || fail "/$path doesn't answer"
 done
 code=$(curl -s -o /dev/null -w '%{http_code}' "$site/no-such-page/?probe=$nonce")

@@ -111,20 +111,3 @@ Ask about something I am working on, or tell me what you would like me to build.
 <div id="contact-mount"><!--include:src/contact-form.html--></div>
 <noscript><p>The form needs JavaScript for its bot check.</p></noscript>
 #+END_EXPORT
-
-* Privacy and terms :view:
-:PROPERTIES:
-:CUSTOM_ID: privacy
-:DESCRIPTION: I collect nothing when you visit. If you write to me through the contact form, I get what you type.
-:IMAGE: hero
-:IMAGE_ALT: Dusk in a Southern backyard: a black steel smoker, a raised metal garden bed full of tomatoes and zinnias, and a garage with its workbench lit up inside, under a live oak
-:KICKER: Privacy and terms
-:END:
-
-I collect nothing when you visit this site: no accounts, no ads, no analytics and no cookies of my own.
-
-If you write to me through the contact form, I receive the name, email address and message you type, and I use them to reply. Cloudflare runs the form's bot check.
-
-Designs shown here are works in progress: pictures can be concepts, and sizes and weights are planning figures that can change.
-
-Use this site as you like, and please do not copy my pictures or designs without asking.

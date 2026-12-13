@@ -1,2 +1,4 @@
 # Old addresses, read by Workers Static Assets (make dist copies this into public/).
 # www goes to the apex (the same pages answer at both until the zone redirect rule is set).
+/privacy /  301
+/privacy/ /  301

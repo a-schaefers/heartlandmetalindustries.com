@@ -9,7 +9,7 @@ This repository holds only the public site. The company's planning, designs and 
 separate private repository and are never copied here; product text and pictures are taken from it as
 they are finished (see `CLAUDE.md`).
 
-- `content/`: the Org sources. `index.org` (the home page, About, Contact, Privacy and terms),
+- `content/`: the Org sources. `index.org` (the home page, About, Contact),
   `products.org` and `products/<lane>/<slug>.org` (the products), `blog.org` and `blog/` (the blog).
 - `assets/`: the pictures (`assets/img/<id>-<width>.webp`, and `<id>-card.jpg` for link previews) and the
   fonts (Bevan and Libre Franklin, both SIL OFL). They are published under hashed names.
