@@ -216,6 +216,16 @@ unsupported claims). State between passes: `~/.cache/heartland-site-watch/last-s
   and the video fades out. It starts on the visitor's first move, or six seconds after the load, and pauses when
   off screen. `/?hero=debug` starts it at once and prints what it decides to the console. A new loop gets a
   new directory (`hero-v4`): `/video/*` is cached for good.
+- **The loop is parked, not restarted, on navigation (a single page app).** Leaving the home page moves the
+  playing `<video>` (with its hls.js and buffer) paused into a hidden `#hero-park` outside the drawn page
+  (`parkHero`, called by `show()` in `src/app.ts` before each view change); the home view drawn again takes it
+  back in place of its fresh placeholder (`unpark`) and it goes on from the same frame: no new request, no
+  re-fade, no new listeners. It is let go after ten minutes, with reduced motion, or on a fatal error; a loop
+  that proved too slow stays the still for the rest of the visit. The header, footer and photo strip are
+  outside the drawn region and never re-render. `make hero-check` (`scripts/hero-continuity.ts`, real Chromium
+  over CDP, a running site: `BASE=...`) walks home, Products, About, Blog, Contact and the Back button, asserts
+  the same element, playing within 250 ms, continuing, no new requests, then soaks 40 s. A stall counts only if
+  it lasts (`src/stall.ts`, tested in `scripts/stall.test.ts`): the loop seam fires `waiting` every pass.
 - Every lane and product page has "Back to categories" at the top only (never at the bottom), as a standard
   `.button` that goes to the front page's categories (`/#categories`, the lane cards). A product page also has
   "Back to the garage" (or grill, garden) beside it, to its lane's page, as the press site does for its
