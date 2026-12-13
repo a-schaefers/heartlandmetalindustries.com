@@ -181,6 +181,11 @@ VidLab setup; never write it into this repo.
   the real renders carry their note ("Design render. The drills are plain cylinders...").
 - **Prefer the real thing for products:** use the private repo's accurate renders and prototype photos
   first; use VidLab for atmosphere (Southern gardens, the BBQ, the garage) and for hero and background art.
+- **Show the work, freely (owner, 2026-12-13):** 3D renders and Banana Pro pictures are welcome all over the
+  site, not only one per product: they give it flair and a human touch, someone in a shop making things. Use
+  more of the private repo's renders (several angles, empty and in use) and Banana Pro scenes built from them
+  (on the bench, in the garage, at the cookout, in the garden). The accuracy rule above still holds for any
+  picture of a specific product, and the voice stays first person ("I'm making").
 - **No fake origin cues:** generated images must not carry flags, "Made in USA" text or other origin
   claims the facts do not support.
 - Record the model and prompt of each generated picture that ships in `assets/img/CREDITS.md`.
