@@ -1,0 +1,25 @@
+#+TITLE: Corner plant shelf
+#+STAGE: In design
+#+ORDER: 1
+#+SUMMARY: Four black steel shelves on three posts that fit into a corner, with a lip on each shelf to keep the pots on.
+#+DESCRIPTION: A corner plant shelf in textured black steel: four shelves with a raised front lip on three angle posts, bolted together. A pre-production concept.
+#+PIC: plant-stand
+#+PIC_ALT: A black steel corner shelf with four tiers of potted herbs and succulents in terracotta pots, standing in the corner of a bright room
+#+RENDER: render-plant-stand
+#+RENDER_ALT: Design render of the corner shelf: four shelves on three posts in a corner, with pots on each shelf
+#+RENDER_NOTE: Design render
+#+MORE: render-plant-stand-empty|Design render of the empty corner shelf: four shelves with faceted fronts and lips, on three angle posts
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+Four shelves for the corner of a porch or a room. Each shelf has two flanges that run along the walls and a front of two straight facets with a lip bent up, so a pot doesn't slide off the edge.
+
+The three posts are identical angles that go either end up, and every joint has two bolts. A strap that ties it to the wall comes with it and is meant to be used.
+
+* Facts
+- Shelves :: Four, 9 in apart, the top one about 35 in up
+- Posts :: Three identical 1.5 in steel angles, 35.75 in tall
+- Steel :: 0.074 in steel, laser cut and bent
+- Finish :: Textured black powder coat
+- Hardware :: 32 stainless bolts, two at every joint, rubber end caps and an anti-tip wall strap
+- Weight :: About 20 lb, computed from the drawings
+- Planned origin :: Laser cut and bent in the USA. I'm confirming where the powder coating is done before I say more

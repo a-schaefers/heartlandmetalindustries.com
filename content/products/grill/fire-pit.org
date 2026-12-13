@@ -1,0 +1,28 @@
+#+TITLE: Octagon fire pit
+#+STAGE: In design
+#+ORDER: 2
+#+SUMMARY: A flat-pack wood-burning fire pit of eight stainless steel panels that bolt together into an octagon.
+#+DESCRIPTION: A flat-pack octagonal wood-burning fire pit in 304 stainless steel: eight wall panels, four legs, an ash pan and a slotted grate that bolt together. A pre-production concept.
+#+PIC: fire-pit
+#+PIC_ALT: An octagonal stainless steel fire pit on a gravel patio at dusk, eight panels bolted at the corners on four legs, a wood fire burning on its grate
+#+RENDER: render-fire-pit
+#+RENDER_ALT: Design render of the fire pit: eight flat stainless panels joined at outward corner flanges, on four channel legs
+#+RENDER_NOTE: Design render
+#+MORE: render-fire-pit-top|Design render from above: the octagon of eight panels with the corner flanges standing outward
+#+MORE: fire-pit-flames|The stainless fire pit on gravel in low sun, logs burning inside the eight panels
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+A laser cannot roll a round shell, so this pit is eight flat panels instead. Each panel's edges are bent outward into flanges, and the flanges bolt back to back at every corner. Four legs bolt on, an ash pan sits on tabs at the bottom of the panels, and a flat slotted grate rests on four small chairs above it.
+
+Everything is bare 304 stainless steel, with no paint to burn off. It ships flat and goes together with a wrench.
+
+It has no lid, spark screen or cooking grate yet.
+
+* Facts
+- Size :: 36 in across the flats, 39 in across the corners, 19 in tall
+- Fire floor :: The grate sits about 9.8 in above the ground
+- Steel :: 304 stainless, 0.100 in for the walls, laser cut and bent, uncoated
+- Parts :: Eight identical wall panels, four legs, an ash pan, a slotted grate and four grate chairs
+- Hardware :: 40 stainless 1/4-20 bolts, button heads inside and acorn nuts on the seams
+- Weight :: About 105 lb of steel, computed from the drawings
+- Planned origin :: Laser cut and bent in the USA. The bolts are bought parts

@@ -1,0 +1,26 @@
+#+TITLE: Shoe rack
+#+STAGE: In design
+#+ORDER: 4
+#+SUMMARY: Three slotted aluminum shelves with a heel stop at the back, for the garage door or the mudroom.
+#+DESCRIPTION: A three-tier shoe rack in textured black aluminum: slotted shelves with heel stops, bolted between two side panels. A pre-production concept.
+#+PIC: shoe-rack
+#+PIC_ALT: A black three-tier shoe rack by a window holding boots and sneakers on slotted shelves
+#+RENDER: render-shoe-rack
+#+RENDER_ALT: Design render of the shoe rack: three slotted shelves between two side panels with windows
+#+RENDER_NOTE: Design render
+#+MORE: render-shoe-rack-shoes|Design render of the rack with shoe boxes on all three shelves
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+A shoe rack for the door in from the garage. Each of the three shelves is slotted so mud and water fall through, with a 1.5 in heel stop bent up at the back.
+
+The shelves bolt between two side panels with flanges and windows cut in them.
+
+* Facts
+- Size :: 33.1 in wide, 13.3 in deep, 20 in tall
+- Shelves :: Three, 7 in apart, 12.9 in of usable depth
+- Holds :: About 9 pairs of men's or 12 pairs of women's shoes
+- Material :: 0.063 in 5052 aluminum, laser cut and bent
+- Finish :: Textured black powder coat
+- Hardware :: 12 stainless bolts
+- Weight :: About 11 lb, computed from the drawings
+- Planned origin :: Laser cut and bent in the USA. I'm confirming where the powder coating is done before I say more

@@ -1,0 +1,25 @@
+#+TITLE: Griddle caddy, lite
+#+STAGE: In design
+#+ORDER: 3
+#+SUMMARY: The griddle caddy in plain aluminum: one open tub that clamps to the side shelf, with a magnetic bar for the tools.
+#+DESCRIPTION: A lighter griddle caddy in bare aluminum: one open tub that clamps to a flat-top griddle's side shelf, with a magnetic tool bar. A pre-production concept.
+#+PIC: griddle-caddy-lite
+#+PIC_ALT: A bare aluminum tub clamped to a griddle's side shelf, holding squeeze bottles, with a spatula and a scraper on a steel bar across its front
+#+RENDER: render-griddle-caddy-lite
+#+RENDER_ALT: Design render of the lite caddy: one open tub hanging from a flat jaw on a shelf, a C-clamp at each end and a bar across the front
+#+RENDER_NOTE: Design render
+#+MORE: render-griddle-caddy-lite-front|Design render of the lite caddy from the front, the tool bar across its outer wall
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+The same caddy as the black one, made simpler: one open tub with no dividers, in bare aluminum with every edge deburred and no coating.
+
+A flat jaw lies on the griddle's side shelf, two C-clamps hold it down, and the tub hangs in front of the shelf edge, away from the cooking surface.
+
+* Facts
+- Tub :: 12 in long, 4.5 in deep and 4 in tall outside, one open compartment
+- Body :: One piece of 0.063 in 5052 aluminum, laser cut, bent and deburred, uncoated
+- Mounting :: A flat jaw on top of the side shelf, held by two C-clamps (bought parts)
+- Tool bar :: A magnetic bar on the front wall, held by two screws in slots (a bought part, not chosen yet)
+- Drainage :: Six drain holes in the floor
+- Weight :: About 1.4 lb, computed from the drawings
+- Planned origin :: Body laser cut and bent in the USA. The clamps and the bar are bought parts

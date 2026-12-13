@@ -1,0 +1,26 @@
+#+TITLE: Raised garden bed
+#+STAGE: In design
+#+ORDER: 2
+#+SUMMARY: A 4 by 2 foot bed a foot deep, made of one panel type that bolts together, with a tie across the middle.
+#+DESCRIPTION: A bolt-together raised garden bed, 4 by 2 feet and 1 foot deep, in textured black aluminum: six identical panels, corner angles, splices and a cross-tie. A pre-production concept.
+#+PIC: raised-bed
+#+PIC_ALT: A black raised garden bed full of tomatoes, peppers, basil and marigolds in a sunny backyard, pine straw around it
+#+RENDER: render-raised-bed
+#+RENDER_ALT: Design render of the empty bed: a long black box of panels joined at outside corners and splices, with a tie across the middle
+#+RENDER_NOTE: Design render
+#+MORE: render-raised-bed-planted|Design render of the bed filled with soil and plants
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+Every side of this bed is made from the same panel: a C-channel with a rim folded in at the top and a flange at the bottom. Two panels make each long side and one makes each end, held by angles at the outside corners and a channel over the joint in each long side.
+
+A tie runs across the middle of the bed and keeps the long sides from bowing out under the soil. It has no bottom, so the roots go straight into the ground.
+
+* Facts
+- Size :: 47.8 in long, 24 in wide, 12 in deep
+- Soil :: About 7.2 cubic feet, filled to 1 in below the rim
+- Panels :: Six identical 23.75 by 12 in panels, four corner angles, two splice channels and a cross-tie
+- Material :: 0.063 in 5052 aluminum, laser cut and bent
+- Finish :: Textured black powder coat
+- Hardware :: 24 stainless bolts with nylon washers
+- Weight :: About 16 lb, computed from the drawings
+- Planned origin :: Laser cut and bent in the USA. I'm confirming where the powder coating is done before I say more

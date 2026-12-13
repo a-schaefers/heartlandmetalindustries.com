@@ -1,8 +1,0 @@
-#+TITLE: Porch plant stand
-#+STAGE: Idea
-#+ORDER: 9
-#+SUMMARY: A slim, multi-tier steel stand for the ferns and herbs on the porch.
-#+DESCRIPTION: An idea: a slim multi-tier steel plant stand.
-#+PIC: idea-plant-stand
-#+PIC_ALT: A slim black steel plant stand on a screened porch holding ferns, herbs and a flowering begonia
-#+PAGE: no
