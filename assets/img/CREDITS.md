@@ -6,7 +6,7 @@ photographs of real products, places or people. A concept picture of a design wa
 own render (the render went in as a reference picture), so it follows the real geometry; none is a photo
 of a built product, because none is built. The site does not caption mood art (see `CLAUDE.md`).
 `render-*` are Blender renders of the real design geometry from the private company repository, shown
-with their note. `me-*` is the owner's own photo. Fonts (Bevan, Libre Franklin) are SIL Open Font
+with their note. Fonts (Bevan, Libre Franklin) are SIL Open Font
 License, self-hosted from Google Fonts.
 
 Shared style suffix for the scenes: "Photorealistic natural film look, warm late-afternoon golden hour

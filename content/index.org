@@ -78,14 +78,13 @@
 :PROPERTIES:
 :CUSTOM_ID: about
 :DESCRIPTION: Just a guy in New Mexico making things with CAD and having fun with it, looking at selling through Amazon, Etsy, Stripe direct and more.
-:IMAGE: me
-:IMAGE_ALT: A smiling man in a backwards black cap, a mustache and a patterned short-sleeved shirt
+:IMAGE: garage
+:IMAGE_ALT: A garage workshop in evening light: a wall-mounted steel tool station with drills and a drill bit stand over a wooden workbench
 :KICKER: About
 :END:
 
 #+BEGIN_EXPORT html
 <div class="about">
-<figure class="portrait"><!--pic:me|A smiling man in a backwards black cap, a mustache and a patterned short-sleeved shirt--></figure>
 <div class="about-text">
 #+END_EXPORT
 I'm just a dude based in New Mexico, USA, making stuff with CAD and having fun with it. I'm looking at selling through Amazon, Etsy, Stripe direct and more.
