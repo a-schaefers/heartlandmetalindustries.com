@@ -7,7 +7,7 @@
 #+PIC_ALT: Four black steel trays on a garage wall: a deck holding eight cordless drills by their chucks, a charger shelf, an open shelf and a rail of S-hooks
 #+RENDER: render-wall-flagship
 #+RENDER_ALT: Design render of the four trays on a wall: eight chuck slots on the top deck, a charger shelf with a strip plate, an open shelf and a hook rail
-#+RENDER_NOTE: Design render. The drills are plain cylinders and the colours are not final.
+#+RENDER_NOTE: Design render. The drills are plain cylinders and the colours are not final. The drill slots shown are an earlier version.
 #+STATUS: Pre-production concept. Not yet built, tested or available.
 
 A garage wall is where cordless tools end up scattered. This station gives every drill a slot, every charger a shelf and every small tool a hook, in steel heavy enough that it is easy to trust.
@@ -18,7 +18,7 @@ Each tray is mounted on its own, with no uprights and no shared bracket, so one 
 - Size :: 32 in wide, 36 in tall, deepest shelf 11.5 in
 - Steel :: 0.104 in cold rolled steel, laser cut and bent
 - Finish :: Textured black powder coat
-- Drill deck :: Eight closed oval slots. A drill hangs by its chuck
+- Drill deck :: Eight drill slots. I'm reworking their shape, so the pictures show an earlier version
 - Charger shelf :: A plate that holds a power strip (the strip is bought separately and not chosen yet)
 - Open shelf :: One plain shelf for bags and cases
 - Hook rail :: Twelve slots and twelve S-hooks
