@@ -45,6 +45,7 @@
     <p>Metal things for the garden, the grill and the garage</p>
   </div>
 </section>
+<!--featured:garage/drill-bit-index-stand grill/griddle-caddy garden/raised-bed-->
 <section class="home-lanes" id="categories" aria-label="What I am working on">
   <a class="lane-card" href="/products/garage/" data-theme="garage">
     <!--pic:garage~(min-width: 72rem) 22rem, (min-width: 54rem) calc((100vw - 5.5rem) / 3), (min-width: 36rem) calc((100vw - 4rem) / 2), calc(100vw - 2.5rem)|-->

@@ -76,10 +76,10 @@
   --color-surf: var(--accent-hover);
 }
 :root { --accent: #e9b65a; --accent-hover: #f3cb7e; transition: --accent 1.2s ease, --accent-hover 1.2s ease; }
-/* The lanes' accents, on the page and on a lane's own cards and sections. */
-:is(:root, .lane-card, section.lane, .card)[data-theme="garage"], .card[data-lane="garage"] { --accent: #e9b65a; --accent-hover: #f3cb7e; }
-:is(:root, .lane-card, section.lane, .card)[data-theme="garden"], .card[data-lane="garden"] { --accent: #7cc4a4; --accent-hover: #9ad8bc; }
-:is(:root, .lane-card, section.lane, .card)[data-theme="grill"], .card[data-lane="grill"] { --accent: #e8835f; --accent-hover: #f2a27f; }
+/* The lanes' accents, on the page and on a lane's own cards, slides and sections. */
+:is(:root, .lane-card, section.lane, .card, .slide, .featured-dot)[data-theme="garage"], .card[data-lane="garage"] { --accent: #e9b65a; --accent-hover: #f3cb7e; }
+:is(:root, .lane-card, section.lane, .card, .slide, .featured-dot)[data-theme="garden"], .card[data-lane="garden"] { --accent: #7cc4a4; --accent-hover: #9ad8bc; }
+:is(:root, .lane-card, section.lane, .card, .slide, .featured-dot)[data-theme="grill"], .card[data-lane="grill"] { --accent: #e8835f; --accent-hover: #f2a27f; }
 @media (prefers-reduced-motion: reduce) { :root { transition: none; } }
 
 /* The fonts, self-hosted (site-fonts in site.el gives each a hashed name and publishes it from
@@ -180,7 +180,117 @@
   .hero-copy { @apply relative z-1 mx-auto w-full max-w-[72rem] px-5 pb-[clamp(32px,6vw,72px)]; }
   .hero h1 { @apply m-0 max-w-[7.4em] text-[clamp(2.6rem,9vw,5.6rem)] leading-none; }
   .hero-copy p { @apply mt-4 mb-0 max-w-[34rem] text-[clamp(1.125rem,2.4vw,1.375rem)] leading-[1.5] text-sand; }
-  .home-lanes { @apply mx-auto grid max-w-[72rem] grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-6 px-5 pt-[clamp(48px,8vw,96px)]; }
+
+  /* Featured designs carousel (matching press.merecatholicity.com's Featured reads, tuned to
+     this site's night-teal, cream and lane-accent palette): a row of large slides that scrolls and
+     snaps natively. Each slide sits on a blurred wash of its own photograph, its words beside it.
+     Once the client is live (.is-live, src/carousel.ts) a slide's picture and words wait off-stage
+     until it is in view, then rise in one after another; without script every slide simply shows. */
+  .featured { @apply mx-auto max-w-[72rem] px-5 pt-[clamp(40px,6vw,72px)]; }
+  .rule-head { @apply m-0 mb-6 flex items-center gap-4 font-display text-[1.125rem] leading-[1.2] font-normal text-dust; }
+  .rule-head::before, .rule-head::after { content: ""; @apply flex-1 border-t border-ridge; }
+  .featured-track {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto;
+    scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+    scrollbar-width: none; position: relative; outline-offset: 4px;
+    @apply rounded-[12px] border border-ridge;
+    box-shadow: 0 24px 60px rgb(0 0 0 / .45);
+  }
+  .featured-track::-webkit-scrollbar { display: none; }
+  .slide {
+    scroll-snap-align: start; scroll-snap-stop: always; position: relative; overflow: hidden; min-width: 0;
+    display: grid; grid-template-columns: minmax(260px, 44%) 1fr; gap: clamp(24px, 4.5vw, 52px); align-items: center;
+    padding: clamp(24px, 4.5vw, 48px); background: rgb(20 43 45 / .6); isolation: isolate;
+    /* A held finger swipes: no iOS link preview, no Android image menu, no text selection to
+       take the gesture over. */
+    -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+  }
+  .slide img { -webkit-user-drag: none; }
+  /* A mouse can drag the row (src/carousel.ts): a hand to show it, and no snapping while it moves. */
+  @media (hover: hover) and (pointer: fine) { .featured-track { cursor: grab; } }
+  .featured-track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+  .featured-track.is-dragging a { pointer-events: none; }
+  /* The wash: the product photograph itself, blurred, tinted with the page's night teal. */
+  .slide-wash { position: absolute; inset: -40px; z-index: -1; opacity: .7; }
+  .slide-wash img { width: 100%; height: 100%; object-fit: cover; filter: blur(42px) saturate(1.3) brightness(.55); transform: scale(1.15); }
+  .slide-wash::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgb(13 31 33 / .16), rgb(13 31 33 / .78) 54%);
+  }
+  .slide-media { @apply block; }
+  .slide-media img {
+    @apply block aspect-[3/2] h-auto w-full rounded-[8px] bg-mesa object-cover;
+    box-shadow: 0 20px 48px rgb(0 0 0 / .55);
+  }
+  .slide-text { min-width: 0; }
+  .slide-kicker { @apply m-0 mb-2 text-[.875rem] leading-[1.4] font-semibold; color: var(--accent); }
+  .slide-title { @apply m-0 text-[clamp(1.75rem,3.8vw,2.5rem)] leading-[1.12] font-normal; }
+  .slide-title a { @apply text-sand no-underline; }
+  .slide-title a:hover { color: var(--accent); }
+  .slide-lead {
+    @apply mt-4 mb-0 max-w-[46ch] text-[1.0625rem] leading-[1.55] text-bone;
+    display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .slide-actions { @apply mt-6 mb-0 flex flex-wrap items-center gap-x-5 gap-y-3; }
+  .slide-more { @apply text-[.9375rem] font-semibold text-dust no-underline; border-bottom: 1px solid var(--color-ridge); }
+  .slide-more:hover { @apply text-sand; border-bottom-color: currentColor; }
+  .slide-more::after { content: " →"; }
+
+  /* The entrance: the photograph settles and lifts, the words rise in turn. */
+  .featured.is-live .slide .slide-media img {
+    transform: scale(.92) rotate(-1.5deg); opacity: .6;
+    transition: transform .9s cubic-bezier(.2, .7, .2, 1), opacity .9s ease;
+  }
+  .featured.is-live .slide.is-active .slide-media img { transform: none; opacity: 1; }
+  .featured.is-live .slide-text > * {
+    opacity: 0; transform: translateY(14px);
+    transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+  }
+  .featured.is-live .slide.is-active .slide-text > * { opacity: 1; transform: none; }
+  .featured.is-live .slide.is-active .slide-text > :nth-child(2) { transition-delay: .08s; }
+  .featured.is-live .slide.is-active .slide-text > :nth-child(3) { transition-delay: .16s; }
+  .featured.is-live .slide.is-active .slide-text > :nth-child(4) { transition-delay: .24s; }
+  .featured.is-live .slide-wash { opacity: 0; transition: opacity 1.2s ease; }
+  .featured.is-live .slide.is-active .slide-wash { opacity: .7; }
+
+  .featured-nav { @apply mt-4 flex items-center justify-center gap-4; }
+  .featured-step {
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px;
+    font: 1.625rem/1 Georgia, "Times New Roman", serif;
+    @apply border border-ridge bg-mesa text-sand;
+  }
+  .featured-step:hover { @apply border-gold text-gold; }
+  /* Each dot is a 24px target (WCAG 2.5.8) drawn as a small pill inside it. */
+  .featured-dots { display: flex; }
+  .featured-dot {
+    width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer;
+    display: grid; place-items: center; transition: width .3s ease;
+  }
+  .featured-dot::before {
+    content: ""; width: 9px; height: 9px; border-radius: 999px;
+    background: color-mix(in srgb, var(--color-dust) 35%, var(--color-ridge));
+    transition: width .3s ease, background-color .3s ease;
+  }
+  .featured-dot[aria-current] { width: 34px; }
+  .featured-dot[aria-current]::before { width: 26px; background: var(--accent); }
+
+  @media (max-width: 45rem) {
+    .slide { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 20px; padding: 24px 20px 28px; }
+    .slide-media { width: 100%; max-width: 440px; }
+    .slide-wash::after { background: linear-gradient(180deg, rgb(13 31 33 / .22), rgb(13 31 33 / .84) 48%); }
+    .slide-lead { margin-left: auto; margin-right: auto; }
+    .slide-actions { justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .featured-track { scroll-behavior: auto; }
+    .featured.is-live .slide .slide-media img, .featured.is-live .slide-text > *, .featured.is-live .slide-wash {
+      transition: none; transform: none; opacity: 1;
+    }
+    .featured.is-live .slide-wash { opacity: .7; }
+    .featured-dot, .featured-dot::before { transition: none; }
+  }
+
+  .home-lanes { @apply mx-auto grid max-w-[72rem] grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-6 px-5 pt-[clamp(40px,6vw,64px)]; }
   .lane-card { @apply block overflow-hidden rounded-[8px] border border-ridge bg-mesa text-sand no-underline; border-top: 4px solid var(--accent); }
   .lane-card:hover { @apply text-sand; }
   .lane-card img { @apply block aspect-[4/3] h-auto w-full object-cover; }
