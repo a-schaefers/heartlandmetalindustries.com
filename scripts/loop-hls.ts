@@ -41,7 +41,9 @@ for (const rung of RUNGS) {
   mkdirSync(dir, { recursive: true });
   const run = spawnSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', input, '-an', '-map_metadata', '-1',
     '-vf', `scale=${rung.width}:${rung.height}:flags=lanczos,fps=${FPS},format=yuv420p`,
-    '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slower', '-crf', String(rung.crf),
+    // No B-frames: with them the first frame is shown 83 ms after zero, and a looping player finds nothing
+    // buffered at the start of every pass and stalls for a moment. Costs about 5% in size.
+    '-c:v', 'libx264', '-profile:v', 'high', '-bf', '0', '-preset', 'slower', '-crf', String(rung.crf),
     '-maxrate', String(rung.maxrate), '-bufsize', String(rung.maxrate * 2),
     // The segment starts on a key frame, and there is one every four seconds (the loop never seeks, so
     // more would only cost bytes); none at scene cuts.

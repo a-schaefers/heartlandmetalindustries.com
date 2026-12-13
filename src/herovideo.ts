@@ -112,11 +112,18 @@ export function heroVideo(root: ParentNode) {
         a.timer = window.setTimeout(() => giveUp(a, `no frame within ${START_WITHIN_MS / 1000} s`), START_WITHIN_MS);
         on(video, 'playing', () => {
             clearTimeout(a.timer);
+            const first = video.dataset.state !== 'playing';
             video.dataset.state = 'playing';
             video.classList.add('on');
-            say('playing', video.videoWidth + 'x' + video.videoHeight, 'via', a.hls ? 'hls.js' : 'native HLS');
+            if (first) say('playing', video.videoWidth + 'x' + video.videoHeight, 'via', a.hls ? 'hls.js' : 'native HLS');
         });
-        on(video, 'waiting', () => { if (video.dataset.state === 'playing') { say('stall', a.stalls + 1); if (++a.stalls > STALLS_ALLOWED) giveUp(a, 'stalled too often'); } });
+        // A real stall, mid-loop: the moment a loop wraps (the end, then the start) is not one.
+        on(video, 'waiting', () => {
+            const t = video.currentTime, d = video.duration || Infinity;
+            if (video.dataset.state !== 'playing' || t < 0.3 || t > d - 0.3) return;
+            say('stall at', t.toFixed(2), '#' + (a.stalls + 1));
+            if (++a.stalls > STALLS_ALLOWED) giveUp(a, 'stalled too often');
+        });
         const url = video.dataset.hls!;
         // The size is chosen once, from the screen and the link (a loop of one segment has nothing to
         // adapt to later), so the native player is given that size's own playlist, not the master.
