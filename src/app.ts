@@ -15,7 +15,9 @@
 
 import { html, render, nothing } from 'lit-html';
 import { unsafeHTML } from 'lit-html/directives/unsafe-html.js';
+import { ifDefined } from 'lit-html/directives/if-defined.js';
 import { mountContactForms } from './contact.ts';
+import { heroVideo } from './herovideo.ts';
 import { watchVersion } from './version.ts';
 import { zoomable } from './zoom.ts';
 import { copyLink } from './copylink.ts';
@@ -25,7 +27,7 @@ import { copyLink } from './copylink.ts';
 interface Section { id: string; title: string; html: string; theme: string; heading: boolean }
 interface Entry {
     slug: string; date?: string; dateLabel?: string; title: string; excerpt: string; html: string;
-    featured?: string; caption?: string; image?: string;
+    featured?: string; featuredSrc?: string; featuredSrcset?: string; featuredWidth?: number; featuredHeight?: number; caption?: string; image?: string;
     draft?: boolean; // in drafts/ (only a local build has them); its date, if it has one, is the one it's meant for
 }
 interface Collection {
@@ -148,10 +150,10 @@ const section = (s: Section) => html`
 // it on a narrow screen, no taller than most of the screen. Its listing shows it small (thumb).
 // A picture sits in its zoom button (zoomPictures).
 const MEDIA = '[&_img]:block [&_img]:h-auto [&_img]:w-full [&_img]:bg-mesa '
-    + 'narrow:[&_img]:mx-auto narrow:[&_img]:max-h-[75vh] narrow:[&_img]:w-auto narrow:[&_img]:max-w-full';
+    + 'narrow:[&_img]:mx-auto narrow:[&_img]:max-h-[75vh] narrow:[&_img]:w-full narrow:[&_img]:max-w-full narrow:[&_img]:object-contain';
 const featured = (e: Entry) => html`
     <figure class="float-right mb-5 ml-8 w-[min(18rem,45%)] narrow:float-none narrow:mx-0 narrow:w-full ${MEDIA}">
-        <img src=${e.featured} alt="">
+        <img src=${e.featuredSrc ?? e.featured} srcset=${ifDefined(e.featuredSrcset)} sizes=${ifDefined(e.featuredSrcset ? '(min-width: 40rem) 18rem, 100vw' : undefined)} width=${ifDefined(e.featuredWidth)} height=${ifDefined(e.featuredHeight)} alt="" fetchpriority="high" decoding="async">
         ${e.caption ? html`<figcaption class="leading-[1.5] [&_p]:m-0">${unsafeHTML(e.caption)}</figcaption>` : nothing}
     </figure>`;
 const thumb = (e: Entry) => e.featured;
@@ -175,7 +177,7 @@ function zoomPictures(root: ParentNode) {
 // A post's headings each get a link that copies the post's address at that heading
 // (copylink.ts). Their ids are made from their titles (site--heading-ids in site.el).
 function linkHeadings(root: ParentNode) {
-    for (const h of root.querySelectorAll<HTMLElement>('.post :is(h3, h4, h5)[id]:not([data-linked])')) {
+    for (const h of root.querySelectorAll<HTMLElement>('.post :is(h2, h3, h4, h5)[id]:not([data-linked])')) {
         h.dataset.linked = '1';
         copyLink(h, `${ORIGIN}${location.pathname}#${h.id}`);
     }
@@ -184,7 +186,7 @@ function linkHeadings(root: ParentNode) {
 // A listing entry: a post's excerpt (and its featured picture, small).
 const entry = (route: string, e: Entry) => html`
     <li class="entry flow-root border-t border-t-ridge py-8 [&_p]:m-0 [&_p]:mb-3 [&_p]:text-bone">
-        ${thumb(e) ? html`<a class="float-right mb-2 ml-6 w-32 narrow:w-24" href=${address(route, e.slug)} tabindex="-1" aria-hidden="true"><img class="block aspect-[4/5] w-full bg-mesa object-cover" src=${thumb(e)} alt="" loading="lazy"></a>` : nothing}
+        ${thumb(e) ? html`<a class="float-right mb-2 ml-6 w-32 narrow:w-24" href=${address(route, e.slug)} tabindex="-1" aria-hidden="true"><img class="block aspect-[4/5] w-full bg-mesa object-cover" src=${e.featuredSrc ?? thumb(e)} srcset=${ifDefined(e.featuredSrcset)} sizes=${ifDefined(e.featuredSrcset ? '8rem' : undefined)} width=${ifDefined(e.featuredWidth)} height=${ifDefined(e.featuredHeight)} alt="" loading="lazy" decoding="async"></a>` : nothing}
         ${dated(e, 'text-[.875rem]')}
         <h2 class="mx-0 mt-1 mb-2 font-display text-[1.375rem] leading-[1.25] font-normal"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h2>
         ${unsafeHTML(e.excerpt)}
@@ -315,6 +317,7 @@ const nav = document.getElementById('site-nav')!;
 const app = document.getElementById('app')!;
 const root = document.documentElement;
 let shown: string | null = null; // the address of the view on screen
+let drawn = false; // whether lit has drawn into #app (else it holds the page's own copy)
 
 // The menu is site.el's static HTML (each tab's link carries its route); the open tab is
 // marked here.
@@ -367,11 +370,17 @@ function show() {
     const at = addressOf(r);
     if (at === shown) return;
     menu(r.tab);
-    // The page came with its view drawn (site.el); lit draws beside what's there, so clear
-    // it the first time.
-    if (shown === null) app.replaceChildren();
-    render(view(r), app);
+    // The page came with its view drawn (site.el: every view but the 404's address, which only the
+    // script knows). The first time that copy is kept as it is (redrawing it would only move
+    // things); lit draws beside what is there, so the first draw of its own clears it.
+    if (shown === null && r.tab !== 'not-found' && app.childElementCount) drawn = false;
+    else {
+        if (!drawn) app.replaceChildren();
+        render(view(r), app);
+        drawn = true;
+    }
     mountContactForms(app);
+    heroVideo(app);
     zoomPictures(app);
     linkHeadings(app);
     anchorLinks(app, at);

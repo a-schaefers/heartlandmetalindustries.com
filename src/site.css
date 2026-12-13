@@ -45,8 +45,8 @@
   --color-teal: #3f8f93;
 
   --font-*: initial;
-  --font-sans: "Libre Franklin", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bevan", Georgia, "Times New Roman", serif;
+  --font-sans: "Libre Franklin", "Libre Franklin Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bevan", "Bevan Fallback", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --animate-backdrop-in: backdrop-in .35s ease-out;
@@ -84,6 +84,19 @@
 /* The fonts, self-hosted (site-fonts in site.el gives each a hashed name and publishes it from
    assets/fonts/; both are SIL OFL): Bevan, a heavy slab in the way of old shop signs, for the
    headlines; Libre Franklin, a classic American gothic, for the text (one variable file). */
+/* While a font loads, the text sets in a system font stretched to the web font's metrics (size-adjust
+   and the overrides, measured from the font files against Arial and Times New Roman), so the swap
+   moves nothing. */
+@font-face {
+  font-family: "Libre Franklin Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  size-adjust: 105.1%; ascent-override: 91.9%; descent-override: 23.4%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Bevan Fallback";
+  src: local("Times New Roman"), local("Liberation Serif"), local("Times");
+  size-adjust: 140.1%; ascent-override: 82.5%; descent-override: 32.2%; line-gap-override: 0%;
+}
 @font-face {
   font-family: "Bevan";
   font-style: normal;
@@ -153,6 +166,10 @@
   /* ---- Home: the photograph is the page. The headline sits on the calm dark side of it. */
   .hero { @apply relative grid min-h-[min(78svh,52rem)] items-end overflow-hidden; }
   .hero > img { @apply absolute inset-0 h-full w-full object-cover; object-position: 72% 50%; }
+  /* The loop (src/herovideo.ts) lies over the still and fades in once it plays. */
+  .hero > video { @apply absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-1000; object-position: 72% 50%; }
+  .hero > video.on { @apply opacity-100; }
+  @media (prefers-reduced-motion: reduce) { .hero > video { display: none; } }
   .hero::after { content: ""; background: linear-gradient(to top, var(--color-sky) 2%, rgb(13 31 33 / .6) 24%, rgb(13 31 33 / 0) 52%); @apply absolute inset-0; }
   .hero-copy { @apply relative z-1 mx-auto w-full max-w-[72rem] px-5 pb-[clamp(32px,6vw,72px)]; }
   .hero h1 { @apply m-0 max-w-[7.4em] text-[clamp(2.6rem,9vw,5.6rem)] leading-none; }
@@ -175,6 +192,9 @@
   .nudge p { @apply m-0 text-[1.25rem]; }
   .button { @apply inline-block rounded-[4px] bg-turq px-6 py-3 text-base font-semibold text-sky no-underline; }
   .button:hover { @apply bg-surf text-sky; }
+  /* The big way back to the front page's categories, on every lane and product page. */
+  .back { @apply my-6; }
+  .button-back { @apply flex w-full items-center justify-center gap-3 rounded-[8px] px-8 py-5 text-[1.375rem] leading-tight min-[40rem]:inline-flex min-[40rem]:w-auto; }
 
   /* ---- About: the portrait and the owner's own words */
   .about { @apply grid items-start gap-8 min-[40rem]:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]; }
@@ -220,7 +240,7 @@
   section.lane > h2 a { @apply text-sand no-underline hover:text-turq; }
   section.lane h2.group { @apply mt-8 text-[1.375rem]; }
   .product-body { @apply max-w-[44rem]; }
-  .product-body h3 { @apply mx-0 mt-10 mb-4 text-[1.5rem] leading-[1.2]; }
+  .product-body :is(h2, h3) { @apply mx-0 mt-10 mb-4 text-[1.5rem] leading-[1.2]; }
   .product-body p { @apply mt-0 mb-4; }
   .product-body dl { @apply m-0 grid gap-x-8 gap-y-3 border-t border-ridge pt-4 min-[40rem]:grid-cols-[9rem_minmax(0,1fr)]; }
   .product-body dt { @apply font-semibold text-dust; }
@@ -235,8 +255,8 @@
   /* ---- A post (the blog's entries): the HTML Org exports for it. As adamschaefers.com's. */
   .post { @apply leading-[1.65]; }
   .post-title { @apply m-0 mb-4 text-[clamp(1.75rem,5vw,2.75rem)] leading-[1.15]; }
-  .post h3, .post h4, .post h5 { @apply mx-0 mt-10 mb-3 leading-[1.3]; }
-  .post h3 { @apply text-[1.5rem]; }
+  .post h2, .post h3, .post h4, .post h5 { @apply mx-0 mt-10 mb-3 leading-[1.3]; }
+  .post h2, .post h3 { @apply text-[1.5rem]; }
   .post h4 { @apply text-[1.25rem]; }
   .post h5 { @apply text-[1.125rem]; }
   .post :is(p, ul, ol, dl, blockquote, pre, table, figure) { @apply mx-0 mt-0 mb-5; }
@@ -245,6 +265,8 @@
   .post blockquote { @apply ml-0 border-l-4 border-l-ridge pl-5 text-bone; }
   .post pre { @apply overflow-x-auto rounded-[8px] bg-mesa px-5 py-4 font-mono text-[.875rem] leading-[1.55] font-normal inset-ring inset-ring-ridge; }
   .post :is(img, video) { @apply h-auto max-w-full; }
+  /* A block from the first paint, as the zoom button (src/zoom.ts) makes it: wrapping it later moves nothing. */
+  .post :is(.figure, figure) :is(img, video) { @apply block; }
   .post figure { @apply mx-0; }
   /* A picture or video in a post's text (Org's div.figure, site.el): floated to a side by
      turns (site--alternate-figures), each below the last (its .figure-clear), the text running
@@ -261,13 +283,17 @@
   .post .figure-clear { @apply clear-both; }
   /* A post's picture grows into a large view on a click (app.ts, zoom.ts): its button takes
      no room of its own, and its .zoom-dialog (below) follows the figure. */
-  .post-zoom { all: unset; @apply block cursor-zoom-in; }
+  /* w-full: a block button still shrinks to fit its content, which for a picture that has not loaded
+     yet is nothing, and the page would jump when it arrives. */
+  .post-zoom { all: unset; @apply block w-full cursor-zoom-in; }
   .post-zoom:focus-visible { @apply outline-[3px] outline-offset-4 outline-turq; }
   .post-zoom.is-open img { @apply invisible; }
-  .post .figure.wide :is(img, video) { @apply mx-auto max-h-[80vh] w-auto max-w-full; }
+  /* Full width (not w-auto, which would drop the picture's width and height attributes and its reserved space
+     until it loads), capped in height, the rest of the box letterboxed. */
+  .post .figure.wide :is(img, video) { @apply mx-auto max-h-[80vh] w-full max-w-full object-contain; }
   @variant narrow {
     .post .figure:is(.left, .right) { @apply float-none m-0 mb-5 w-full; }
-    .post .figure :is(img, video) { @apply mx-auto max-h-[75vh] w-auto max-w-full; }
+    .post .figure :is(img, video) { @apply mx-auto max-h-[75vh] w-full max-w-full object-contain; }
   }
   .post figcaption { @apply mt-2 text-[.875rem] text-dust; }
   .post .post-license { @apply mt-12 border-t border-t-ridge pt-6 text-[.875rem] text-dust; }

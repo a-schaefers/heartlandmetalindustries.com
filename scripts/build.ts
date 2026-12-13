@@ -3,6 +3,8 @@
 //
 //   build/js/app.js    src/app.ts and everything it imports (lit-html from npm included), one
 //                      module bundled by esbuild, minified, with its source map
+//   build/js/hls.js    src/hls.ts: hls.js's light build apart, which src/herovideo.ts imports only when the
+//                      home hero's loop is going to play (not every browser needs it)
 //   build/site.css     src/site.css and the Tailwind utilities the templates use (src/, site.el),
 //                      compiled by Tailwind's CLI, minified
 //   build/brand/       the favicon and the other icons, drawn from one SVG (scripts/brand.ts)
@@ -43,6 +45,17 @@ await build({
   logLevel: 'warning',
 });
 console.log('build: build/js/app.js');
+await build({
+  absWorkingDir: ROOT,
+  entryPoints: ['src/hls.ts'],
+  outfile: 'build/js/hls.js',
+  bundle: true,
+  format: 'esm',
+  target: 'es2022',
+  minify: true,
+  logLevel: 'warning',
+});
+console.log('build: build/js/hls.js');
 mkdirSync(`${ROOT}build`, { recursive: true });
 writeFileSync(`${ROOT}build/site.css`, tailwind('src/site.css'));
 console.log('build: build/site.css');

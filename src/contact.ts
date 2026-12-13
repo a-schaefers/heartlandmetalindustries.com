@@ -35,28 +35,7 @@ export const SENT_CHECK = '<svg class="sent-check size-13 flex-none fill-none st
     + '<path class="stroke-4 [stroke-dasharray:34] in-[.is-arriving]:animate-draw-tick in-[.is-arriving]:[--len:34]" d="M15.5 27.5l7 7 14-15"/></svg>';
 export const SENT_TITLE = 'sent-title m-0 text-[.9375rem] leading-[1.5] font-semibold text-sand';
 export const SENT_NOTE = 'sent-note m-0 mt-1 text-dust';
-const LABEL = 'mb-2 block text-[.85rem] text-dust';
-const FIELD = 'box-border w-full rounded-[10px] border border-ridge bg-mesa px-4 py-3 text-sand '
-    + 'focus-visible:border-transparent focus-visible:outline-[2px] focus-visible:outline-offset-1 focus-visible:outline-turq';
-const FORM_HTML = `
-<div class="inquiry-card perspective-[1100px] perspective-origin-top [transition:height_.45s_cubic-bezier(.3,.7,.2,1)]">
-<form id="contact-form" class="grid grid-cols-[1fr_1fr] gap-x-5 gap-y-5 phone:grid-cols-[1fr] [&.is-leaving]:pointer-events-none [&.is-leaving]:origin-bottom [&.is-leaving]:animate-form-leave" action="${ACTION}" method="POST">
-  <div><label class="${LABEL}" for="cf-name">Name</label>
-    <input class="${FIELD}" id="cf-name" type="text" name="name" maxlength="200" autocomplete="name"></div>
-  <div><label class="${LABEL}" for="cf-email">Email</label>
-    <input class="${FIELD}" id="cf-email" type="email" name="email" maxlength="200" autocomplete="email" required></div>
-  <div class="col-span-full"><label class="${LABEL}" for="cf-message">Message</label>
-    <textarea class="${FIELD} min-h-36 resize-y" id="cf-message" name="message" maxlength="5000" rows="6" required></textarea></div>
-  <input class="${FIELD} absolute -left-[9999px]" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <div class="cf-turnstile col-span-full"></div>
-  <button class="button cursor-pointer [justify-self:start] border-0 disabled:cursor-progress disabled:opacity-60" type="submit">Send</button>
-  <p id="contact-status" class="col-span-full m-0 text-dust empty:hidden" role="status"></p>
-</form>
-<div class="${SENT_CARD}" tabindex="-1" hidden>
-  ${SENT_CHECK}
-  <div><p class="${SENT_TITLE}">Sent. Thank you</p><p class="${SENT_NOTE}">I will reply by email.</p></div>
-</div>
-</div>`;
+// The form itself is src/contact-form.html, in the page from the start.
 
 // The page is rendered client-side, so Turnstile is loaded once and rendered explicitly
 // into each freshly mounted form rather than scanning the page on load. src/store.ts
@@ -81,10 +60,11 @@ export function mountContactForms(root: ParentNode) {
     const mount = root.querySelector<HTMLElement>('#contact-mount');
     if (!mount || mount.dataset.mounted) return;
     mount.dataset.mounted = '1';
-    mount.innerHTML = FORM_HTML;
 
-    const card = mount.querySelector<HTMLElement>('.inquiry-card')!;
-    const form = mount.querySelector<ContactForm>('#contact-form')!;
+    const card = mount.querySelector<HTMLElement>('.inquiry-card');
+    const found = mount.querySelector<ContactForm>('#contact-form');
+    if (!card || !found) return;
+    const form: ContactForm = found;
     const status = form.querySelector<HTMLElement>('#contact-status')!;
     const button = form.querySelector('button')!;
     const sent = card.querySelector<HTMLElement>('.inquiry-sent')!;

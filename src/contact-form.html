@@ -1,0 +1,21 @@
+<!-- The contact form, drawn into the Contact view by site.el (an include marker in index.org's Contact view) so the page
+     has it from the first paint (a form that the script injects moves the page). src/contact.ts wires it up:
+     Turnstile on the first focus, the draft, the post, the sent card. Tailwind reads this file for its classes. -->
+<div class="inquiry-card perspective-[1100px] perspective-origin-top [transition:height_.45s_cubic-bezier(.3,.7,.2,1)]">
+<form id="contact-form" class="grid grid-cols-[1fr_1fr] gap-x-5 gap-y-5 phone:grid-cols-[1fr] [&.is-leaving]:pointer-events-none [&.is-leaving]:origin-bottom [&.is-leaving]:animate-form-leave" action="https://contact-api.heartlandmetalindustries.com/" method="POST">
+  <div><label class="mb-2 block text-[.85rem] text-dust" for="cf-name">Name</label>
+    <input class="box-border w-full rounded-[10px] border border-ridge bg-mesa px-4 py-3 text-sand focus-visible:border-transparent focus-visible:outline-[2px] focus-visible:outline-offset-1 focus-visible:outline-turq" id="cf-name" type="text" name="name" maxlength="200" autocomplete="name"></div>
+  <div><label class="mb-2 block text-[.85rem] text-dust" for="cf-email">Email</label>
+    <input class="box-border w-full rounded-[10px] border border-ridge bg-mesa px-4 py-3 text-sand focus-visible:border-transparent focus-visible:outline-[2px] focus-visible:outline-offset-1 focus-visible:outline-turq" id="cf-email" type="email" name="email" maxlength="200" autocomplete="email" required></div>
+  <div class="col-span-full"><label class="mb-2 block text-[.85rem] text-dust" for="cf-message">Message</label>
+    <textarea class="box-border w-full rounded-[10px] border border-ridge bg-mesa px-4 py-3 text-sand focus-visible:border-transparent focus-visible:outline-[2px] focus-visible:outline-offset-1 focus-visible:outline-turq min-h-36 resize-y" id="cf-message" name="message" maxlength="5000" rows="6" required></textarea></div>
+  <input class="box-border w-full rounded-[10px] border border-ridge bg-mesa px-4 py-3 text-sand focus-visible:border-transparent focus-visible:outline-[2px] focus-visible:outline-offset-1 focus-visible:outline-turq absolute -left-[9999px]" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="cf-turnstile col-span-full"></div>
+  <button class="button cursor-pointer [justify-self:start] border-0 disabled:cursor-progress disabled:opacity-60" type="submit">Send</button>
+  <p id="contact-status" class="col-span-full m-0 text-dust empty:hidden" role="status"></p>
+</form>
+<div class="inquiry-sent flex origin-[50%_0] items-center gap-5 rounded-2xl bg-mesa px-7 py-6 inset-ring inset-ring-ridge focus:outline-none [&.is-arriving]:animate-sent-arrive" tabindex="-1" hidden>
+  <svg class="sent-check size-13 flex-none fill-none stroke-turq [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 52 52" aria-hidden="true"><circle class="stroke-[2.5] [stroke-dasharray:145] in-[.is-arriving]:animate-draw-circle in-[.is-arriving]:[--len:145]" cx="26" cy="26" r="23"/><path class="stroke-4 [stroke-dasharray:34] in-[.is-arriving]:animate-draw-tick in-[.is-arriving]:[--len:34]" d="M15.5 27.5l7 7 14-15"/></svg>
+  <div><p class="sent-title m-0 text-[.9375rem] leading-[1.5] font-semibold text-sand">Sent. Thank you</p><p class="sent-note m-0 mt-1 text-dust">I will reply by email.</p></div>
+</div>
+</div>
