@@ -102,7 +102,6 @@
 @layer base {
   html { @apply bg-sky text-sand motion-safe:scroll-smooth; color-scheme: dark; }
   body { @apply m-0 bg-sky font-sans text-[1.125rem] leading-[1.65] font-normal antialiased; }
-  ::selection { @apply bg-turq text-sky; }
   a { @apply text-turq underline decoration-turq/40 decoration-1 underline-offset-4; }
   a:hover { @apply text-surf decoration-current; }
   :focus-visible { @apply rounded-[4px] outline-[3px] outline-turq outline-offset-4; }
