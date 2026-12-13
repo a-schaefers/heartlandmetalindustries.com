@@ -1,0 +1,28 @@
+#+TITLE: Griddle caddy
+#+STAGE: In design
+#+ORDER: 1
+#+SUMMARY: A black steel tub that clamps to a griddle's side shelf, with three compartments for bottles and a magnetic bar for the spatulas.
+#+DESCRIPTION: A steel caddy that clamps to the side shelf of a flat-top griddle: an open tub with three compartments for sauce bottles and a magnetic bar for spatulas, in textured black steel. A pre-production concept.
+#+PIC: griddle-caddy
+#+PIC_ALT: A black steel tub clamped to a griddle's side shelf at dusk, holding three squeeze bottles in three compartments, with a spatula and a scraper on a steel bar across its front
+#+RENDER: render-griddle-caddy
+#+RENDER_ALT: Design render of the caddy: an open tub with two dividers hanging from a flat jaw on a shelf, a C-clamp at each end and a bar across the front
+#+RENDER_NOTE: Design render. The clamps and the shelf are stand-ins, and the colours are not the textured black finish.
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+The bottles and the spatulas at a flat-top griddle need somewhere to live that isn't the cooking surface. This caddy hangs off the side shelf: a flat jaw lies on top of the shelf, two ordinary C-clamps hold it down, and the tub hangs in front of the shelf edge.
+
+The tub is one piece of bent steel with solid walls, so nothing drips through a mesh. Two dividers lift out, and a magnetic bar across the front holds the tools. It stays on the side shelf and does not touch the cooking surface.
+
+This first version has no paper towel holder. I'm working out whether to add one.
+
+* Facts
+- Tub :: 12 in long, 4.5 in deep and 4 in tall outside
+- Compartments :: Three, made by two lift-out steel dividers
+- Body :: One piece of 0.104 in cold rolled steel, laser cut and bent, with no welds
+- Finish :: Textured black powder coat
+- Mounting :: A flat jaw on top of the side shelf, held by two C-clamps (bought parts)
+- Tool bar :: A magnetic bar on the front wall, held by two screws in slots (a bought part, not chosen yet)
+- Drainage :: Six drain holes in the floor, two in each compartment
+- Weight :: About 7 lb of steel, computed from the drawings
+- Planned origin :: Body laser cut and bent in the USA. I'm confirming where the powder coating is done before I say more. The clamps and the bar are bought parts

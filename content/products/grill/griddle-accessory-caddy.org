@@ -1,8 +1,0 @@
-#+TITLE: Griddle accessory caddy
-#+STAGE: Idea
-#+ORDER: 9
-#+SUMMARY: A steel caddy for the spatulas, scrapers and bottles that live beside a flat-top griddle.
-#+DESCRIPTION: An idea: a steel caddy for griddle tools.
-#+PIC: idea-griddle-caddy
-#+PIC_ALT: A black steel caddy beside an outdoor griddle holding spatulas, a scraper, squeeze bottles and seasoning shakers
-#+PAGE: no
