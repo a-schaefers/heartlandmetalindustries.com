@@ -132,6 +132,9 @@ active sentences, no hype or slogans, no filler. Say what a thing is made of, ho
   Privacy and terms, the home page, lane intros, descriptions, kickers or cards (it also costs search
   ranking). The honest status belongs only on a specific product's page (its `#+STATUS:` line and its
   stage chip), where it stays. Never claim a product is available, though.
+- **No blog posts unless asked (owner, 2026-12-12):** never write or seed a blog post, draft or otherwise, that
+  the owner did not ask for. The blog has the owner's own posts only (the site watch may suggest a milestone
+  post in its summary, never create one).
 - **The one flag (owner, 2026-12-12):** a United States flag (inline SVG, accurate stripes and fifty stars)
   sits beside the promise line on the home page and nowhere else. It goes with that exact statement. Keep
   every other origin claim process-only as above, and do not put the flag on product pages, cards or pictures.
