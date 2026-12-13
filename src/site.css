@@ -124,7 +124,7 @@
   .bands { height: 12px; background: linear-gradient(var(--color-teal) 0 4px, var(--color-sand) 4px 8px, var(--color-chile) 8px 12px); }
   .site-nav { @apply mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-3; }
   .site-nav .brand { @apply flex items-center text-sand no-underline; }
-  .brand-logo { @apply block h-9 w-auto min-[40rem]:h-11; }
+  .brand-logo { @apply block h-10 w-auto min-[40rem]:h-[52px]; }
   .site-nav .brand:hover { @apply opacity-90; }
   .site-tabs { @apply flex flex-wrap gap-x-6 gap-y-1; }
   .site-tabs a { @apply border-b-2 border-transparent py-3 text-[1rem] font-semibold text-dust no-underline; }
