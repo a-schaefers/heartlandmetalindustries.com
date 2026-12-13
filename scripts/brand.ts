@@ -31,7 +31,7 @@ export function brandFiles(name: string, themeColor: string): Record<string, Buf
   const rounded = brand('icon.svg');
   const square = existsSync(ROOT + 'assets/brand/icon-square.svg') ? brand('icon-square.svg') : rounded;
   return {
-    'favicon.svg': rounded,
+    'favicon.svg': existsSync(ROOT + 'assets/brand/favicon.svg') ? brand('favicon.svg') : rounded,
     'favicon.ico': ico([16, 32, 48], rounded),
     'apple-touch-icon.png': Buffer.from(png(square, 180)),
     'icon-192.png': Buffer.from(png(rounded, 192)),
