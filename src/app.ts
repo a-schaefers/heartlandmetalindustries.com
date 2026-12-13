@@ -168,7 +168,7 @@ const dated = (e: Entry, cls: string) => e.draft
 // link wraps), grows into a large view on a click (zoom.ts). Each one's dialog goes after its
 // figure, out of reach of the figure's styles.
 function zoomPictures(root: ParentNode) {
-    for (const img of root.querySelectorAll<HTMLImageElement>('.post figure > img, .post .figure img, .banner > img, .render figure > img, .portrait > img')) {
+    for (const img of root.querySelectorAll<HTMLImageElement>('.post figure > img, .post .figure img, .banner > img, .render figure > img')) {
         if (img.closest('button, a')) continue;
         img.closest('figure, .figure')!.after(zoomable(img, 'post-zoom'));
     }
