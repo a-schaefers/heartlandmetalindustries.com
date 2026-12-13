@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // The hero loop as HLS: one short seamless clip cut into a ladder of sizes (360p to 1080p), each a
-// single CMAF segment (the whole 5 seconds, key frame first) with its init file and playlist, and a
+// single CMAF segment (the whole loop, key frame first) with its init file and playlist, and a
 // master playlist that names them with their bandwidth, size and codecs. It is the media domain
 // pipeline of ../adamschaefers.com simplified for a silent loop, and served from this site's own
 // static/ (no media domain). One segment per size because a loop that changes size midway would
 // show it on every pass; src/herovideo.ts picks the size once, from the connection and the screen.
 //
-//   node scripts/loop-hls.ts <source.mp4> <out dir, e.g. static/video/hero-v2>
+//   node scripts/loop-hls.ts <source.mp4> <out dir, e.g. static/video/hero-v3>
 //
 // Needs ffmpeg and ffprobe on PATH. The source should be the loop as generated (1080p or more,
 // first and last frames matching); nothing here makes a loop seamless.
@@ -43,8 +43,9 @@ for (const rung of RUNGS) {
     '-vf', `scale=${rung.width}:${rung.height}:flags=lanczos,fps=${FPS},format=yuv420p`,
     '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'slower', '-crf', String(rung.crf),
     '-maxrate', String(rung.maxrate), '-bufsize', String(rung.maxrate * 2),
-    // One key frame, at the start of the one segment (the loop never seeks, so more would only cost bytes).
-    '-g', String(Math.ceil(length * FPS)), '-keyint_min', String(Math.ceil(length * FPS)), '-sc_threshold', '0',
+    // The segment starts on a key frame, and there is one every four seconds (the loop never seeks, so
+    // more would only cost bytes); none at scene cuts.
+    '-g', String(Math.min(Math.ceil(length * FPS), 4 * FPS)), '-keyint_min', String(Math.min(Math.ceil(length * FPS), 4 * FPS)), '-sc_threshold', '0',
     '-f', 'hls', '-hls_time', String(Math.ceil(length)), '-hls_playlist_type', 'vod', '-hls_segment_type', 'fmp4',
     '-hls_fmp4_init_filename', 'init.mp4', '-hls_segment_filename', join(dir, 'seg-%d.m4s'), join(dir, 'index.m3u8')],
     { stdio: 'inherit' });

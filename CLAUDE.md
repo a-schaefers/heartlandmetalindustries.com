@@ -203,7 +203,7 @@ unsupported claims). State between passes: `~/.cache/heartland-site-watch/last-s
 ## The hero loop and the way back (owner, 2026-12-12)
 
 - The home hero carries a short seamless video loop over the still photograph, **streamed as HLS**
-  (`static/video/hero-v2/`: `master.m3u8` and four sizes, 360p to 1080p, each the whole loop as one CMAF segment;
+  (`static/video/hero-v3/`: `master.m3u8` and four sizes, 360p to 1080p, each the whole 8 second loop as one CMAF segment;
   made by `scripts/loop-hls.ts`, how in `assets/img/CREDITS.md`). `src/herovideo.ts` plays it: Apple's browsers
   natively (given the one size's own playlist), everywhere else hls.js's light build, which is its own file
   (`js/hls.<hash>.js`, named in a `<meta name="hls-script">`, imported only when the loop is going to play).
@@ -212,7 +212,7 @@ unsupported claims). State between passes: `~/.cache/heartland-site-watch/last-s
   or more than 1.5 s of latency; a loop that proves too slow (no frame in 10 s, or stalling twice) is dropped
   and the video fades out. It starts on the visitor's first move, or six seconds after the load, and pauses when
   off screen. `/?hero=debug` starts it at once and prints what it decides to the console. A new loop gets a
-  new directory (`hero-v3`): `/video/*` is cached for good.
+  new directory (`hero-v4`): `/video/*` is cached for good.
 - Every lane and product page has a big "Back to categories" button (top and bottom) that goes to the front
   page's categories (`/#categories`, the lane cards). Keep it when adding page types.
 

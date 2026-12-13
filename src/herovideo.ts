@@ -1,10 +1,10 @@
-// The home hero's moving picture: a 5 second seamless loop of the same photograph (a breeze in the
+// The home hero's moving picture: a seamless 8 second loop of the same photograph (a breeze in the
 // moss, smoke from the smoker), lying over the still and fading in once it plays. The still is
 // what paints first and what stays for anyone who should not get motion, or whose connection is
 // too slow for it.
 //
-// The loop streams as HLS (static/video/hero-v2/: master.m3u8 and four sizes, 360p to 1080p, each
-// the whole 5 seconds as one CMAF segment, made by scripts/loop-hls.ts):
+// The loop streams as HLS (static/video/hero-v3/: master.m3u8 and four sizes, 360p to 1080p, each
+// the whole loop as one CMAF segment, made by scripts/loop-hls.ts):
 // - Safari, and every browser on an iPhone or iPad, plays the playlist itself;
 // - elsewhere hls.js (its light build, js/hls.<hash>.js, fetched only now) plays it through Media
 //   Source Extensions;
@@ -31,7 +31,7 @@ const say = (...what: unknown[]) => { if (debug) console.info('[hero loop]', ...
 interface Connection { saveData?: boolean; effectiveType?: string; downlink?: number; rtt?: number }
 const connection = (): Connection | undefined => (navigator as Navigator & { connection?: Connection }).connection;
 
-/** The ladder (static/video/hero-v2/master.m3u8), by height: what the picture may need. */
+/** The ladder (static/video/hero-v3/master.m3u8), by height: what the picture may need. */
 const HEIGHTS = [360, 540, 720, 1080];
 const START_WITHIN_MS = 10_000;     // no frame by then: the connection is too slow
 const STALLS_ALLOWED = 2;           // the picture stalling more often than this: too slow
