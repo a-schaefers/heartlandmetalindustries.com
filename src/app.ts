@@ -17,7 +17,7 @@ import { html, render, nothing } from 'lit-html';
 import { unsafeHTML } from 'lit-html/directives/unsafe-html.js';
 import { ifDefined } from 'lit-html/directives/if-defined.js';
 import { mountContactForms } from './contact.ts';
-import { heroVideo } from './herovideo.ts';
+import { heroVideo, parkHero } from './herovideo.ts';
 import { watchVersion } from './version.ts';
 import { zoomable } from './zoom.ts';
 import { copyLink } from './copylink.ts';
@@ -370,6 +370,8 @@ function show() {
     const at = addressOf(r);
     if (at === shown) return;
     menu(r.tab);
+    // The home hero's loop leaves with the visitor, paused, and comes back where it was (herovideo.ts).
+    if (shown !== null) parkHero(app);
     // The page came with its view drawn (site.el: every view but the 404's address, which only the
     // script knows). The first time that copy is kept as it is (redrawing it would only move
     // things); lit draws beside what is there, so the first draw of its own clears it.

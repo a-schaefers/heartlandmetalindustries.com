@@ -1,4 +1,4 @@
-.PHONY: build run check check-dist typecheck test lighthouse
+.PHONY: build run check check-dist typecheck test lighthouse hero-check
 
 PORT ?= 8000
 
@@ -49,3 +49,9 @@ test:
 BASE ?= http://127.0.0.1:8791
 lighthouse:
 	node scripts/lighthouse.ts --base $(BASE)
+
+# The home hero's loop must go on, not restart, when the visitor leaves home and comes back: a real
+# Chromium over CDP drives it through several routes and soaks it. Serve the production build first
+# (as for `make lighthouse`); BASE can name the live site. Not part of `make check`.
+hero-check:
+	node scripts/hero-continuity.ts --base $(BASE)
