@@ -4,30 +4,55 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Heartland Metal Industries</title>
-  <meta name="description" content="Heartland Metal Industries: well-built metal products, designed in the heartland. Coming soon.">
+  <meta name="description" content="Heartland Metal Industries: plain, sturdy metal things for the garden, the grill and the garage. Coming soon.">
   <style>
-    :root { --bg: #f4f1ec; --fg: #1d1f21; --muted: #5b6168; --accent: #b4491f; }
+    /* Americana, after the colours of Church's "Our Banner in the Sky": teal, cream, coral and gold. */
+    :root {
+      --bg: #f6ecdf; --card: #fbf5ec; --ink: #2a1f1a; --muted: #5d4f46;
+      --teal: #2f6f73; --coral: #b4472a; --gold: #c8962f; --line: #dcc9b4;
+    }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #16181a; --fg: #ecebe8; --muted: #9aa0a6; --accent: #e07a4f; }
+      :root {
+        --bg: #14201f; --card: #1b2b2a; --ink: #efdccb; --muted: #b9ae9f;
+        --teal: #6fb3b6; --coral: #e8835f; --gold: #e9b65a; --line: #2f4543;
+      }
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; display: grid; place-items: center;
-      background: var(--bg); color: var(--fg);
-      font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 18px/1.6 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
     }
-    main { padding: 2rem 16px; max-width: 36rem; text-align: center; }
-    h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 7vw, 3rem); letter-spacing: .02em; }
-    .rule { width: 4rem; height: 4px; margin: 1rem auto; background: var(--accent); border: 0; }
-    p { margin: .5rem 0; color: var(--muted); }
+    .bands { height: 18px; background: linear-gradient(var(--teal) 0 6px, var(--bg) 6px 12px, var(--coral) 12px 18px); }
+    main { max-width: 44rem; margin: 0 auto; padding: 3rem 16px 2rem; }
+    header { text-align: center; }
+    h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.15; letter-spacing: .02em; }
+    .stars { margin: .75rem 0; color: var(--gold); letter-spacing: .6em; font-size: 1rem; }
+    .lede { margin: 0 auto; max-width: 30rem; color: var(--muted); font-size: 1.15rem; }
+    .grid { display: grid; gap: 16px; margin: 2.5rem 0 2rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+    .card { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--coral); padding: 1.1rem 1.2rem; }
+    .card:nth-child(2) { border-top-color: var(--gold); }
+    .card:nth-child(3) { border-top-color: var(--teal); }
+    .card h2 { margin: 0 0 .35rem; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: 1rem; }
+    .soon { text-align: center; font-weight: bold; color: var(--coral); letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
+    footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 1.5rem 16px 2.5rem; }
   </style>
 </head>
 <body>
+  <div class="bands" aria-hidden="true"></div>
   <main>
-    <h1>Heartland Metal Industries</h1>
-    <hr class="rule">
-    <p>Well-built metal products, designed in the heartland.</p>
-    <p><strong>Coming soon.</strong></p>
+    <header>
+      <h1>Heartland Metal Industries</h1>
+      <div class="stars" aria-hidden="true">&#9733; &#9733; &#9733;</div>
+      <p class="lede">Plain, sturdy metal things for the garden, the grill and the garage.</p>
+    </header>
+    <section class="grid" aria-label="What we are building">
+      <article class="card"><h2>For the garden</h2><p>Good-value pieces for the yard, the beds and the porch.</p></article>
+      <article class="card"><h2>For the grill</h2><p>Built for the cookout, the smoker and the tailgate.</p></article>
+      <article class="card"><h2>For the garage</h2><p>Over-built for the workbench and the wall, made to last.</p></article>
+    </section>
+    <p class="soon">Coming soon</p>
   </main>
+  <footer>&copy; Heartland Metal Industries</footer>
 </body>
 </html>

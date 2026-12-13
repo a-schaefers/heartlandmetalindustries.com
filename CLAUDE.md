@@ -22,6 +22,28 @@ supplier quotes and costs, margins and unit economics, business research (demand
 candidates, evidence), the `docs/` playbooks, owner to-dos and anything about accounts or spending.
 Never commit secrets or API tokens.
 
+## Look and voice (owner, 2026-12-12)
+
+The site is Americana, imagined from the Deep South (Florida, Georgia): the women want things for their
+gardens, the men want things for their BBQ and their garage. The owner is serious about America, so the
+look is warm, proud and plain-spoken.
+
+- **Look:** take the colours from Lérins America, the American shelf of `../merecatholicity.com`
+  (`press/src/press.css`, the `data-theme="america"` block): the palette of Frederic Church's *Our Banner
+  in the Sky*, with teal, cream, coral and gold. Serif type, banded stripes, restrained stars, light and
+  dark mode. Re-read that shelf for the mood before adding pages.
+- **Voice:** take it from the Pineroot Network's rules (`../a-new-organization/CLAUDE.md`, "Brand, tone"):
+  serious, adult, understated, plain active sentences, no hype or slogans, no filler. Say what a thing is
+  made of, how, and where.
+- **Lanes** (the private repo's positioning, a hypothesis it is still testing): men's items for the grill
+  and the garage are built to last a lifetime at premium prices; women's garden items are value-first.
+- **Made in America, said exactly:** the company makes as much as it can in the USA, and the site may say
+  so, but only in process-only wording that is true of that product ("Laser cut and bent in the USA", or
+  "Laser cut, bent and powder coated in the USA"). Never "Made in USA" or "American-made" unless the
+  private repo's origin rules say it qualifies. A flag or patriotic slogan counts toward the net
+  impression of origin, so keep stars and stripes as decoration, not as an origin claim, and re-check the
+  wording whenever a part's source changes. See "Origin impression" in the private repo's `company/brand.md`.
+
 ## Rules
 
 - Keep `CNAME` (contains `heartlandmetalindustries.com`) and `.nojekyll` in the repo root.

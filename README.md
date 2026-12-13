@@ -9,6 +9,11 @@ not a secret). Only finished, public-ready product text and pictures are copied 
 design files, supplier quotes and costs, and business research stay private and must never be copied here.
 See `CLAUDE.md` for the exact rules.
 
+## Look
+
+Americana, warm and plain-spoken: teal, cream, coral and gold, serif type, light and dark mode. Gardens,
+the grill and the garage. Details and the origin-wording rules are in `CLAUDE.md`.
+
 ## Layout
 
 - `index.html` is the placeholder home page (plain HTML and CSS, no build step).
