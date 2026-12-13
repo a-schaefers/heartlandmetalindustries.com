@@ -22,8 +22,8 @@
 :PROPERTIES:
 :SLUG: grill
 :TAGLINE: Racks and rests for the cookout
-:INTRO: Steel for the cookout: the smoker, the fire pit, the griddle and the tailgate. One idea is on the list so far.
-:DESCRIPTION: Steel for the cookout. One idea so far, a griddle accessory caddy.
+:INTRO: Steel for the cookout: the smoker, the fire pit, the griddle and the tailgate. First, a caddy for the griddle's side shelf.
+:DESCRIPTION: Steel for the cookout, starting with a caddy that clamps to a flat-top griddle's side shelf.
 :PIC: grill
 :PIC_ALT: A heavy steel grill with ribs and corn over glowing coals, a utensil rack, and mason jars of sweet tea on a picnic table under string lights
 :END:
