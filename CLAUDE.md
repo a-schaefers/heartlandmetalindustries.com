@@ -55,8 +55,8 @@ neither is committed. Paths in Org files are the site's addresses (`blog/photo.j
 The routes: `/` (home), `/products/`, `/products/<garden|grill|garage>/`, `/products/<lane>/<slug>/` (a
 design's own page; an idea has none), `/blog/`, `/blog/2/`, `/blog/<slug>/`, `/about/`, `/contact/`,
 `/sitemap/` (listed by `src/app.ts`, plus
-`sitemap.xml` for crawlers), and `404.html`. The menu is Products, Blog, About, Contact; the footer repeats
-those links (the Sitemap page exists but is not linked there, by the owner's call, 2026-12-13; there is no
+`sitemap.xml` for crawlers), and `404.html`. The menu is Products, Blog, About, Contact; the footer has
+Home and those links (the Sitemap page exists but is not linked there, by the owner's call, 2026-12-13; there is no
 privacy page, and `/privacy/` redirects home), the strip of dusk (`assets/img/strip-*`) across the bottom, and
 "© <year>" which `src/app.ts` keeps current (the build writes 2026 as the fallback).
 

@@ -1190,7 +1190,7 @@ open tab (aria-current), and `site--frame' marks it first for a page that has on
      (format "<div class=\"strip\" aria-hidden=\"true\">%s</div>"
              (replace-regexp-in-string "alt=\"\"" "alt=\"\"" (site--img strip nil "100vw")))
      "<div class=\"foot\"><nav class=\"foot-links\" aria-label=\"Footer\">"
-     "<a href=\"/products/\">Products</a><a href=\"/blog/\">Blog</a><a href=\"/about/\">About</a>"
+     "<a href=\"/\">Home</a><a href=\"/products/\">Products</a><a href=\"/blog/\">Blog</a><a href=\"/about/\">About</a>"
      "<a href=\"/contact/\">Contact</a></nav>"
      (format "<p class=\"copyright\">%s <span>© <span id=\"year\">%s</span> %s</span></p></div>" (site--logo-img "logo/mark.svg" "foot-mark" 32 "") site-year-fallback site-name))))
 
