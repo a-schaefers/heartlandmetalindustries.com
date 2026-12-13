@@ -570,9 +570,17 @@ tagged :noexport: are switched off; removing the tag switches one back on."
           (mapconcat (lambda (c) (format "<a href=\"%s\">%s</a>" (site--href (cdr c)) (site--attr (car c))))
                      trail "<span aria-hidden=\"true\">/</span>")))
 
-(defun site--back-button ()
-  "The big button that goes back to the categories on the front page (owner, 2026-12-12)."
-  "<p class=\"back\"><a class=\"button\" href=\"/#categories\"><span aria-hidden=\"true\">←</span> Back to categories</a></p>")
+(defun site--back-button (&optional lane)
+  "The way back, at the top of a lane or product page (owner, 2026-12-12): to the categories on
+the front page, and on a product page, with LANE, also to its lane's page (as the press site
+does).  Standard buttons, side by side."
+  (concat "<p class=\"back\"><a class=\"button\" href=\"/#categories\"><span aria-hidden=\"true\">←</span> Back to categories</a>"
+          (if lane
+              (format " <a class=\"button\" href=\"%s\"><span aria-hidden=\"true\">←</span> Back to %s</a>"
+                      (site--href (site--lane-path lane))
+                      (replace-regexp-in-string "\\`The " "the " (alist-get 'name lane) t))
+            "")
+          "</p>"))
 
 (defun site--item-card (item lane)
   "ITEM's card: its picture, stage, name and summary; a link to its page when it has one."
@@ -629,7 +637,7 @@ tagged :noexport: are switched off; removing the tag switches one back on."
                  (,(alist-get 'title item) . ,(site--item-path item))))
       (html . ,(concat (site--crumbs (cons (alist-get 'title index) "products")
                                      (cons (alist-get 'name lane) (site--lane-path lane)))
-                       (site--back-button)
+                       (site--back-button lane)
                        (site--chip (alist-get 'stage item))
                        (format "<p class=\"lede\">%s</p>" (site--attr (alist-get 'summary item)))
                        (format "<figure class=\"banner\">%s</figure>"
