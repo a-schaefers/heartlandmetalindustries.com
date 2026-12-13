@@ -20,6 +20,7 @@
 // It starts on the visitor's first move (or six seconds after the load) and an idle moment, pauses
 // when off screen or in a hidden tab, and is released when the visitor leaves the home page.
 import type Hls from 'hls.js';
+import { StallWatch } from './stall.ts';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -34,7 +35,7 @@ const connection = (): Connection | undefined => (navigator as Navigator & { con
 /** The ladder (static/video/hero-v3/master.m3u8), by height: what the picture may need. */
 const HEIGHTS = [360, 540, 720, 1080];
 const START_WITHIN_MS = 10_000;     // no frame by then: the connection is too slow
-const STALLS_ALLOWED = 2;           // the picture stalling more often than this: too slow
+const STALLS_ALLOWED = 2;           // lasting stalls (src/stall.ts) beyond this: too slow
 
 /** Why the loop should not be fetched at all here, or '' when it may be. */
 function reasonForStill(): string {
@@ -62,7 +63,7 @@ function wanted(video: HTMLVideoElement): number {
     return Math.min(want, cap);
 }
 
-interface Active { video: HTMLVideoElement; hls?: Hls; timer?: number; stalls: number; stop: () => void }
+interface Active { video: HTMLVideoElement; hls?: Hls; timer?: number; watch: StallWatch; stop: () => void }
 let active: Active | null = null;
 let hlsjs: Promise<typeof Hls | null> | undefined;
 
@@ -77,6 +78,7 @@ function giveUp(a: Active, why = '') {
     if (active !== a) return;
     say('gave up:', why || 'unspecified', 'state was', a.video.dataset.state);
     clearTimeout(a.timer);
+    a.watch.stop();
     a.video.classList.remove('on');
     a.video.pause();
     a.hls?.destroy();
@@ -99,7 +101,15 @@ export function heroVideo(root: ParentNode) {
     video.muted = true;
 
     const stopers: (() => void)[] = [];
-    const a: Active = { video, stalls: 0, stop: () => stopers.forEach(f => f()) };
+    const a: Active = {
+        video,
+        watch: new StallWatch({
+            allowed: STALLS_ALLOWED,
+            stuck: () => video.readyState < 3 && !video.paused,
+            tooSlow: () => giveUp(a, 'stalled too often'),
+        }),
+        stop: () => stopers.forEach(f => f()),
+    };
     const on = <T extends EventTarget>(target: T, type: string, fn: EventListener, options?: AddEventListenerOptions) => {
         target.addEventListener(type, fn, options);
         stopers.push(() => target.removeEventListener(type, fn));
@@ -112,18 +122,14 @@ export function heroVideo(root: ParentNode) {
         a.timer = window.setTimeout(() => giveUp(a, `no frame within ${START_WITHIN_MS / 1000} s`), START_WITHIN_MS);
         on(video, 'playing', () => {
             clearTimeout(a.timer);
+            a.watch.playing();
             const first = video.dataset.state !== 'playing';
             video.dataset.state = 'playing';
             video.classList.add('on');
             if (first) say('playing', video.videoWidth + 'x' + video.videoHeight, 'via', a.hls ? 'hls.js' : 'native HLS');
         });
-        // A real stall, mid-loop: the moment a loop wraps (the end, then the start) is not one.
-        on(video, 'waiting', () => {
-            const t = video.currentTime, d = video.duration || Infinity;
-            if (video.dataset.state !== 'playing' || t < 0.3 || t > d - 0.3) return;
-            say('stall at', t.toFixed(2), '#' + (a.stalls + 1));
-            if (++a.stalls > STALLS_ALLOWED) giveUp(a, 'stalled too often');
-        });
+        // A loop's seam fires 'waiting' on every pass: a stall counts only if it lasts (src/stall.ts).
+        on(video, 'waiting', () => { if (video.dataset.state === 'playing') { say('waiting at', video.currentTime.toFixed(2)); a.watch.waiting(); } });
         const url = video.dataset.hls!;
         // The size is chosen once, from the screen and the link (a loop of one segment has nothing to
         // adapt to later), so the native player is given that size's own playlist, not the master.
