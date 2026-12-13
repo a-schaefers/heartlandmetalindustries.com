@@ -136,9 +136,8 @@
 }
 
 @layer components {
-  /* ---- The frame: the three bands, the menu, the view, the footer */
+  /* ---- The frame: the menu, the view, the footer */
 
-  .bands { height: 12px; background: linear-gradient(var(--color-teal) 0 4px, var(--color-sand) 4px 8px, var(--color-chile) 8px 12px); }
   .site-nav { @apply mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-3; }
   .site-nav .brand { @apply flex items-center text-sand no-underline; }
   .brand-logo { @apply block h-10 w-auto min-[40rem]:h-[52px]; }

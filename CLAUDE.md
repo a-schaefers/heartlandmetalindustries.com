@@ -116,8 +116,7 @@ open page; it always has the drafts.
 The site is Americana, imagined from the Deep South (Florida, Georgia): the women want things for their
 gardens, the men want things for their BBQ and their garage. The owner is serious about America, so the
 look is warm, proud and plain-spoken. One dark "evening on the porch" theme: night teal (`#0d1f21`) and
-cream (`#f1e3cf`), gold (`#e9b65a`) as the one accent (the lanes' own accents are their pages'), a thin
-teal, cream and coral band at the very top, Bevan (a heavy sign-painter slab) for headlines and Libre
+cream (`#f1e3cf`), gold (`#e9b65a`) as the one accent (the lanes' own accents are their pages'), Bevan (a heavy sign-painter slab) for headlines and Libre
 Franklin for text (both OFL, self-hosted), and full-bleed photographs doing the work. The palette comes
 from Lérins America, the American shelf of `../merecatholicity.com` (`press/src/press.css`, the
 `data-theme="america"` block: Church's *Our Banner in the Sky*). The voice comes from the Pineroot
