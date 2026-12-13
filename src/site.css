@@ -198,6 +198,14 @@
   /* The way back to the front page's categories, at the top of every lane and product page: the
      same .button as every other button. */
   .back { @apply mt-4 mb-6 flex flex-wrap gap-3; }
+  .back .short { display: none; }
+  @variant narrow {
+    /* On a phone both fit in one row, short labels, tap targets still 48px tall. */
+    .back { @apply mt-3 mb-4 gap-2; }
+    .back .button { @apply flex-1 px-3 py-3 text-center text-[.9375rem] leading-[1.5] whitespace-nowrap; }
+    .back .long { display: none; }
+    .back .short { display: inline; }
+  }
 
   /* ---- About: the portrait and the owner's own words */
   .about { @apply grid items-start gap-8 min-[40rem]:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]; }
