@@ -211,17 +211,25 @@ unsupported claims). State between passes: `~/.cache/heartland-site-watch/last-s
 
 ## The hero loop and the way back (owner, 2026-12-12)
 
-- The home hero carries a short seamless video loop over the still photograph, **streamed as HLS**
-  (`static/video/hero-v3/`: `master.m3u8` and four sizes, 360p to 1080p, each the whole 8 second loop as one CMAF segment;
-  made by `scripts/loop-hls.ts`, how in `assets/img/CREDITS.md`). `src/herovideo.ts` plays it: Apple's browsers
-  natively (given the one size's own playlist), everywhere else hls.js's light build, which is its own file
-  (`js/hls.<hash>.js`, named in a `<meta name="hls-script">`, imported only when the loop is going to play).
-  The size is chosen once, from the screen and the connection. The still always paints first (it is the LCP
-  element) and stays, with no video fetched, for reduced motion, Save-Data, a 2G or under-half-a-megabit link
-  or more than 1.5 s of latency; a loop that proves too slow (no frame in 10 s, or stalling twice) is dropped
-  and the video fades out. It starts on the visitor's first move, or six seconds after the load, and pauses when
-  off screen. `/?hero=debug` starts it at once and prints what it decides to the console. A new loop gets a
-  new directory (`hero-v4`): `/video/*` is cached for good.
+- The home hero carries a seamless 8 second video loop over the still photograph, **streamed as HLS**
+  (`static/video/hero-v4/`: `master.m3u8` and five sizes, 240p to 1080p, each in four 2 second CMAF segments that
+  start on a key frame; made by `scripts/loop-hls.ts`, how in `assets/img/CREDITS.md`). `src/herovideo.ts` plays
+  it: Apple's browsers natively (given the one size's own playlist), everywhere else hls.js's light build, its
+  own file (`js/hls.<hash>.js`, named in a `<meta name="hls-script">`, imported only when the loop is going to
+  play). **The size is chosen once** from the screen (never taller than the picture needs, 540p at most on a
+  phone unless the link is quick) and the link (half of the browser's downlink estimate against what each
+  size really averages); hls.js may then step **down** if the link fails it, never up (a loop that changed size
+  midway would show it on every pass). **The first frame needs only the first segment** (25 to 440 KiB), which
+  is fetched in parallel with the hls.js file (`warm()`, by the ladder's file names). The still always paints
+  first (it is the LCP element) and stays, with no video fetched, for reduced motion, Save-Data, a 2G or
+  under-half-a-megabit link or more than 1.5 s of latency; a loop that proves too slow (no frame in 10 s, or
+  lasting stalls) is dropped for the rest of the visit and the video fades out. **It starts when the hero photo
+  has painted and the page has loaded, on the visitor's first move/scroll/touch/key or 2.5 s later**, and pauses
+  when off screen: starting earlier put its downloads inside Lighthouse's window (the score swung from 99 to
+  90); `make hero-ttff` measures the time to the first frame on throttled phone profiles. `/?hero=debug` starts
+  it at once and prints what it decides. A new loop gets a new directory (`hero-v5`): `/video/*` is cached for
+  good. **No `Link` preload header for the hero picture** (Early Hints for the fonts are fine): it made Chrome
+  fetch a different srcset candidate than the `<img>` and slowed the LCP.
 - **The loop is parked, not restarted, on navigation (a single page app).** Leaving the home page moves the
   playing `<video>` (with its hls.js and buffer) paused into a hidden `#hero-park` outside the drawn page
   (`parkHero`, called by `show()` in `src/app.ts` before each view change); the home view drawn again takes it

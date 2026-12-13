@@ -32,8 +32,8 @@ try {
   // (Page code as strings: this file is Node's, with no DOM types.)
   const probe = () => page.evaluate(`(() => {
     const v = document.querySelector('video.hero-video');
-    return v && { state: v.dataset.state || '', on: v.classList.contains('on'), paused: v.paused, t: v.currentTime, inPage: !!v.closest('#app'), id: v.__id || '' };
-  })()`) as Promise<{ state: string; on: boolean; paused: boolean; t: number; inPage: boolean; id: string } | null>;
+    return v && { state: v.dataset.state || '', on: v.classList.contains('on'), paused: v.paused, t: v.currentTime, d: v.duration, inPage: !!v.closest('#app'), id: v.__id || '' };
+  })()`) as Promise<{ state: string; on: boolean; paused: boolean; t: number; d: number; inPage: boolean; id: string } | null>;
   const until = async (fn: () => Promise<boolean>, ms: number) => { const end = Date.now() + ms; while (Date.now() < end) { if (await fn()) return true; await sleep(100); } return false; };
 
   await page.goto(`${base}/?hero=debug`, { waitUntil: 'load' });
@@ -59,7 +59,7 @@ try {
     check(sameElement, `${label}: back home it is the same <video> element, not a new one`);
     check(!back.paused && back.state === 'playing' && back.on, `${label}: within 250 ms it is playing and still faded in (state ${back.state}, on ${back.on}, paused ${back.paused})`);
     const jump = Math.abs(back.t - before.t);
-    const wrapped = Math.min(jump, 8.04 - jump);
+    const wrapped = Math.min(jump, back.d - jump);
     check(wrapped < 1.2 && !(before.t > 2 && back.t < 0.5), `${label}: it went on from where it was, not from the start  [${before.t.toFixed(2)} s before, ${back.t.toFixed(2)} s after]`);
     check(media === requestsBefore, `${label}: no new video or hls.js request on the round trip (${media - requestsBefore} made)`);
   }

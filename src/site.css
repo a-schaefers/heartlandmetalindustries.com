@@ -225,7 +225,10 @@
   h2.group { @apply m-0 mt-12 mb-6 text-[clamp(1.5rem,4vw,2rem)] leading-[1.2]; }
   .cards { @apply grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-6; }
   .card { @apply overflow-hidden rounded-[8px] border border-ridge bg-mesa; border-top: 4px solid var(--accent); }
-  .card-media { @apply block; }
+  /* A card's picture box has its exact size from its aspect ratio, so the browser may skip drawing it (and so
+     fetching its lazy picture) until it is near the screen, without anything moving: the pictures below the
+     first card no longer start downloading beside it, the largest paint of the Products page. */
+  .card-media { @apply block aspect-[4/3]; content-visibility: auto; contain-intrinsic-size: auto 18rem; }
   .card-media img { @apply block aspect-[4/3] h-auto w-full bg-sky object-cover; }
   .card-body { @apply px-5 py-5; }
   .card-body .chip { @apply mb-2; }

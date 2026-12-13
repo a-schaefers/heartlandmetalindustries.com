@@ -58,6 +58,16 @@ cp site-worker/_redirects "$out/_redirects"
   done < build/assets.txt
   # A card's name has a hash of what is on it.
   printf '\n/cards/*\n  Cache-Control: public, max-age=31536000, immutable\n'
+  # Early Hints (the zone has them on: Cloudflare turns a page's Link headers into a 103 sent before the page
+  # itself is ready): the two fonts every page needs. (Not the home page's hero picture: a preload header for
+  # it, with its srcset, made Chrome fetch a different candidate than the <img> used, and slowed the LCP.)
+  fonts=""
+  while read -r file hashed; do
+    case "$hashed" in
+      fonts/*.woff2) fonts="${fonts:+$fonts, }</$hashed>; rel=preload; as=font; type=\"font/woff2\"; crossorigin" ;;
+    esac
+  done < build/assets.txt
+  [ -z "$fonts" ] || printf '\n/*\n  Link: %s\n' "$fonts"
 
 } > "$out/_headers"
 # {"build": <12 hex of the hashed names>, "assets": {"app.js": <hash>, "site.css": <hash>}}: the two

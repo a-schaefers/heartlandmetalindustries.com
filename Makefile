@@ -1,4 +1,4 @@
-.PHONY: build run check check-dist typecheck test lighthouse hero-check
+.PHONY: build run check check-dist typecheck test lighthouse hero-check hero-ttff
 
 PORT ?= 8000
 
@@ -55,3 +55,7 @@ lighthouse:
 # (as for `make lighthouse`); BASE can name the live site. Not part of `make check`.
 hero-check:
 	node scripts/hero-continuity.ts --base $(BASE)
+
+# The time to the loop's first frame on throttled phone profiles (Fast 4G, Slow 4G, 4x CPU), cold visits.
+hero-ttff:
+	node scripts/hero-ttff.ts --base $(BASE) --runs 3
