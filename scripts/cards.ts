@@ -20,6 +20,9 @@ const FONTS = [
   { name: 'Libre Franklin', data: font('LibreFranklin-600.ttf'), weight: 600 as const, style: 'normal' as const },
 ];
 
+// The logo's mark, top left of every card (static/logo/mark.svg).
+const MARK = 'data:image/svg+xml;base64,' + readFileSync(ROOT + 'static/logo/mark.svg').toString('base64');
+
 export interface CardSpec { name: string; kicker: string; title: string; line: string; image: string; accent: string }
 
 const NIGHT = '#0d1f21', CREAM = '#f1e3cf', MUTED = '#b3beb6', TEAL = '#3f8f93', CORAL = '#de7856';
@@ -32,11 +35,9 @@ export async function renderCard(spec: CardSpec): Promise<Buffer> {
   const img = 'data:image/jpeg;base64,' + readFileSync(spec.image).toString('base64');
   const titleSize = spec.title.length > 34 ? 56 : spec.title.length > 22 ? 64 : 76;
   const tree = h('div', { display: 'flex', width: 1200, height: 630, background: NIGHT, color: CREAM, fontFamily: 'Libre Franklin' }, [
-    h('div', { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 700, height: 630, padding: '0 56px 48px 64px' }, [
+    h('div', { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: 700, height: 630, padding: '52px 56px 48px 64px' }, [
       h('div', { display: 'flex', flexDirection: 'column' }, [
-        h('div', { display: 'flex', flexDirection: 'column', width: 120, marginBottom: 44 }, [
-          h('div', { width: 120, height: 8, background: TEAL }), h('div', { width: 120, height: 8, background: CREAM }), h('div', { width: 120, height: 8, background: CORAL }),
-        ]),
+        h('img', { width: 104, height: 104, marginBottom: 36 }, undefined, { src: MARK, width: 104, height: 104 }),
         h('div', { display: 'flex', fontSize: 28, fontWeight: 600, color: spec.accent }, spec.kicker),
         h('div', { display: 'flex', fontFamily: 'Bevan', fontSize: titleSize, lineHeight: 1.08, marginTop: 20 }, spec.title),
         h('div', { display: 'flex', fontSize: 30, lineHeight: 1.35, color: MUTED, marginTop: 28, maxWidth: 560 }, spec.line),

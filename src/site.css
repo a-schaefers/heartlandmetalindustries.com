@@ -122,11 +122,12 @@
   /* ---- The frame: the three bands, the menu, the view, the footer */
 
   .bands { height: 12px; background: linear-gradient(var(--color-teal) 0 4px, var(--color-sand) 4px 8px, var(--color-chile) 8px 12px); }
-  .site-nav { @apply mx-auto flex max-w-[72rem] flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-5 py-4; }
-  .site-nav .brand { @apply font-display text-[1.25rem] leading-[1.2] text-sand no-underline; }
-  .site-nav .brand:hover { @apply text-turq; }
+  .site-nav { @apply mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-3; }
+  .site-nav .brand { @apply flex items-center text-sand no-underline; }
+  .brand-logo { @apply block h-9 w-auto min-[40rem]:h-11; }
+  .site-nav .brand:hover { @apply opacity-90; }
   .site-tabs { @apply flex flex-wrap gap-x-6 gap-y-1; }
-  .site-tabs a { @apply border-b-2 border-transparent py-1 text-[1rem] font-semibold text-dust no-underline; }
+  .site-tabs a { @apply border-b-2 border-transparent py-3 text-[1rem] font-semibold text-dust no-underline; }
   .site-tabs a:hover { @apply text-sand; }
   .site-tabs a[aria-current], .brand[aria-current] { @apply text-sand; }
   .site-tabs a[aria-current] { @apply border-turq; }
@@ -146,7 +147,8 @@
   .foot-links { @apply mb-3 flex flex-wrap gap-x-6 gap-y-2; }
   .foot-links a { @apply text-[1rem] font-semibold text-dust no-underline; }
   .foot-links a:hover { @apply text-sand; }
-  .copyright { @apply m-0 text-[.875rem] text-dust; }
+  .copyright { @apply m-0 flex items-center gap-3 text-[.875rem] text-dust; }
+  .foot-mark { @apply block h-8 w-auto; }
 
   /* ---- Home: the photograph is the page. The headline sits on the calm dark side of it. */
   .hero { @apply relative grid min-h-[min(78svh,52rem)] items-end overflow-hidden; }

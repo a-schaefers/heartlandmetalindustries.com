@@ -127,6 +127,9 @@ and INFO), lazily loaded; or for a video, a player.  A picture's or video's
 
 ;;; Pictures
 
+(defconst site--root (file-name-directory (or load-file-name buffer-file-name default-directory))
+  "The repository root, where site.el lives.")
+
 (defvar site--assets nil
   "The files given hashed names this build: (FILE . HASHED).")
 
@@ -847,6 +850,10 @@ under content/ (a post's picture, a JPEG or PNG)."
                                        (concat site-card-version "\0" kicker "\0" title "\0" line "\0" accent "\0"
                                                (with-temp-buffer
                                                  (set-buffer-multibyte nil)
+                                                 (insert-file-contents-literally (expand-file-name "static/logo/mark.svg" site--root))
+                                                 (buffer-string))
+                                               (with-temp-buffer
+                                                 (set-buffer-multibyte nil)
                                                  (insert-file-contents-literally file)
                                                  (buffer-string))))
                           0 10))
@@ -1017,13 +1024,27 @@ THEME (a lane's, or none) on <html>, framed for the page at PATH (`site--frame')
 
 ;;; The frame: the menu, and the view drawn before the script runs
 
+(defun site--svg-box (file)
+  "The width and height in the viewBox of the SVG FILE (under static/), as (W . H)."
+  (with-temp-buffer
+    (insert-file-contents (expand-file-name (concat "static/" file) site--root))
+    (if (re-search-forward "viewBox=\"[-0-9.]+ [-0-9.]+ \\([0-9.]+\\) \\([0-9.]+\\)\"" nil t)
+        (cons (string-to-number (match-string 1)) (string-to-number (match-string 2)))
+      (error "site: no viewBox in %s" file))))
+
+(defun site--logo-img (file class height alt)
+  "An <img> of the SVG FILE (under static/) at HEIGHT px, its width kept in proportion."
+  (let* ((box (site--svg-box file)) (w (round (* height (/ (car box) (cdr box))))))
+    (format "<img class=\"%s\" src=\"/%s\" width=\"%d\" height=\"%d\" alt=\"%s\" decoding=\"async\">"
+            class file w height alt)))
+
 (defun site--nav ()
   "The header: the three-band bar, the name as a link home and the menu, static HTML on
 every page (there before the script runs, and crawlers read it).  src/app.ts marks the
 open tab (aria-current), and `site--frame' marks it first for a page that has one."
   (concat "<div class=\"bands\" aria-hidden=\"true\"></div>"
           "<nav id=\"site-nav\" class=\"site-nav\" aria-label=\"Main\">"
-          (format "<a class=\"brand\" href=\"/\" data-route=\"home\">%s</a>" site-name)
+          (format "<a class=\"brand\" href=\"/\" data-route=\"home\">%s</a>" (site--logo-img "logo/lockup-horizontal.svg" "brand-logo" 44 site-name))
           "<div class=\"site-tabs\">"
           (mapconcat (pcase-lambda (`(,route ,href ,label))
                        (format "<a href=\"%s\" data-route=\"%s\">%s</a>" href route label))
@@ -1040,7 +1061,7 @@ open tab (aria-current), and `site--frame' marks it first for a page that has on
      "<div class=\"foot\"><nav class=\"foot-links\" aria-label=\"Footer\">"
      "<a href=\"/products/\">Products</a><a href=\"/blog/\">Blog</a><a href=\"/about/\">About</a>"
      "<a href=\"/contact/\">Contact</a><a href=\"/sitemap/\">Sitemap</a><a href=\"/privacy/\">Privacy and terms</a></nav>"
-     (format "<p class=\"copyright\">© <span id=\"year\">%s</span> %s</p></div>" site-year-fallback site-name))))
+     (format "<p class=\"copyright\">%s <span>© <span id=\"year\">%s</span> %s</span></p></div>" (site--logo-img "logo/mark.svg" "foot-mark" 32 "") site-year-fallback site-name))))
 
 (defun site--section-html (view)
   "VIEW as src/app.ts's `section' draws it: wrapped the way Org exports a section, with
