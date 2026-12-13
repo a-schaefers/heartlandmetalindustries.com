@@ -38,12 +38,13 @@
 #+BEGIN_EXPORT html
 <section class="hero">
   <!--pic:hero:eager|Dusk in a Southern backyard: a black steel smoker, a raised metal garden bed full of tomatoes and zinnias, and a garage with its workbench lit up inside, under a live oak-->
+  <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture data-hls="/video/hero-v3/master.m3u8"></video>
   <div class="hero-copy">
     <h1>Heartland Metal Industries</h1>
     <p>Metal things for the garden, the grill and the garage</p>
   </div>
 </section>
-<section class="home-lanes" aria-label="What I am working on">
+<section class="home-lanes" id="categories" aria-label="What I am working on">
   <a class="lane-card" href="/products/garage/" data-theme="garage">
     <!--pic:garage|-->
     <span class="lane-card-body"><strong>The garage</strong><span>First designs are here, over-built on purpose</span></span>
@@ -107,7 +108,7 @@ To learn more about me, see @@html:<a href="https://adamschaefers.com" target="_
 Ask about something I am working on, or tell me what you would like me to build. I read every message.
 
 #+BEGIN_EXPORT html
-<div id="contact-mount"></div>
+<div id="contact-mount"><!--include:src/contact-form.html--></div>
 <noscript><p>The form needs JavaScript for its bot check.</p></noscript>
 #+END_EXPORT
 

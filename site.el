@@ -76,6 +76,9 @@ a line in `site-out', for scripts/dist.sh to publish under those names.")
 (defconst site-script "build/js/app.js"
   "The page's script: src/app.ts and everything it imports, lit-html included, bundled
 by scripts/build.ts (make build runs it first).  Published as js/app.<hash>.js.")
+(defconst site-hls-script "build/js/hls.js"
+  "hls.js's light build (src/hls.ts), bundled apart by scripts/build.ts, published as
+js/hls.<hash>.js; a page's <meta name=\"hls-script\"> names it for src/herovideo.ts.")
 (defconst site-style "build/site.css"
   "The page's styles: src/site.css and the Tailwind utilities the templates use (src/
 and this file), compiled by scripts/build.ts.  Published as site.<hash>.css, from
@@ -122,13 +125,67 @@ and INFO), lazily loaded; or for a video, a player.  A picture's or video's
         (format "<video controls playsinline preload=\"metadata\" src=\"%s\"%s></video>"
                 (site--attr source)
                 (if class (format " class=\"%s\"" (site--attr class)) "")))
-    (funcall format source (org-combine-plists '(:loading "lazy") attributes) info)))
+    ;; Sized (a picture without its size shifts the page when it arrives) and decoded off the main thread.
+    (let* ((name (and (not (string-match-p "\\`https?:" source))
+                      (replace-regexp-in-string "\\`file:\\(//\\)?" "" source)))
+           ;; Beside the entry, or under content/ (an entry's pictures are named blog/x.jpg there).
+           (file (and name (seq-find #'file-exists-p
+                                     (list (expand-file-name name)
+                                           (expand-file-name name (file-name-directory (directory-file-name default-directory)))))))
+           (size (and file (site--image-size file))))
+      (let ((out (funcall format source
+                          (org-combine-plists `(:loading "lazy" :decoding "async"
+                                                ,@(and size (list :width (number-to-string (car size)) :height (number-to-string (cdr size)))))
+                                              attributes)
+                          info))
+            (pic (and name (site--post-pic name ""))))
+        ;; Where a WebP set of the picture exists, the page gets it (responsive, hashed, far lighter).
+        (if (not pic) out
+          (setq out (replace-regexp-in-string " src=\"[^\"]*\"" (format " src=\"%s\" srcset=\"%s\" sizes=\"(min-width: 56rem) 44rem, 100vw\""
+                                                                     (alist-get 'src pic) (alist-get 'srcset pic)) out t t))
+          (setq out (replace-regexp-in-string " width=\"[0-9]+\"" (format " width=\"%d\"" (alist-get 'width pic)) out t t))
+          (replace-regexp-in-string " height=\"[0-9]+\"" (format " height=\"%d\"" (alist-get 'height pic)) out t t))))))
 (advice-add 'org-html--format-image :around #'site--format-media)
 
 ;;; Pictures
 
 (defconst site--root (file-name-directory (or load-file-name buffer-file-name default-directory))
   "The repository root, where site.el lives.")
+
+(defun site--image-size (file)
+  "FILE's (WIDTH . HEIGHT) from its header when it is a JPEG or a PNG, else nil."
+  (when (file-exists-p file)
+    (with-temp-buffer
+      (set-buffer-multibyte nil)
+      (insert-file-contents-literally file)
+      (let* ((s (buffer-string)) (n (length s)))
+        (cond
+         ((and (> n 24) (string-prefix-p "\x89PNG" s))
+          (cons (+ (ash (aref s 16) 24) (ash (aref s 17) 16) (ash (aref s 18) 8) (aref s 19))
+                (+ (ash (aref s 20) 24) (ash (aref s 21) 16) (ash (aref s 22) 8) (aref s 23))))
+         ((and (> n 4) (= (aref s 0) #xFF) (= (aref s 1) #xD8))
+          (let ((i 2) found)
+            (while (and (not found) (< (+ i 9) n))
+              (if (/= (aref s i) #xFF) (setq i (1+ i))
+                (let ((m (aref s (1+ i))))
+                  (cond ((= m #xFF) (setq i (1+ i)))
+                        ((or (<= #xD0 m #xD9) (= m 1)) (setq i (+ i 2)))
+                        ((and (<= #xC0 m #xCF) (not (memq m '(#xC4 #xC8 #xCC))))
+                         (setq found (cons (+ (ash (aref s (+ i 7)) 8) (aref s (+ i 8)))
+                                           (+ (ash (aref s (+ i 5)) 8) (aref s (+ i 6))))))
+                        (t (setq i (+ i 2 (ash (aref s (+ i 2)) 8) (aref s (+ i 3)))))))))
+            found)))))))
+
+(defun site--root ()
+  "The repository's root (`site--root', the constant, is the same, for a function call)."
+  site--root)
+
+(defun site--post-pic (file alt)
+  "The picture set beside a post's picture FILE (blog/NAME.jpg): assets/img/post-NAME-<width>.webp,
+as `site--pic' makes it (hashed, responsive), or nil when there is none (the JPEG then stays as it is)."
+  (let* ((default-directory (site--root))
+         (id (concat "post-" (file-name-base file))))
+    (and (file-exists-p (format "%s%s-800.webp" site-img-dir id)) (site--pic id alt))))
 
 (defvar site--assets nil
   "The files given hashed names this build: (FILE . HASHED).")
@@ -192,7 +249,17 @@ is also told to load first)."
 
 (defun site--expand-pics (html)
   "HTML with each <!--pic:ID[:eager]|ALT--> (written in an Org export block, where Org
-can't make a picture itself) made the picture it names (`site--img')."
+can't make a picture itself) made the picture it names (`site--img'), and each
+<!--include:PATH--> the contents of the file at PATH (under the repository's root)."
+  (setq html (replace-regexp-in-string
+              "<!--include:\\([a-z0-9./-]+\\)-->"
+              (lambda (m)
+                (save-match-data
+                  (string-match "<!--include:\\([a-z0-9./-]+\\)-->" m)
+                  (with-temp-buffer
+                    (insert-file-contents (expand-file-name (match-string 1 m) (site--root)))
+                    (buffer-string))))
+              html t t))
   (replace-regexp-in-string
    "<!--pic:\\([a-z0-9-]+\\)\\(:eager\\)?|\\([^>]*?\\)-->"
    (lambda (m)
@@ -478,7 +545,8 @@ tagged :noexport: are switched off; removing the tag switches one back on."
           (status . ,(or (funcall k "STATUS") ""))
           (story . ,(funcall k "STORY"))
           (page . ,(not (member (funcall k "PAGE") '("no" "nil"))))
-          (html . ,(let ((org-html-toplevel-hlevel 3))
+          ;; The page's title is its h1, so the body's own headings start at h2 (no skipped level).
+          (html . ,(let ((org-html-toplevel-hlevel 2))
                      (site--expand-pics (site--body-html (format "item:%s/%s" lane-slug slug))))))))))
 
 (defun site--items (lane-slug)
@@ -501,6 +569,10 @@ tagged :noexport: are switched off; removing the tag switches one back on."
   (format "<nav class=\"crumbs\" aria-label=\"Breadcrumb\">%s</nav>"
           (mapconcat (lambda (c) (format "<a href=\"%s\">%s</a>" (site--href (cdr c)) (site--attr (car c))))
                      trail "<span aria-hidden=\"true\">/</span>")))
+
+(defun site--back-button ()
+  "The big button that goes back to the categories on the front page (owner, 2026-12-12)."
+  "<p class=\"back\"><a class=\"button button-back\" href=\"/#categories\"><span aria-hidden=\"true\">←</span> Back to categories</a></p>")
 
 (defun site--item-card (item lane)
   "ITEM's card: its picture, stage, name and summary; a link to its page when it has one."
@@ -537,11 +609,13 @@ tagged :noexport: are switched off; removing the tag switches one back on."
       (kicker . "Products")
       (crumbs . ((,(alist-get 'title index) . "products") (,name . ,(site--lane-path lane))))
       (html . ,(concat (site--crumbs (cons (alist-get 'title index) "products"))
+                       (site--back-button)
                        (format "<p class=\"lede\">%s</p>" (site--attr (alist-get 'tagline lane)))
                        (format "<figure class=\"banner\">%s</figure>"
-                               (site--img (site--pic (alist-get 'pic lane) (alist-get 'alt lane)) nil "(min-width: 72rem) 72rem, 100vw"))
+                               (site--img (site--pic (alist-get 'pic lane) (alist-get 'alt lane)) nil "(min-width: 72rem) 72rem, 100vw" t))
                        (format "<p>%s</p>" (site--attr (alist-get 'intro lane)))
-                       (site--working-and-ideas items lane))))))
+                       (site--working-and-ideas items lane)
+                       (site--back-button))))))
 
 (defun site--item-view (item lane index)
   "The page of ITEM (a design with facts, in LANE)."
@@ -556,6 +630,7 @@ tagged :noexport: are switched off; removing the tag switches one back on."
                  (,(alist-get 'title item) . ,(site--item-path item))))
       (html . ,(concat (site--crumbs (cons (alist-get 'title index) "products")
                                      (cons (alist-get 'name lane) (site--lane-path lane)))
+                       (site--back-button)
                        (site--chip (alist-get 'stage item))
                        (format "<p class=\"lede\">%s</p>" (site--attr (alist-get 'summary item)))
                        (format "<figure class=\"banner\">%s</figure>"
@@ -569,7 +644,8 @@ tagged :noexport: are switched off; removing the tag switches one back on."
                        (if (string-empty-p (alist-get 'status item)) ""
                          (format "<p class=\"product-status\">%s</p>" (site--attr (alist-get 'status item))))
                        (if story (format "<p class=\"story\"><a href=\"/blog/%s/\">Read the story</a></p>" story) "")
-                       "<p class=\"cta\"><a href=\"/contact/\">Tell me what you think</a></p>")))))
+                       "<p class=\"cta\"><a href=\"/contact/\">Tell me what you think</a></p>"
+                       (site--back-button))))))
 
 (defun site--index-view (index lanes lane-items)
   "The Products page: each lane a section of its own (src/app.ts fades the page's accent
@@ -638,15 +714,20 @@ with the items (alists) under `site--items-by-lane'."
                     (excerpt . ,(if excerpt
                                     (string-trim (org-export-string-as excerpt 'html t))
                                   ""))
-                    ;; The entry title is the view's h2, so the entry's own
-                    ;; top-level headings start at h3.
+                    ;; The entry title is the page's h1, so the entry's own
+                    ;; top-level headings start at h2.
                     (html . ,(concat
-                              (let ((org-html-toplevel-hlevel 3))
+                              (let ((org-html-toplevel-hlevel 2))
                                 (site--alternate-figures
                                  (site--section-footnotes (site--body-html (format "%s:%s" route slug)))
                                  (not featured)))
                               (site--license-html (site--keyword "LICENSE") (site--keyword "LICENSE_URL"))))
                     ,@(and featured `((featured . ,featured)))
+                    ,@(let* ((pic (and featured (site--post-pic featured "")))
+                             (size (if pic (cons (alist-get 'width pic) (alist-get 'height pic))
+                                     (and featured (site--image-size (expand-file-name (concat site-content featured) (site--root)))))))
+                        (append (and size `((featuredWidth . ,(car size)) (featuredHeight . ,(cdr size))))
+                                (and pic `((featuredSrc . ,(alist-get 'src pic)) (featuredSrcset . ,(alist-get 'srcset pic))))))
                     ;; Under the featured picture: the description, never the
                     ;; first paragraph, which is right beside it.
                     ,@(and featured description
@@ -1072,14 +1153,182 @@ the title as the page's h1, so site.css's rules apply."
             (if (alist-get 'heading view) (format "<h1>%s</h1>" (site--attr (alist-get 'title view))) "")
             cid (alist-get 'html view))))
 
+
+;;; Pre-rendered views: a collection's listing, its entries, the sitemap and the 404 page
+;;
+;; src/app.ts draws these too (listing, single, sitemap, notFound there), and takes over the
+;; page's own copy on a first load without redrawing it. They are written here, with the same
+;; markup and utility classes, so the first paint has the content (no empty page that fills in
+;; and moves the footer, and text for crawlers and visitors without a script). Keep the two
+;; in step.
+
+(defconst site--title-link "text-sand no-underline hover:text-turq")
+(defconst site--note-card "mt-6 rounded-xl bg-mesa px-7 py-6 text-dust inset-ring inset-ring-ridge")
+(defconst site--pager-link "whitespace-nowrap rounded-full bg-mesa px-5 py-2 font-semibold text-sand no-underline inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq")
+(defconst site--post-link "block rounded-lg bg-mesa px-5 py-4 leading-[1.5] font-semibold text-sand no-underline inset-ring inset-ring-ridge hover:text-turq hover:inset-ring-turq")
+(defconst site--post-link-label "mb-1 block text-[.875rem] font-normal text-dust")
+(defconst site--media-classes "[&_img]:block [&_img]:h-auto [&_img]:w-full [&_img]:bg-mesa narrow:[&_img]:mx-auto narrow:[&_img]:max-h-[75vh] narrow:[&_img]:w-full narrow:[&_img]:max-w-full narrow:[&_img]:object-contain")
+
+(defun site--route-address (route &optional rest)
+  (cond ((equal route "home") "/")
+        ((and rest (not (equal rest ""))) (format "/%s/%s/" route rest))
+        (t (format "/%s/" route))))
+
+(defun site--page-href (route n)
+  (site--route-address route (and (> n 1) n)))
+
+(defun site--dated (e cls)
+  (if (alist-get 'draft e)
+      (format "<span class=\"%s font-semibold text-chile\">Draft%s</span>" cls
+              (if (alist-get 'dateLabel e)
+                  (format " <span class=\"font-normal text-dust\">· %s</span>" (alist-get 'dateLabel e)) ""))
+    (format "<time class=\"%s text-dust\" datetime=\"%s\">%s</time>" cls (alist-get 'date e) (alist-get 'dateLabel e))))
+
+(defun site--sized-img (src width height &optional attrs)
+  (format "<img %ssrc=\"%s\"%s%s%s alt=\"\">" (or attrs "") (site--attr src)
+          (if width (format " width=\"%d\"" width) "") (if height (format " height=\"%d\"" height) "")
+          ""))
+
+(defun site--entry-li (route e)
+  (let ((href (site--route-address route (alist-get 'slug e))) (thumb (alist-get 'featured e)))
+    (concat
+     "<li class=\"entry flow-root border-t border-t-ridge py-8 [&_p]:m-0 [&_p]:mb-3 [&_p]:text-bone\">"
+     (if thumb
+         (format "<a class=\"float-right mb-2 ml-6 w-32 narrow:w-24\" href=\"%s\" tabindex=\"-1\" aria-hidden=\"true\"><img class=\"block aspect-[4/5] w-full bg-mesa object-cover\" src=\"%s\"%s%s%s alt=\"\" loading=\"lazy\" decoding=\"async\"></a>"
+                 href (site--attr (or (alist-get 'featuredSrc e) thumb))
+                 (if (alist-get 'featuredSrcset e) (format " srcset=\"%s\" sizes=\"8rem\"" (alist-get 'featuredSrcset e)) "")
+                 (if (alist-get 'featuredWidth e) (format " width=\"%d\"" (alist-get 'featuredWidth e)) "")
+                 (if (alist-get 'featuredHeight e) (format " height=\"%d\"" (alist-get 'featuredHeight e)) "")) "")
+     (site--dated e "text-[.875rem]")
+     (format "<h2 class=\"mx-0 mt-1 mb-2 font-display text-[1.375rem] leading-[1.25] font-normal\"><a class=\"%s\" href=\"%s\">%s</a></h2>"
+             site--title-link href (site--attr (alist-get 'title e)))
+     (alist-get 'excerpt e)
+     (format "<a class=\"font-semibold\" href=\"%s\">Read the post</a></li>" href))))
+
+(defun site--entry-ol (route entries)
+  (format "<ol class=\"entries m-0 mt-6 list-none p-0\">%s</ol>"
+          (mapconcat (lambda (e) (site--entry-li route e)) entries "")))
+
+(defun site--listing-html (route col page)
+  (let* ((entries (append (alist-get 'entries col) nil))
+         (drafts (append (alist-get 'drafts col) nil))
+         (per (alist-get 'perPage col))
+         (pages (max 1 (ceiling (length entries) (float per))))
+         (shown (seq-take (seq-drop entries (* (1- page) per)) per)))
+    (concat
+     "<div class=\"outline-2 blog\">"
+     (format "<h1>%s</h1>" (site--attr (alist-get 'title col)))
+     (alist-get 'intro col)
+     (format "<p class=\"m-0\"><a class=\"inline-flex items-center gap-2 text-[.875rem] font-semibold text-dust no-underline hover:text-turq [&>svg]:size-4\" href=\"/%s\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14\"/><circle cx=\"6\" cy=\"18\" r=\"1.2\"/></svg>RSS feed</a></p>" site-feed)
+     (if (and (= page 1) drafts)
+         (format "<section class=\"drafts mt-8\" aria-label=\"Drafts\"><h2 class=\"m-0 text-base font-semibold text-chile\">Drafts</h2><p class=\"m-0 mt-1 text-[.875rem] text-dust\">Only a local build shows these. The site never has them.</p>%s</section>"
+                 (site--entry-ol route drafts)) "")
+     (if shown (site--entry-ol route shown)
+       (format "<div class=\"%s\"><p class=\"m-0 text-base font-semibold text-sand\">Nothing here yet</p><p class=\"m-0\">Watch this space. The RSS feed will tell you when the first post lands.</p></div>" site--note-card))
+     (if (> pages 1)
+         (format "<nav class=\"pager mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-4 border-t border-t-ridge pt-6 [&>:last-child]:justify-self-end\" aria-label=\"Pages\">%s<span class=\"text-[.875rem] text-dust tabular-nums\">Page %d of %d</span>%s</nav>"
+                 (if (> page 1) (format "<a class=\"%s\" href=\"%s\" rel=\"prev\">Newer</a>" site--pager-link (site--page-href route (1- page))) "<span></span>")
+                 page pages
+                 (if (< page pages) (format "<a class=\"%s\" href=\"%s\" rel=\"next\">Older</a>" site--pager-link (site--page-href route (1+ page))) "<span></span>"))
+       "")
+     "</div>")))
+
+(defun site--single-html (route label col i &optional draft)
+  (let* ((entries (append (alist-get 'entries col) nil))
+         (e (if draft (nth i (append (alist-get 'drafts col) nil)) (nth i entries)))
+         (newer (and (not draft) (> i 0) (nth (1- i) entries)))
+         (older (and (not draft) (nth (1+ i) entries)))
+         (featured (alist-get 'featured e))
+         (caption (alist-get 'caption e)))
+    (concat
+     "<article class=\"outline-2 post flow-root\"><header class=\"mb-10\">"
+     (format "<a class=\"mb-5 inline-block text-[.875rem] font-semibold text-dust no-underline hover:text-turq\" href=\"%s\">%s</a>"
+             (site--page-href route (if draft 1 (1+ (/ i (alist-get 'perPage col))))) label)
+     (format "<h1 class=\"post-title\">%s</h1>" (site--attr (alist-get 'title e)))
+     (site--dated e "block") "</header>"
+     (if featured
+         (format "<figure class=\"float-right mb-5 ml-8 w-[min(18rem,45%%)] narrow:float-none narrow:mx-0 narrow:w-full %s\"><img src=\"%s\"%s%s%s alt=\"\" fetchpriority=\"high\" decoding=\"async\">%s</figure>"
+                 site--media-classes (site--attr (or (alist-get 'featuredSrc e) featured))
+                 (if (alist-get 'featuredSrcset e) (format " srcset=\"%s\" sizes=\"(min-width: 40rem) 18rem, 100vw\"" (alist-get 'featuredSrcset e)) "")
+                 (if (alist-get 'featuredWidth e) (format " width=\"%d\"" (alist-get 'featuredWidth e)) "")
+                 (if (alist-get 'featuredHeight e) (format " height=\"%d\"" (alist-get 'featuredHeight e)) "")
+                 (if caption (format "<figcaption class=\"leading-[1.5] [&_p]:m-0\">%s</figcaption>" caption) ""))
+       "")
+     (alist-get 'html e)
+     (if (or newer older)
+         (format "<nav class=\"clear-both mt-12 grid grid-cols-[1fr_1fr] gap-4 border-t border-t-ridge pt-6 narrow:grid-cols-[1fr]\" aria-label=\"More\">%s%s</nav>"
+                 (if newer (format "<a class=\"%s\" href=\"%s\" rel=\"prev\"><span class=\"%s\">Newer</span>%s</a>" site--post-link (site--route-address route (alist-get 'slug newer)) site--post-link-label (site--attr (alist-get 'title newer))) "")
+                 (if older (format "<a class=\"%s col-start-2 text-right narrow:col-auto\" href=\"%s\" rel=\"next\"><span class=\"%s\">Older</span>%s</a>" site--post-link (site--route-address route (alist-get 'slug older)) site--post-link-label (site--attr (alist-get 'title older))) ""))
+       "")
+     "</article>")))
+
+(defun site--sitemap-html (views collections)
+  (let ((lanes (seq-filter (lambda (v) (string-match-p "\\`products/[^/]+\\'" (alist-get 'id v))) views)))
+    (concat
+     "<div class=\"outline-2 sitemap\"><h1>Sitemap</h1><ul class=\"m-0 mb-6 pl-5\"><li class=\"my-2\"><a href=\"/\">Home</a></li>"
+     (mapconcat
+      (lambda (tab)
+        (let* ((route (car tab)) (col (cdr (assq (intern route) collections))))
+          (concat
+           (format "<li class=\"my-2\"><a href=\"%s\">%s</a>" (site--route-address route) (nth 2 tab))
+           (if (equal route "products")
+               (format "<ul class=\"mx-0 mt-2 mb-3 pl-5\">%s</ul>"
+                       (mapconcat
+                        (lambda (lane)
+                          (let ((items (seq-filter (lambda (v) (string-prefix-p (concat (alist-get 'id lane) "/") (alist-get 'id v))) views)))
+                            (concat (format "<li class=\"my-2\"><a href=\"%s\">%s</a>" (site--route-address (alist-get 'id lane)) (site--attr (alist-get 'title lane)))
+                                    (if items
+                                        (format "<ul class=\"mx-0 mt-2 mb-3 pl-5\">%s</ul>"
+                                                (mapconcat (lambda (i) (format "<li class=\"my-2\"><a href=\"%s\">%s</a></li>" (site--route-address (alist-get 'id i)) (site--attr (alist-get 'title i)))) items ""))
+                                      "")
+                                    "</li>")))
+                        lanes ""))
+             "")
+           (if (and col (> (length (alist-get 'entries col)) 0))
+               (format "<ul class=\"mx-0 mt-2 mb-3 pl-5\">%s</ul>"
+                       (mapconcat (lambda (e) (format "<li class=\"my-2\"><a href=\"%s\">%s</a> <time class=\"text-[.875rem] text-dust\" datetime=\"%s\">%s</time></li>"
+                                                      (site--route-address route (alist-get 'slug e)) (site--attr (alist-get 'title e)) (alist-get 'date e) (alist-get 'dateLabel e)))
+                                  (append (alist-get 'entries col) nil) ""))
+             "")
+           "</li>")))
+      (seq-filter (lambda (tab) (or (assq (intern (car tab)) collections) (seq-find (lambda (v) (equal (alist-get 'id v) (car tab))) views))) site-tabs)
+      "")
+     (if (seq-find (lambda (v) (equal (alist-get 'id v) "privacy")) views)
+         "<li class=\"my-2\"><a href=\"/privacy/\">Privacy and terms</a></li>" "")
+     (format "</ul><h2>Feeds</h2><ul class=\"m-0 mb-6 pl-5\"><li class=\"my-2\"><a href=\"/%s\">RSS feed</a> (the blog)</li><li class=\"my-2\"><a href=\"/sitemap.xml\">sitemap.xml</a></li></ul></div>" site-feed))))
+
+(defun site--not-found-html ()
+  "The 404 page's generic copy; src/app.ts redraws it with the address that was asked for."
+  (format "<div class=\"outline-2 not-found\"><h1>Page not found</h1><div class=\"%s\"><p class=\"m-0 mb-2 text-base font-semibold text-sand\">Nothing lives at <code>this address</code></p><p class=\"m-0\">The link may be mistyped, or the page may have moved. Try the <a href=\"/\">home page</a> or the <a href=\"/sitemap/\">sitemap</a>.</p></div></div>" site--note-card))
+
+(defun site--collection-sections (views collections)
+  "The pre-rendered views, (ID . HTML), as `site--sections' holds the others: each
+collection's listing (and its later pages), its entries and drafts, the sitemap, and 404."
+  (append
+   (mapcan
+    (lambda (c)
+      (let* ((route (symbol-name (car c))) (col (cdr c))
+             (label (nth 2 (assoc route site-tabs)))
+             (entries (append (alist-get 'entries col) nil))
+             (drafts (append (alist-get 'drafts col) nil))
+             (pages (max 1 (ceiling (length entries) (float (alist-get 'perPage col))))))
+        (append
+         (mapcar (lambda (n) (cons (if (= n 1) route (format "%s/%d" route n)) (site--listing-html route col n)))
+                 (number-sequence 1 pages))
+         (let ((i -1)) (mapcar (lambda (e) (setq i (1+ i)) (cons (format "%s/%s" route (alist-get 'slug e)) (site--single-html route label col i))) entries))
+         (let ((i -1)) (mapcar (lambda (e) (setq i (1+ i)) (cons (format "%s/%s" route (alist-get 'slug e)) (site--single-html route label col i t))) drafts)))))
+    collections)
+   (list (cons "sitemap" (site--sitemap-html views collections))
+         (cons "not-found" (site--not-found-html)))))
+
 (defun site--frame (template path)
   "TEMPLATE framed for the page at PATH, its address under the site root (\"\" for the
 home page): the tab it is under marked open, and the view it shows drawn into <main>, so
 the first paint doesn't wait for the script (which draws the same again, then takes over).
-A collection's listings and entries and the sitemap are the script's alone: their <main>
-stays empty, as does every page's with PATH nil (404.html)."
+A collection's listings and entries, the sitemap and the 404 page are drawn here too
+(`site--collection-sections'), the script taking the page's own copy over."
   (let* ((first (and path (car (split-string path "/"))))
-         (id (cond ((null path) nil) ((equal path "") "home") (t path)))
+         (id (cond ((null path) "not-found") ((equal path "") "home") (t path)))
          (html (cdr (assoc id site--sections)))
          (empty "<main id=\"app\"></main>")
          (tab (format "data-route=\"%s\"" (if (equal path "") "home" first))))
@@ -1183,7 +1432,8 @@ same page at every view's address under build/."
               (org-views (site--views))
               (products (site--product-views))
               (views (append org-views products))
-              (site--sections (mapcar (lambda (v) (cons (let ((id (alist-get 'id v))) id) (site--section-html v))) views))
+              (site--sections (append (mapcar (lambda (v) (cons (let ((id (alist-get 'id v))) id) (site--section-html v))) views)
+                                      (site--collection-sections views collections)))
               (data `((views . ,(vconcat (mapcar #'site--view-data views)))
                       (collections . ,collections)
                       (tabs . ,(mapcar (lambda (tab) (cons (intern (car tab)) (nth 2 tab))) (site--tabs)))
@@ -1202,12 +1452,15 @@ same page at every view's address under build/."
                        site-page-tags "\n"
                        (format "<link rel=\"alternate\" type=\"application/rss+xml\" title=\"%s\" href=\"/%s\">\n" site-name site-feed)
                        ;; The headline typeface starts downloading with the page, not once the styles ask.
-                       (format "<link rel=\"preload\" href=\"/%s\" as=\"font\" type=\"font/woff2\" crossorigin>\n" preload)
+                       (mapconcat (lambda (f) (format "<link rel=\"preload\" href=\"/%s\" as=\"font\" type=\"font/woff2\" crossorigin>\n" (cdr (assoc (car f) site--assets))))
+                                  site-fonts "")
                        (format "<link rel=\"stylesheet\" href=\"/%s\">\n" style)
                        "<script type=\"application/json\" id=\"site-data\">"
                        (site--json data)
                        "</script>\n"
-                       (format "<script type=\"module\" src=\"/%s\"></script>\n" (site--asset site-script "js/app.js"))))
+                       (format "<script type=\"module\" src=\"/%s\"></script>\n" (site--asset site-script "js/app.js"))
+                       ;; hls.js, apart: src/herovideo.ts imports it only when the home hero's loop plays.
+                       (format "<meta name=\"hls-script\" content=\"/%s\">\n" (site--asset site-hls-script "js/hls.js"))))
               (org-html-preamble (lambda (_) (site--nav)))
               (org-html-postamble (lambda (_) (site--footer))))
          (random "index")

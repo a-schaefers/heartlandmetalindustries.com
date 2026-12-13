@@ -1,4 +1,4 @@
-.PHONY: build run check check-dist typecheck test
+.PHONY: build run check check-dist typecheck test lighthouse
 
 PORT ?= 8000
 
@@ -40,3 +40,12 @@ typecheck:
 test:
 	node --test scripts/*.test.ts
 	python3 scripts/test_workflows.py
+
+# Lighthouse (headless Chrome over the DevTools Protocol), every page type on mobile and desktop,
+# the median of three runs, failing under 99 in any category. Serve the production build first:
+#   CI=1 make build && npx wrangler dev -c site-worker/wrangler.jsonc --port 8791
+# then `make lighthouse`, or `make lighthouse BASE=https://heartlandmetalindustries.com` for the live
+# site. Not part of `make check`: a score wanders with the machine. Reports go to the temp folder.
+BASE ?= http://127.0.0.1:8791
+lighthouse:
+	node scripts/lighthouse.ts --base $(BASE)

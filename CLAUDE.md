@@ -200,6 +200,33 @@ unsupported claims). State between passes: `~/.cache/heartland-site-watch/last-s
 - The kit (concepts, board, logs) is outside the repo; the first-round oak is a stand-in until the hand-redrawn
   final kit replaces it.
 
+## The hero loop and the way back (owner, 2026-12-12)
+
+- The home hero carries a short seamless video loop over the still photograph, **streamed as HLS**
+  (`static/video/hero-v3/`: `master.m3u8` and four sizes, 360p to 1080p, each the whole 8 second loop as one CMAF segment;
+  made by `scripts/loop-hls.ts`, how in `assets/img/CREDITS.md`). `src/herovideo.ts` plays it: Apple's browsers
+  natively (given the one size's own playlist), everywhere else hls.js's light build, which is its own file
+  (`js/hls.<hash>.js`, named in a `<meta name="hls-script">`, imported only when the loop is going to play).
+  The size is chosen once, from the screen and the connection. The still always paints first (it is the LCP
+  element) and stays, with no video fetched, for reduced motion, Save-Data, a 2G or under-half-a-megabit link
+  or more than 1.5 s of latency; a loop that proves too slow (no frame in 10 s, or stalling twice) is dropped
+  and the video fades out. It starts on the visitor's first move, or six seconds after the load, and pauses when
+  off screen. `/?hero=debug` starts it at once and prints what it decides to the console. A new loop gets a
+  new directory (`hero-v4`): `/video/*` is cached for good.
+- Every lane and product page has a big "Back to categories" button (top and bottom) that goes to the front
+  page's categories (`/#categories`, the lane cards). Keep it when adding page types.
+
+## Performance (owner, 2026-12-12: Lighthouse 99 or more everywhere)
+
+`make lighthouse` (see the Makefile; serve the production build with wrangler dev first) runs headless Chrome over
+CDP on every page type, mobile and desktop, the median of three, and fails under 99. What keeps it there: the
+blog list and entries, the sitemap and the 404 are pre-rendered by site.el (the script adopts the page's own
+copy, never redrawing it on a first load); every picture is sized, below-the-fold ones lazy, the first one eager;
+post pictures are hashed WebP sets (`assets/img/post-*`); the contact form is in the page (`src/contact-form.html`);
+both fonts are preloaded and have metric-matched fallbacks (`src/site.css`); the zoom wrapper is full width so a
+lazy picture never shifts the page. A change that adds a late-arriving element needs a reserved size.
+
+
 ## Hosting (read before merging or deploying)
 
 - GitHub repo: `a-schaefers/heartlandmetalindustries.com` (public). Cloudflare holds the zone.

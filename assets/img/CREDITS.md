@@ -33,3 +33,11 @@ The pictures beside the blog posts (`content/blog/`) are the same kind: `drill-s
 concept pictures made from the stand's render, `drill-stand-render-*` are the private repository's four
 renders (empty and with illustrative bits, three quarter and front), and `drill-stand-ai-bench.jpg` is an
 earlier AI sketch of the stand on a bench from the private repository, captioned as one.
+
+## The hero loop (`static/video/hero-v3/`)
+
+An 8 second seamless loop of the hero photograph (cropped to 16:9), streamed as HLS (four sizes, 360p to 1080p, one CMAF segment each, made by `scripts/loop-hls.ts`; played by `src/herovideo.ts`). Made 2026-12-12 with VidLab **Kling 3.0** (1080p, 10 s, no audio, no end frame so the wind could do something; $1.20). Prompt: a steady breeze with gusts moves the moss, the branches, the grass and the plants; a thick column of smoke rises from the smoker chimney and rolls steadily to the right; a locked-off camera, nothing else moves. The last two seconds were then crossfaded into the first two to make the loop seamless (the seam differs by 0.46 grey levels, the same as any one-frame step), giving 8.04 s (193 frames), kept near-lossless (crf 14) as the encoder's source. Rejected: Veo 3.1 Fast ($1.04: giant cartoon smoke clouds) and an earlier Kling 3.0 clip made with the first frame as the end frame (a seamless loop by construction, but with almost invisible motion: about 1.3 of 255 grey levels of change, which the owner could not see). Encoded with ffmpeg: H.264 High, yuv420p, 24 fps, one key frame every 4 s, quality 24, 23, 22 and 21 capped at 280, 560, 1000 and 2000 kbps for 360p, 540p, 720p and 1080p (about 0.24, 0.5, 1 and 2 MB). To replace it, make `hero-v4` and change `data-hls` in `content/index.org`.
+
+## The blog post's pictures (`post-*`)
+
+`post-<name>-800.webp` and `-1600.webp` are resized WebP copies of the JPEGs beside the post (`content/blog/<name>.jpg`, which stay: link previews and feeds want a JPEG). The post's own pictures, its featured picture and its listing thumbnail load these (site.el `site--post-pic`). Where they came from is in the post's own words: three Banana Pro concept scenes made from the design's renders, four renders of the real geometry, and one AI bench sketch.
