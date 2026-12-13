@@ -1,8 +1,8 @@
 #+TITLE: Blog
 #+POSTS_PER_PAGE: 10
-#+DESCRIPTION: Notes from Heartland Metal Industries: what we are designing, and what we learn making it.
+#+DESCRIPTION: Notes from Heartland Metal Industries: what I am designing, and what I learn making it.
 #+IMAGE: blog/drill-stand-scene-2.jpg
 
 # The blog's listing page. site.el puts this text above the posts in
 # blog/YYYY-MM-DD-slug.org, newest first, POSTS_PER_PAGE to a page.
-Notes from the workbench: what we are designing, and what we learn making it.
+Notes from the workbench: what I am designing, and what I learn making it.

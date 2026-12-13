@@ -518,10 +518,10 @@ tagged :noexport: are switched off; removing the tag switches one back on."
   (format "<div class=\"cards\">%s</div>" (mapconcat (lambda (i) (site--item-card i lane)) items "")))
 
 (defun site--working-and-ideas (items lane)
-  "The lane's items as two groups: the designs (We're working on it) and the ideas (On the list)."
+  "The lane's items as two groups: the designs (I'm working on it) and the ideas (On the list)."
   (let ((designs (seq-remove (lambda (i) (equal (alist-get 'stage i) "Idea")) items))
         (ideas (seq-filter (lambda (i) (equal (alist-get 'stage i) "Idea")) items)))
-    (concat (if designs (format "<h2 class=\"group\">We're working on it</h2>%s" (site--card-grid designs lane)) "")
+    (concat (if designs (format "<h2 class=\"group\">I'm working on it</h2>%s" (site--card-grid designs lane)) "")
             (if ideas (format "<h2 class=\"group\">On the list</h2>%s" (site--card-grid ideas lane)) ""))))
 
 (defun site--lane-view (lane items index)
@@ -566,7 +566,7 @@ tagged :noexport: are switched off; removing the tag switches one back on."
                        (if (string-empty-p (alist-get 'status item)) ""
                          (format "<p class=\"product-status\">%s</p>" (site--attr (alist-get 'status item))))
                        (if story (format "<p class=\"story\"><a href=\"/blog/%s/\">Read the story</a></p>" story) "")
-                       "<p class=\"cta\"><a href=\"/contact/\">Tell us what you think</a></p>")))))
+                       "<p class=\"cta\"><a href=\"/contact/\">Tell me what you think</a></p>")))))
 
 (defun site--index-view (index lanes lane-items)
   "The Products page: each lane a section of its own (src/app.ts fades the page's accent
@@ -946,7 +946,7 @@ but the home page."
       (alt . ,(if (string-empty-p (alist-get 'alt view)) title (alist-get 'alt view)))
       (kind . ,(or (alist-get 'kind view) (if (equal id "home") 'home 'view)))
       (kicker . ,(cond ((not (string-empty-p (or (alist-get 'kicker view) ""))) (alist-get 'kicker view))
-                       ((equal id "home") "Coming soon") (t "")))
+                       ((equal id "home") "Garden, grill and garage") (t "")))
       (theme . ,(or (alist-get 'theme view) ""))
       (crumbs . ,(or (alist-get 'crumbs view)
                      (unless (equal id "home") `((,title . ,path))))))))

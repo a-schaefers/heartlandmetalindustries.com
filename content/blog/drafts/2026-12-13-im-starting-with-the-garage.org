@@ -1,4 +1,4 @@
-#+TITLE: We are starting with the garage
+#+TITLE: I am starting with the garage
 #+DESCRIPTION: Why the first designs are for the garage, and what comes after.
 
 The first designs here are for the garage: two wall stations for cordless tools, and a stand for drill bits. The garden and the grill come after, as ideas for now.
