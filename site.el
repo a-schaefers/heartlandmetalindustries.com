@@ -265,8 +265,12 @@ can't make a picture itself) made the picture it names (`site--img'), and each
    (lambda (m)
      (save-match-data
        (string-match "<!--pic:\\([a-z0-9-]+\\)\\(:eager\\)?\\(~[^|>]*\\)?|\\([^>]*?\\)-->" m)
-       (site--img (site--pic (match-string 1 m) (site--decode (match-string 4 m)))
-                  nil (and (match-string 3 m) (substring (match-string 3 m) 1)) (and (match-string 2 m) t))))
+       ;; Read every group first: `site--pic' and `site--decode' run their own string-match and would
+       ;; overwrite the match data (the eager and sizes markers were silently lost).
+       (let ((id (match-string 1 m)) (eager (and (match-string 2 m) t))
+             (sizes (and (match-string 3 m) (substring (match-string 3 m) 1)))
+             (alt (match-string 4 m)))
+         (site--img (site--pic id (site--decode alt)) nil sizes eager))))
    html t t))
 
 (defun site--alternate-figures (html right-first)
