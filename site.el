@@ -861,12 +861,13 @@ its drafts when the build has them (`site--drafts-p')."
 ;; product's picture, or a post's #+IMAGE / #+FEATURED picture.
 
 (defconst site-tabs
-  '(("products" "/products/" "Products")
+  '(("home" "/" "Home")
+    ("products" "/products/" "Products")
     ("blog" "/blog/" "Blog")
     ("about" "/about/" "About")
     ("contact" "/contact/" "Contact"))
   "The menu, in order: each tab's route (TABS in src/app.ts says what it shows), address
-and label.  The brand link is the home page's.  The labels reach src/app.ts in #site-data.")
+and label.  Home is a link in the menu too (src/app.ts marks it open on the front page, like the logo).  The labels reach src/app.ts in #site-data.")
 
 (defvar site--sections nil
   "This build's views as src/app.ts draws them: (ID . HTML).")
