@@ -1,0 +1,25 @@
+{
+  "name": "heartlandmetalindustries.com",
+  "private": true,
+  "type": "module",
+  "description": "The toolchain, pinned here for CI and local use (make drives it): TypeScript checks the code, esbuild bundles src/app.ts, Tailwind compiles the styles, wrangler serves and deploys. lit-html is the site's one runtime dependency, bundled by make build. satori, resvg and jpeg-js draw the link-preview cards.",
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "lit-html": "3.3.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261129.1",
+    "@resvg/resvg-js": "2.6.2",
+    "@tailwindcss/cli": "4.3.5",
+    "@types/cloudflare-turnstile": "0.2.2",
+    "@types/node": "24.19.4",
+    "esbuild": "0.28.2",
+    "jpeg-js": "0.4.4",
+    "satori": "0.16.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "wrangler": "4.169.1"
+  }
+}

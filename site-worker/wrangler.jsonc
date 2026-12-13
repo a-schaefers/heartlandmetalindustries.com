@@ -1,0 +1,31 @@
+// The site, heartlandmetalindustries.com: the built site (public/, from make build) as Workers
+// Static Assets. CI deploys it on every merge to main once the CLOUDFLARE_API_TOKEN secret
+// is set (.github/workflows/deploy.yml); a deploy uploads only the files that changed and
+// switches all of them at once. Rollback: npx wrangler rollback -c site-worker/wrangler.jsonc
+// (the files ride along).
+//
+// There is no Worker script: requests for the site's files never run any code, cost nothing
+// and don't count toward the account's 100,000 Worker requests a day. The contact form's
+// Worker is contact-worker/, a Worker of its own.
+//
+// Never add "cache" here: Workers caching bills every static asset request as the Worker's.
+{
+  "name": "heartlandmetalindustries-site",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "../public",
+    // /products serves products/index.html at /products/; any other path gets 404.html with
+    // a 404 (src/app.ts shows Page not found).
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Custom domains: the Worker answers at the apex and www, and Cloudflare keeps their DNS
+  // records proxied. (Not deployed yet: moving the apex off GitHub Pages is the owner's cutover,
+  // see CLAUDE.md "Hosting".)
+  "routes": [
+    { "pattern": "heartlandmetalindustries.com", "custom_domain": true },
+    { "pattern": "www.heartlandmetalindustries.com", "custom_domain": true }
+  ],
+  "workers_dev": false,
+  "preview_urls": false
+}
