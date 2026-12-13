@@ -1,0 +1,8 @@
+#+TITLE: Garden trellis
+#+STAGE: Idea
+#+ORDER: 9
+#+SUMMARY: An arched steel trellis for the beans, roses and morning glories.
+#+DESCRIPTION: An idea: an arched steel garden trellis.
+#+PIC: idea-trellis
+#+PIC_ALT: A tall arched black steel trellis with climbing roses and green beans in a Southern garden
+#+PAGE: no

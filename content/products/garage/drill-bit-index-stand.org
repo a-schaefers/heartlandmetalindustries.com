@@ -1,0 +1,25 @@
+#+TITLE: Drill bit index stand
+#+STAGE: Paused
+#+ORDER: 3
+#+SUMMARY: A bench stand for 29 fractional drill bits, in brushed stainless steel, with every bit in its own hole in size order.
+#+DESCRIPTION: A stainless steel bench stand for 29 fractional drill bits, 1/16 in to 1/2 in by 64ths, each in its own hole. Designed and set aside for now.
+#+PIC: drill-stand
+#+PIC_ALT: A stainless steel stand on a wooden workbench holding twenty-nine drill bits upright in two rows, tallest to shortest
+#+RENDER: render-drill-stand
+#+RENDER_ALT: Design render of the stand: a low hat-shaped base with two staggered rows of drill bits, tallest at one end
+#+RENDER_NOTE: Design render. The bits are illustrative and the colours are not the stainless finish.
+#+STATUS: Design finished and paused. Not built, tested or available.
+#+STORY: 2026-12-12-the-over-built-drill-bit-stand
+
+The stand is finished on paper and set aside for now. We would rather get the wall stations right first.
+
+It holds fractional bits only, 1/16 in to 1/2 in by 64ths. It is not for number, letter or metric bits.
+
+* Facts
+- Holds :: 29 fractional drill bits, 1/16 in to 1/2 in by 64ths
+- Parts :: Three 304 stainless steel parts, uncoated, so there is no coating to chip into the bits
+- Fasteners :: Four stainless #6-32 screws, and four stick-on rubber feet
+- Size :: 7.95 in by 4.5 in, about 1.6 in tall
+- Weight :: About 2.9 lb of steel, computed from the drawings
+- Edges :: Rounded corners and deburred edges
+- Planned origin :: Laser cut and bent in the USA

@@ -1,47 +1,37 @@
 # heartlandmetalindustries.com
 
-Public website for Heartland Metal Industries, served by GitHub Pages at
-<https://heartlandmetalindustries.com>.
+Source for [heartlandmetalindustries.com](https://heartlandmetalindustries.com), the public site of
+Heartland Metal Industries. The pages are written in Org (`content/`) and built with Emacs, as
+[adamschaefers.com](https://adamschaefers.com) is, blog system and all; GitHub Actions builds the site on
+every merge and, once a Cloudflare token is set, deploys it to Cloudflare.
 
-This repository holds only the public site. Product information, images and prototype photos come from
-the company's private repository, `../domestic_product_manufacturing` (a sibling checkout; its existence is
-not a secret). Only finished, public-ready product text and pictures are copied from it. Its CAD and
-design files, supplier quotes and costs, and business research stay private and must never be copied here.
-See `CLAUDE.md` for the exact rules.
+This repository holds only the public site. The company's planning, designs and research live in a
+separate private repository and are never copied here; product text and pictures are taken from it as
+they are finished (see `CLAUDE.md`).
 
-## Look
+- `content/`: the Org sources. `index.org` (the home page, About, Contact, Privacy and terms),
+  `products.org` and `products/<lane>/<slug>.org` (the products), `blog.org` and `blog/` (the blog).
+- `assets/`: the pictures (`assets/img/<id>-<width>.webp`, and `<id>-card.jpg` for link previews) and the
+  fonts (Bevan and Libre Franklin, both SIL OFL). They are published under hashed names.
+- `static/`: served as it is at the site root (`robots.txt`).
+- `src/`: the TypeScript and `site.css` (Tailwind). `site.el` and `scripts/`: the build.
+- `site-worker/`: the Cloudflare Worker (static assets) that serves `public/`. `contact-worker/`: the
+  contact form's Worker (Turnstile and Email Routing).
+- `build/` and `public/`: what `make build` writes, never committed.
 
-Americana, warm and plain-spoken: one dark evening theme in teal, cream, coral and gold, a heavy slab headline
-face and big photographs. Gardens,
-the grill and the garage. Details and the origin-wording rules are in `CLAUDE.md`.
+Install the toolchain (Node 24 and Emacs 30 or newer; everything else is pinned in `package.json`):
 
-## Images
-
-Images are the private repo's accurate renders and photos, plus generated mood pictures made with
-VidLab (never used in place of a real product). Shipped images live in `img/` with provenance in `img/CREDITS.md`. See `CLAUDE.md`.
-
-## Layout
-
-- `index.html` is the placeholder home page (hero photo, the three lanes, the origin promise), plain HTML and CSS with no build step.
-- `img/` holds the optimised pictures and `fonts/` the self-hosted fonts (Bevan and Libre Franklin, both SIL OFL).
-- `CNAME` is the custom domain for GitHub Pages. Do not delete it.
-- `.nojekyll` turns off Jekyll processing, so files are served as they are.
-
-## Deploying
-
-Pushing to `main` publishes the site (Pages source: `main`, root). Changes go live within a minute or two.
-
-## Hosting setup
-
-- DNS is on Cloudflare (zone `heartlandmetalindustries.com`): the apex has A/AAAA records for GitHub Pages
-  and `www` is a CNAME to `a-schaefers.github.io`, all DNS-only (grey cloud) so GitHub can issue the
-  HTTPS certificate.
-- HTTPS is enforced in the repository's Pages settings.
-
-## Local preview
-
-```
-python3 -m http.server 8000
+```sh
+npm ci
 ```
 
-Then open <http://localhost:8000>.
+- `make build` builds the site into `public/`: its script and styles, the pages, the feed, the sitemap, the
+  icons and every page's link-preview card. Drafts (`content/blog/drafts/`) are in; `DRAFTS=0 make build`
+  builds exactly what the site serves.
+- `make run` serves it at http://localhost:8000 (or `PORT=8001 make run`), the way the site serves it,
+  rebuilding on every save and reloading the open page.
+- `make check` runs what CI's required check runs: the build without drafts, every link and every page's
+  tags, the types, the tests and the workflows' rules.
+
+Changes reach `main` through pull requests; the merge deploys once the owner has set the Cloudflare token
+(`.claude/rules/cicd.md`). Until then, nothing here changes the live site.

@@ -1,0 +1,289 @@
+/* The site's styles, in Tailwind (v4, configured here). make build compiles this file and
+   the utility classes the templates use into build/site.css (scripts/build.ts), published
+   as site.<hash>.css.
+
+   Where the classes go (as adamschaefers.com's):
+   - Markup the TypeScript renders (src/: the blog's listing and entries, the contact form)
+     carries Tailwind's utility classes itself.
+   - Markup site.el writes (the menu, the footer, the products) and Org exports (the views and
+     the posts) keeps semantic class names, styled below. Tailwind reads only src/ and site.el
+     for classes, so a utility class in an Org file does nothing.
+   Tailwind's own reset (preflight) is left out: the site is built on the browser's defaults,
+   and the base layer below is its whole reset.
+
+   The look: one dark evening theme, after the teal, cream, coral and gold of Church's Our
+   Banner in the Sky. Spacing is on a 4px grid. One accent (gold) used sparingly; each product
+   lane has its own (garden, grill, garage), which the page fades to as you move between them. */
+
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+
+/* The files whose classes are utilities: the TypeScript beside this file, and site.el. */
+@source ".";
+@source "../site.el";
+/* .outline-2 is Org's section wrapper (src/app.ts writes it too), not Tailwind's 2px outline. */
+@source not inline("outline-2");
+
+/* The site's breakpoints: phones and narrow windows get the stacked page. */
+@custom-variant phone (@media (max-width: 40rem));
+@custom-variant narrow (@media (max-width: 40rem));
+
+@theme {
+  /* The names are the roles the markup uses (as adamschaefers.com's): sky the page, mesa a
+     raised surface, ridge a hairline; sand, bone and dust the three text roles; turq the
+     accent (the lane's), surf its lighter hover; chile coral, for drafts and errors. */
+  --color-*: initial;
+  --color-sky: #0d1f21;
+  --color-deep: #091719;
+  --color-mesa: #142b2d;
+  --color-ridge: #28403f;
+  --color-sand: #f1e3cf;
+  --color-bone: #d9cdb9;
+  --color-dust: #b3beb6;
+  --color-chile: #de7856;
+  --color-teal: #3f8f93;
+
+  --font-*: initial;
+  --font-sans: "Libre Franklin", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bevan", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --animate-backdrop-in: backdrop-in .35s ease-out;
+  --animate-form-leave: form-leave .75s cubic-bezier(.55, 0, .75, .1) forwards;
+  --animate-sent-arrive: sent-arrive .7s cubic-bezier(.2, .9, .25, 1) both;
+  --animate-draw-circle: draw .6s .25s ease-out both;
+  --animate-draw-tick: draw .35s .7s ease-out both;
+
+  @keyframes backdrop-in { from { opacity: 0; } }
+  /* Sent: the form flips away and the sent card swings in, its check drawing itself. */
+  @keyframes form-leave {
+    0% { transform: none; }
+    18% { transform: rotateX(-7deg) translateY(-.5rem); opacity: 1; }
+    100% { transform: rotateX(88deg) translateY(1.5rem) scale(.92); opacity: 0; }
+  }
+  @keyframes sent-arrive { from { transform: rotateX(-80deg); opacity: 0; } 40% { opacity: 1; } to { transform: none; } }
+  @keyframes draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+}
+
+/* The accent is a theme of its own: the utilities turq and surf follow it, and a lane's page
+   sets it (html[data-theme], src/app.ts). Registered as colours so that the change fades. */
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #e9b65a; }
+@property --accent-hover { syntax: "<color>"; inherits: true; initial-value: #f3cb7e; }
+@theme inline {
+  --color-turq: var(--accent);
+  --color-surf: var(--accent-hover);
+}
+:root { --accent: #e9b65a; --accent-hover: #f3cb7e; transition: --accent 1.2s ease, --accent-hover 1.2s ease; }
+/* The lanes' accents, on the page and on a lane's own cards and sections. */
+:is(:root, .lane-card, section.lane, .card)[data-theme="garage"], .card[data-lane="garage"] { --accent: #e9b65a; --accent-hover: #f3cb7e; }
+:is(:root, .lane-card, section.lane, .card)[data-theme="garden"], .card[data-lane="garden"] { --accent: #7cc4a4; --accent-hover: #9ad8bc; }
+:is(:root, .lane-card, section.lane, .card)[data-theme="grill"], .card[data-lane="grill"] { --accent: #e8835f; --accent-hover: #f2a27f; }
+@media (prefers-reduced-motion: reduce) { :root { transition: none; } }
+
+/* The fonts, self-hosted (site-fonts in site.el gives each a hashed name and publishes it from
+   assets/fonts/; both are SIL OFL): Bevan, a heavy slab in the way of old shop signs, for the
+   headlines; Libre Franklin, a classic American gothic, for the text (one variable file). */
+@font-face {
+  font-family: "Bevan";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Bevan-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/LibreFranklin-400.woff2") format("woff2");
+}
+
+@layer base {
+  html { @apply bg-sky text-sand motion-safe:scroll-smooth; color-scheme: dark; }
+  body { @apply m-0 bg-sky font-sans text-[1.125rem] leading-[1.65] font-normal antialiased; }
+  ::selection { @apply bg-turq text-sky; }
+  a { @apply text-turq underline decoration-turq/40 decoration-1 underline-offset-4; }
+  a:hover { @apply text-surf decoration-current; }
+  :focus-visible { @apply rounded-[4px] outline-[3px] outline-turq outline-offset-4; }
+  b, strong { @apply font-semibold; }
+  code { @apply rounded-sm bg-mesa px-[.35em] py-[.1em] font-mono text-[.85em] leading-[normal] font-normal; }
+  h1, h2, h3 { @apply font-display font-normal; text-wrap: balance; }
+  /* Form controls take the page's type. */
+  button, input, textarea { font: inherit; }
+  /* hidden hides, whatever display a class gives. */
+  [hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+  img { @apply max-w-full; }
+  @variant motion-safe {
+    a, button { transition: color .15s, background-color .15s, text-decoration-color .15s; }
+  }
+}
+
+@layer components {
+  /* ---- The frame: the three bands, the menu, the view, the footer */
+
+  .bands { height: 12px; background: linear-gradient(var(--color-teal) 0 4px, var(--color-sand) 4px 8px, var(--color-chile) 8px 12px); }
+  .site-nav { @apply mx-auto flex max-w-[72rem] flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-5 py-4; }
+  .site-nav .brand { @apply font-display text-[1.25rem] leading-[1.2] text-sand no-underline; }
+  .site-nav .brand:hover { @apply text-turq; }
+  .site-tabs { @apply flex flex-wrap gap-x-6 gap-y-1; }
+  .site-tabs a { @apply border-b-2 border-transparent py-1 text-[1rem] font-semibold text-dust no-underline; }
+  .site-tabs a:hover { @apply text-sand; }
+  .site-tabs a[aria-current], .brand[aria-current] { @apply text-sand; }
+  .site-tabs a[aria-current] { @apply border-turq; }
+
+  #app { @apply block min-w-0; }
+  .outline-2 { @apply mx-auto max-w-[72rem] px-5 pt-8 pb-16; }
+  .outline-2 > h1 { @apply m-0 mb-4 text-[clamp(2rem,6vw,3rem)] leading-[1.1]; }
+  #outline-container-home { @apply max-w-none p-0; }
+  .lede { @apply m-0 mb-6 max-w-[40rem] text-[1.25rem] leading-[1.5] text-dust; }
+  .outline-text-2 > p { @apply mt-0 mb-4 max-w-[40rem]; }
+
+  /* The footer: the strip of dusk across the bottom, then the links and the name. */
+  #postamble { @apply mt-16 bg-deep; }
+  .strip { @apply block overflow-hidden bg-sky; }
+  .strip img { @apply block h-[clamp(140px,22vw,320px)] w-full object-cover object-bottom; mask-image: linear-gradient(to bottom, transparent, #000 40%); }
+  .foot { @apply mx-auto max-w-[72rem] px-5 pt-6 pb-8; }
+  .foot-links { @apply mb-3 flex flex-wrap gap-x-6 gap-y-2; }
+  .foot-links a { @apply text-[1rem] font-semibold text-dust no-underline; }
+  .foot-links a:hover { @apply text-sand; }
+  .copyright { @apply m-0 text-[.875rem] text-dust; }
+
+  /* ---- Home: the photograph is the page. The headline sits on the calm dark side of it. */
+  .hero { @apply relative grid min-h-[min(78svh,52rem)] items-end overflow-hidden; }
+  .hero > img { @apply absolute inset-0 h-full w-full object-cover; object-position: 72% 50%; }
+  .hero::after { content: ""; background: linear-gradient(to top, var(--color-sky) 2%, rgb(13 31 33 / .6) 24%, rgb(13 31 33 / 0) 52%); @apply absolute inset-0; }
+  .hero-copy { @apply relative z-1 mx-auto w-full max-w-[72rem] px-5 pb-[clamp(32px,6vw,72px)]; }
+  .hero h1 { @apply m-0 max-w-[7.4em] text-[clamp(2.6rem,9vw,5.6rem)] leading-none; }
+  .hero-copy p { @apply mt-4 mb-0 max-w-[34rem] text-[clamp(1.125rem,2.4vw,1.375rem)] leading-[1.5] text-sand; }
+  .plaque { @apply mt-6 inline-block rounded-[4px] bg-turq px-4 py-2 text-base font-semibold text-sky; }
+  .home-lanes { @apply mx-auto grid max-w-[72rem] grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-6 px-5 pt-[clamp(48px,8vw,96px)]; }
+  .lane-card { @apply block overflow-hidden rounded-[8px] border border-ridge bg-mesa text-sand no-underline; border-top: 4px solid var(--accent); }
+  .lane-card:hover { @apply text-sand; }
+  .lane-card img { @apply block aspect-[4/3] h-auto w-full object-cover; }
+  .lane-card-body { @apply flex flex-col gap-1 px-5 py-5; }
+  .lane-card-body strong { @apply font-display text-[1.375rem] leading-[1.2] font-normal; }
+  .lane-card-body span { @apply text-[1rem] text-dust; }
+  .lane-card:hover strong { color: var(--accent); }
+  .promise { @apply mx-auto max-w-[72rem] px-5 pt-[clamp(56px,9vw,112px)]; }
+  .promise-line { @apply m-0 max-w-[44rem] border-t-4 border-turq pt-6 font-display text-[clamp(1.5rem,4vw,2.25rem)] leading-[1.25]; text-wrap: balance; }
+  .promise-note { @apply mt-4 mb-0 max-w-[34rem] text-base text-dust; }
+  .nudge { @apply mx-auto flex max-w-[72rem] flex-wrap items-center gap-x-6 gap-y-4 px-5 pt-[clamp(48px,7vw,80px)]; }
+  .nudge p { @apply m-0 text-[1.25rem]; }
+  .button { @apply inline-block rounded-[4px] bg-turq px-6 py-3 text-base font-semibold text-sky no-underline; }
+  .button:hover { @apply bg-surf text-sky; }
+
+  /* ---- About: the portrait and the owner's own words */
+  .about { @apply grid items-start gap-8 min-[40rem]:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]; }
+  .portrait { @apply m-0; }
+  .portrait img { @apply block aspect-[4/5] h-auto w-full rounded-[8px] bg-mesa object-cover; }
+  .about-text p { @apply mt-0 mb-4 max-w-[34rem] text-[1.25rem] leading-[1.55]; }
+
+  /* ---- Products: lanes, cards, a design's page */
+  .crumbs { @apply mb-4 flex flex-wrap gap-2 text-[.875rem] text-dust; }
+  .crumbs a { @apply text-dust no-underline hover:text-turq; }
+  .chip { @apply m-0 mb-3 inline-block w-fit rounded-[4px] border border-turq/50 px-2 py-0.5 text-[.875rem] font-semibold text-turq; }
+  .chip-idea { @apply border-ridge text-dust; }
+  .banner { @apply m-0 mb-8; }
+  .banner img, .banner .post-zoom img { @apply block h-auto max-h-[32rem] w-full rounded-[8px] bg-mesa object-cover; }
+  h2.group { @apply m-0 mt-12 mb-6 text-[clamp(1.5rem,4vw,2rem)] leading-[1.2]; }
+  .cards { @apply grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-6; }
+  .card { @apply overflow-hidden rounded-[8px] border border-ridge bg-mesa; border-top: 4px solid var(--accent); }
+  .card-media { @apply block; }
+  .card-media img { @apply block aspect-[4/3] h-auto w-full bg-sky object-cover; }
+  .card-body { @apply px-5 py-5; }
+  .card-body .chip { @apply mb-2; }
+  .card-body h3 { @apply m-0 mb-2 text-[1.25rem] leading-[1.25]; }
+  .card-body h3 a { @apply text-sand no-underline hover:text-turq; }
+  .card-body p { @apply m-0 text-base leading-[1.5] text-dust; }
+  section.lane { @apply mt-16 border-t border-ridge pt-8; }
+  section.lane > h2 { @apply m-0 mb-2 text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.1]; }
+  section.lane > h2 a { @apply text-sand no-underline hover:text-turq; }
+  section.lane h2.group { @apply mt-8 text-[1.375rem]; }
+  .product-body { @apply max-w-[44rem]; }
+  .product-body h3 { @apply mx-0 mt-10 mb-4 text-[1.5rem] leading-[1.2]; }
+  .product-body p { @apply mt-0 mb-4; }
+  .product-body dl { @apply m-0 grid gap-x-8 gap-y-3 border-t border-ridge pt-4 min-[40rem]:grid-cols-[9rem_minmax(0,1fr)]; }
+  .product-body dt { @apply font-semibold text-dust; }
+  .product-body dd { @apply m-0 mb-3 min-[40rem]:mb-0; }
+  .render figure { @apply m-0 max-w-[44rem]; }
+  .render img, .render .post-zoom img { @apply block h-auto w-full rounded-[8px] bg-mesa; }
+  .render figcaption { @apply mt-2 text-[.875rem] text-dust; }
+  .render h2.group { @apply mt-12; }
+  .product-status { @apply my-8 max-w-[44rem] rounded-[8px] border border-ridge bg-mesa px-5 py-4 font-semibold; border-left: 4px solid var(--accent); }
+  .story, .cta { @apply my-4; }
+
+  /* ---- A post (the blog's entries): the HTML Org exports for it. As adamschaefers.com's. */
+  .post { @apply leading-[1.65]; }
+  .post-title { @apply m-0 mb-4 text-[clamp(1.75rem,5vw,2.75rem)] leading-[1.15]; }
+  .post h3, .post h4, .post h5 { @apply mx-0 mt-10 mb-3 leading-[1.3]; }
+  .post h3 { @apply text-[1.5rem]; }
+  .post h4 { @apply text-[1.25rem]; }
+  .post h5 { @apply text-[1.125rem]; }
+  .post :is(p, ul, ol, dl, blockquote, pre, table, figure) { @apply mx-0 mt-0 mb-5; }
+  .post > p, .post > ul, .post > ol { @apply max-w-[40rem]; }
+  .post li + li { @apply mt-1; }
+  .post blockquote { @apply ml-0 border-l-4 border-l-ridge pl-5 text-bone; }
+  .post pre { @apply overflow-x-auto rounded-[8px] bg-mesa px-5 py-4 font-mono text-[.875rem] leading-[1.55] font-normal inset-ring inset-ring-ridge; }
+  .post :is(img, video) { @apply h-auto max-w-full; }
+  .post figure { @apply mx-0; }
+  /* A picture or video in a post's text (Org's div.figure, site.el): floated to a side by
+     turns (site--alternate-figures), each below the last (its .figure-clear), the text running
+     beside it; wide ones span the column. On narrow screens each stands alone, centered, no
+     taller than most of the screen. Its #+CAPTION under it, without Org's "Figure 1:". */
+  .post .figure { @apply mx-0 mt-1 mb-6; }
+  .post .figure p { @apply m-0; }
+  .post .figure p + p { @apply mt-2 text-[.875rem] leading-[1.5] text-dust; }
+  .post .figure-number { @apply hidden; }
+  .post .figure :is(img, video) { @apply block h-auto w-full rounded-[8px] bg-mesa; }
+  .post .figure.right { @apply float-right ml-8 w-[min(18rem,45%)]; }
+  .post .figure.left { @apply float-left mr-8 w-[min(18rem,45%)]; }
+  .post .figure.wide { @apply clear-both max-w-[48rem]; }
+  .post .figure-clear { @apply clear-both; }
+  /* A post's picture grows into a large view on a click (app.ts, zoom.ts): its button takes
+     no room of its own, and its .zoom-dialog (below) follows the figure. */
+  .post-zoom { all: unset; @apply block cursor-zoom-in; }
+  .post-zoom:focus-visible { @apply outline-[3px] outline-offset-4 outline-turq; }
+  .post-zoom.is-open img { @apply invisible; }
+  .post .figure.wide :is(img, video) { @apply mx-auto max-h-[80vh] w-auto max-w-full; }
+  @variant narrow {
+    .post .figure:is(.left, .right) { @apply float-none m-0 mb-5 w-full; }
+    .post .figure :is(img, video) { @apply mx-auto max-h-[75vh] w-auto max-w-full; }
+  }
+  .post figcaption { @apply mt-2 text-[.875rem] text-dust; }
+  .post .post-license { @apply mt-12 border-t border-t-ridge pt-6 text-[.875rem] text-dust; }
+  #app .post hr { @apply mx-0 my-10 block border-0 border-t border-t-ridge; }
+  .post table { @apply w-full border-collapse text-base phone:block phone:overflow-x-auto phone:text-[.875rem] phone:hyphens-auto; }
+  .post colgroup { @apply phone:border-x-0; }
+  .post :is(th, td) { @apply border-b border-b-ridge px-3 py-2 text-left phone:px-2 phone:wrap-break-word; }
+  .post th { @apply font-semibold text-dust; }
+  .post #footnotes { @apply mt-12 border-t border-t-ridge pt-6 text-[.875rem] text-bone; }
+  .post #footnotes h3 { @apply mx-0 mt-0 mb-4 text-base text-dust; }
+  /* A section's own notes after its text (site--section-footnotes): smaller, set off by a
+     rule. A number in the text jumps to its note, and the note's number jumps back. */
+  .post .footnotes { @apply mt-6 mb-8 border-t border-t-ridge pt-3 text-[.8125rem] leading-[1.5] text-dust; }
+  .post .footnotes p { @apply my-1; }
+  .post .footdef { @apply flex gap-2; }
+  .post .footdef > sup { @apply min-w-5 text-right tabular-nums; }
+  .post :is(.footnum, .footref) { @apply scroll-mt-6; }
+  .post .footdef:has(:target) { @apply text-bone; }
+  .post .footref { @apply no-underline; }
+  .blog > p { @apply max-w-[40rem]; }
+
+  /* The big view of a picture (zoom.ts): the picture, alone, on a dimmed page. */
+  .zoom-dialog { @apply max-h-none max-w-none cursor-zoom-out touch-pinch-zoom overflow-visible border-0 bg-transparent p-0; }
+  .zoom-dialog:focus { @apply outline-none; }
+  .zoom-dialog img { @apply block h-auto max-h-[90vh] w-auto max-w-[min(94vw,1220px)] shadow-[0_30px_80px_rgba(0,0,0,.55)] ring-1 ring-sand/15; }
+  /* --drag: how far the image has been swiped (zoom.ts), 0 to 1. */
+  .zoom-dialog::backdrop { @apply bg-[rgba(9,23,25,.92)] backdrop-blur-[6px]; opacity: calc(1 - .7 * var(--drag, 0)); }
+  .zoom-dialog.is-closing::backdrop { @apply opacity-0 [transition:opacity_.35s]; }
+  @variant motion-safe {
+    .zoom-dialog[open]::backdrop { @apply animate-backdrop-in; }
+  }
+
+  /* ---- Phones */
+  @variant narrow {
+    .site-nav { @apply flex-col items-start; }
+    .lede { @apply text-[1.125rem]; }
+  }
+}

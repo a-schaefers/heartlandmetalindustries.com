@@ -1,0 +1,39 @@
+#+TITLE: Products
+#+DESCRIPTION: What Heartland Metal Industries is working on: designs for the garage, and ideas for the garden and the grill. Nothing is for sale yet.
+#+IMAGE: hero
+#+IMAGE_ALT: Dusk in a Southern backyard: a black steel smoker, a raised metal garden bed full of tomatoes and zinnias, and a garage with its workbench lit up inside, under a live oak
+#+INTRO: Everything here is in design or on the list. Nothing is for sale yet.
+
+# The products index and its three lanes (src/site.css gives each lane its accent). Each
+# lane's designs and ideas are files in products/<slug>/: one file a design or idea (its
+# keywords say what the page shows; a design has a Facts section). site.el draws it all.
+
+* The garden
+:PROPERTIES:
+:SLUG: garden
+:TAGLINE: Beds, trellises and porch pieces for the yard
+:INTRO: Things for the yard, the beds and the porch. None of these exist yet beyond an idea, and we would like to hear what you would use.
+:DESCRIPTION: Ideas for the yard: a trellis, a raised bed and a porch plant stand in steel. None is built yet, and nothing is for sale.
+:PIC: garden
+:PIC_ALT: A green steel raised garden bed with a tall trellis of morning glories, a galvanized watering can and a basket of tomatoes on a brick path
+:END:
+
+* The grill
+:PROPERTIES:
+:SLUG: grill
+:TAGLINE: Racks and rests for the cookout
+:INTRO: Steel for the cookout: the smoker, the fire pit, the griddle and the tailgate. One idea is on the list so far.
+:DESCRIPTION: Steel for the cookout. One idea so far, a griddle accessory caddy. Nothing is built or for sale yet.
+:PIC: grill
+:PIC_ALT: A heavy steel grill with ribs and corn over glowing coals, a utensil rack, and mason jars of sweet tea on a picnic table under string lights
+:END:
+
+* The garage
+:PROPERTIES:
+:SLUG: garage
+:TAGLINE: Stations and stands for the workbench and the wall
+:INTRO: This is where the first designs are. They are over-built on purpose, and none of them is built or for sale yet.
+:DESCRIPTION: The first designs: two power tool wall stations and a stainless drill bit index stand, over-built on purpose. Not yet built or for sale.
+:PIC: garage
+:PIC_ALT: A garage workshop in evening light: a wall-mounted steel tool station with drills and a drill bit stand over a wooden workbench
+:END:

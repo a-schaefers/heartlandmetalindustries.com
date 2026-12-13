@@ -1,3 +1,13 @@
+# Local Worker secrets (wrangler reads .dev.vars for local dev) and caches.
+# Real secrets live in each Worker's Cloudflare secrets, never in the repo.
+.dev.vars*
+.env*
+.wrangler/
+node_modules/
+.cache/
+# What make build writes: CI builds it on every merge and deploys it, so it is never
+# committed. build/ is the compiled script and styles and every page; public/ what is served.
+/build/
+/public/
 .DS_Store
 *.swp
-.env

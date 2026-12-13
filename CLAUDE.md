@@ -3,101 +3,195 @@
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 `AGENTS.md` is a symlink to this file; edit `CLAUDE.md` only.
 
+Edit the Org sources in `content/`. The HTML, the feed and the sitemap are build output: git ignores
+them, and CI builds (and, once the Cloudflare token is set, deploys) them on every merge. `README.md`
+covers repo setup only. After editing, build and look with:
+
+    make build      # or make run: http://localhost:8000, rebuilt on save (PORT=8001 make run)
+
 ## What this repo is
 
-The public website for Heartland Metal Industries (heartlandmetalindustries.com), served by GitHub Pages
-from `main`, root. It is a static site: plain HTML and CSS, no build step, no dependencies. Right now it
-is a single placeholder `index.html`.
+The public website for Heartland Metal Industries (heartlandmetalindustries.com). It is built exactly as
+`../adamschaefers.com` is (this repository began as a copy of its machinery, with its store, license
+server, course, video and Terraform left out): Org sources, Emacs for the export, esbuild and Tailwind
+for the script and styles, a pre-rendered page at every address, a small script that switches views
+without loading a page, an Org blog with drafts and a feed. Where this file is silent, that repository's
+`CLAUDE.md` is the longer account of the same machinery.
 
 The company itself is run from a private sibling repository, `../domestic_product_manufacturing`. That
 repo's existence is not a secret, and this site is where its products get shown. **Source the site's
-product content from there:** product names and descriptions, specs, recommended prices, product
-images (the accurate renders and the imagined-product pictures), prototype photos, flyers and the
-showcase `README.md` in each `company/designs/<slug>/` folder. Read the design's `decisions.md` and
-spec first so what the site says matches the real product, and copy only the finished, public-ready
-assets (images, text) into this repo.
+product content from there:** product names and descriptions, specs, product images (the accurate
+renders), prototype photos, flyers and the showcase `README.md` in each `company/designs/<slug>/` folder.
+Read the design's `decisions.md` and spec first so what the site says matches the real product, and copy
+only finished, public-ready assets (images, text) into this repository.
 
 What stays private and must never be copied here: the CAD and DXF design files, generator scripts,
-supplier quotes and costs, margins and unit economics, business research (demand scans, pipeline,
-candidates, evidence), the `docs/` playbooks, owner to-dos and anything about accounts or spending.
-Never commit secrets or API tokens.
+supplier quotes and costs (and supplier names or their screenshots), margins and unit economics, business
+research (demand scans, pipeline, candidates, evidence), the `docs/` playbooks, owner to-dos and anything
+about accounts or spending. Never commit secrets or API tokens. This repository is public.
 
 ## Source of truth (owner, 2026-12-12)
 
 The site is a best effort that gets corrected as the business grows. **The authoritative facts about
-products, prices, specs, origin wording and what exists come from `../domestic_product_manufacturing`
-and change as that repo grows.** When the two disagree, the private repo wins: fix this site to match,
-and drop or soften anything on the site that the private repo no longer supports. Placeholder copy
-(the "On the list" lane notes, the scene descriptions) is not a record of fact and is to be replaced
-as real products arrive. Before publishing a product page, read that product's `spec.md`,
-`decisions.md` and `README.md` there.
+products, prices, specs, origin wording and what exists come from `../domestic_product_manufacturing` and
+change as that repo grows.** When the two disagree, the private repo wins: fix this site to match, and
+drop or soften anything on the site that the private repo no longer supports. Placeholder copy (the
+"On the list" ideas, the lane intros) is not a record of fact and is to be replaced as real products
+arrive. Before publishing a product page, read that product's `spec.md`, `decisions.md` and `README.md`
+there.
+
+## Layout
+
+`content/` is what the site says. `index.org` holds the views tagged `:view:` (Home, About, Contact,
+Privacy and terms), each a heading with `:CUSTOM_ID:` (its address), `:DESCRIPTION:` and `:IMAGE:` (a
+picture id, for its link preview) properties. `products.org` is the Products index and its three lanes
+(level-1 headings with `:SLUG:`, `:TAGLINE:`, `:INTRO:`, `:PIC:`, `:PIC_ALT:`, `:DESCRIPTION:`), and
+`products/<lane>/<slug>.org` is one design or idea (keywords below). `blog.org` and `blog/` are the blog.
+`assets/` holds the pictures and fonts, `static/` is served as it is at the site root, `src/` is the
+TypeScript and `site.css`, `site.el` and `scripts/` are the build, `site-worker/` and `contact-worker/`
+are the Workers. Everything generated goes to `build/` and then `public/` (exactly what is served);
+neither is committed. Paths in Org files are the site's addresses (`blog/photo.jpg` is
+`content/blog/photo.jpg`).
+
+The routes: `/` (home), `/products/`, `/products/<garden|grill|garage>/`, `/products/<lane>/<slug>/` (a
+design's own page; an idea has none), `/blog/`, `/blog/2/`, `/blog/<slug>/`, `/about/`, `/contact/`,
+`/privacy/` ("Privacy and terms", one short page), `/sitemap/` (listed by `src/app.ts`, plus
+`sitemap.xml` for crawlers), and `404.html`. The menu is Products, Blog, About, Contact; the footer adds
+the Sitemap and Privacy and terms links, the strip of dusk (`assets/img/strip-*`) across the bottom, and
+"© <year>" which `src/app.ts` keeps current (the build writes 2026 as the fallback).
+
+## How the build works
+
+`make build` = `node scripts/build.ts` (esbuild bundles `src/app.ts` into `build/js/app.js`; Tailwind
+compiles `src/site.css` into `build/site.css`; `scripts/brand.ts` draws the favicon set into
+`build/brand/`), `emacs -Q --batch -l site.el -f site-build` (the Org export: pages, feed, sitemap,
+hashed asset list, `cards.json`), `node scripts/cards.ts` (the link-preview cards, kept in `.cache/`),
+and `sh scripts/dist.sh` (assembles `public/`). `make run` (`scripts/dev.ts`) serves `public/` the way
+the site serves it (wrangler dev, so `_headers` and the 404 are real), rebuilds on save and reloads the
+open page; it always has the drafts.
+
+- The home, About, Contact and Privacy views are exported from `index.org`. The Products index, the lanes
+  and the designs are HTML `site.el` writes from `products.org` and `products/` (`site--product-views`),
+  so they show with no script; the blog's listing, entries and the sitemap are drawn by `src/app.ts` from
+  `#site-data`, as on adamschaefers.com.
+- A picture in an export block is `<!--pic:ID|alt text-->` (`<!--pic:ID:eager|...-->` for the first thing
+  on a page); `site.el` makes it an `<img>` with a `srcset` of every `assets/img/ID-<width>.webp`, each
+  published under a hashed name, with its size read from the file. A picture needs `ID-<width>.webp` in
+  two or three widths (800 and 1600 usually) and `ID-card.jpg` (about 1000 wide) for its link-preview card.
+- Every page and every design gets its own 1200x630 link-preview card (`scripts/cards.ts`: satori and
+  resvg, fonts from `assets/fonts/*.ttf`; named by a hash of what is on it, `site-card-version` in
+  `site.el` is bumped when the card's look changes) and the full set of tags: title, description,
+  canonical, Open Graph (with image size and alt), Twitter, theme colour, icons and structured data
+  (Organization everywhere, WebSite on the home page, Product on a design, BlogPosting on a post, a
+  breadcrumb trail). `scripts/check-dist.ts` fails the build when any is missing, when an `og:image` is
+  not a 1200x630 JPEG in `public/`, when a link is broken, an id repeats or a picture lacks alt or size.
+  Set a page's words and picture in the Org source: `:DESCRIPTION:`, `:IMAGE:`, `:IMAGE_ALT:` on a view's
+  heading; `#+DESCRIPTION`, `#+IMAGE` in `blog.org`, a post and a product.
+- Each lane has an accent (garden mint-teal, grill coral, garage gold): `html[data-theme]`, set from the
+  view's theme and, on the Products page, by whichever lane crosses the middle of the window
+  (`src/app.ts` `bindTheme`); the colours are registered `@property` values that fade (`src/site.css`).
+
+## Adding things
+
+- **A design or idea:** one file in `content/products/<lane>/`. Keywords: `#+TITLE`, `#+STAGE` (In design,
+  Paused or Idea), `#+ORDER`, `#+SUMMARY` (the card), `#+DESCRIPTION` (the meta description), `#+PIC` and
+  `#+PIC_ALT` (the concept picture), optionally `#+RENDER`, `#+RENDER_ALT`, `#+RENDER_NOTE` (an accurate
+  render of the real geometry, with its note), `#+STATUS`, `#+STORY` (a blog post's slug, linked as "Read
+  the story"), `#+PAGE: no` (an idea has no page of its own). The body is the about text; a `* Facts`
+  section of `- Label :: value` lines becomes the facts list. Put the pictures in `assets/img/`.
+- **A post:** `content/blog/YYYY-MM-DD-slug.org` with `#+TITLE`, `#+DESCRIPTION` (also its excerpt and the
+  caption under its featured picture), `#+FEATURED: blog/<picture>.jpg` and `#+IMAGE:` (its card; a JPEG or
+  PNG). Pictures sit beside the post (`content/blog/photo.jpg`, linked `[[file:blog/photo.jpg]]` with
+  `#+CAPTION:` and `#+ATTR_HTML: :alt ... :class wide` above it). A draft goes in `content/blog/drafts/`
+  (shown by `make run` and a local build, never by CI or `DRAFTS=0`); publishing is moving it up a folder.
+  `DRAFTS=0 make build` builds exactly what is served, and `make check` builds that way.
+- **A page of words:** a `:view:` heading in `index.org`, then a tab or link to it in `site-tabs` in
+  `site.el` and `SHOWS` or `PAGES` in `src/app.ts`.
+- Build files are tracked by git for `dist.sh` (`git ls-files`): `git add` a new picture before `make build`
+  or `make run` will serve it.
 
 ## Look and voice (owner, 2026-12-12)
 
 The site is Americana, imagined from the Deep South (Florida, Georgia): the women want things for their
 gardens, the men want things for their BBQ and their garage. The owner is serious about America, so the
-look is warm, proud and plain-spoken.
+look is warm, proud and plain-spoken. One dark "evening on the porch" theme: night teal (`#0d1f21`) and
+cream (`#f1e3cf`), gold (`#e9b65a`) as the one accent (the lanes' own accents are their pages'), a thin
+teal, cream and coral band at the very top, Bevan (a heavy sign-painter slab) for headlines and Libre
+Franklin for text (both OFL, self-hosted), and full-bleed photographs doing the work. The palette comes
+from Lérins America, the American shelf of `../merecatholicity.com` (`press/src/press.css`, the
+`data-theme="america"` block: Church's *Our Banner in the Sky*). The voice comes from the Pineroot
+Network's rules (`../a-new-organization/CLAUDE.md`, "Brand, tone"): serious, adult, understated, plain
+active sentences, no hype or slogans, no filler. Say what a thing is made of, how, and where.
 
-- **Look:** take the colours from Lérins America, the American shelf of `../merecatholicity.com`
-  (`press/src/press.css`, the `data-theme="america"` block): the palette of Frederic Church's *Our Banner
-  in the Sky*, with teal, cream, coral and gold. One dark "evening on the porch" theme, Bevan (a heavy sign-painter slab) for headlines and Libre
-  Franklin for text, a thin teal, cream and coral band at the top, and full-bleed photographs doing the work. Re-read that shelf for the mood before adding pages.
-- **Voice:** take it from the Pineroot Network's rules (`../a-new-organization/CLAUDE.md`, "Brand, tone"):
-  serious, adult, understated, plain active sentences, no hype or slogans, no filler. Say what a thing is
-  made of, how, and where.
-- **Lanes** (the private repo's positioning, a hypothesis it is still testing): men's items for the grill
-  and the garage are built to last a lifetime at premium prices; women's garden items are value-first.
 - **Made in America, said exactly:** the company makes as much as it can in the USA, and the site may say
   so, but only in process-only wording that is true of that product ("Laser cut and bent in the USA", or
-  "Laser cut, bent and powder coated in the USA"). Never "Made in USA" or "American-made" unless the
-  private repo's origin rules say it qualifies. A flag or patriotic slogan counts toward the net
-  impression of origin, so keep stars and stripes as decoration, not as an origin claim, and re-check the
-  wording whenever a part's source changes. See "Origin impression" in the private repo's `company/brand.md`.
+  "Laser cut, bent and powder coated in the USA"), and for a product that is not built yet only as
+  "Planned origin". Never "Made in USA" or "American-made" unless the private repo's origin rules say it
+  qualifies. A flag or patriotic slogan counts toward the net impression of origin, so keep stars and
+  stripes as decoration, not as an origin claim, and re-check the wording whenever a part's source
+  changes. See "Origin impression" in the private repo's `company/brand.md`.
+- **No prices, costs, margins, demand numbers, supplier names or lane-positioning talk** (the private
+  repo's "men's premium, women's value" is a hypothesis it is still testing). No durability, lifetime,
+  load or strength claims until the private repo's records support them.
+- Products that are not built say "Pre-production concept. Not yet built, tested or available."
+- House rules (from the unslop pass): spacing in multiples of 4px; one accent used sparingly; short strings
+  and single-sentence taglines end without a period; sentence case; no emoji; no exclamation marks.
+- Make pages responsive down to phone width, keep text readable and focus visible, respect
+  `prefers-reduced-motion`, and use no external scripts, trackers or hosted fonts (fonts are self-hosted in
+  `assets/fonts/`). The one outside request is Cloudflare's Turnstile, loaded on the first click or key in
+  the contact form (the CSP in `site-worker/_headers` allows exactly that and nothing else).
 
 ## Images and VidLab (owner, 2026-12-12, standing authorization)
 
 Claude may use the VidLab API (skill `vidlab`) for this site's images, video and voice whenever useful,
 without asking first. The owner put it plainly: the Nano Banana Pro image model ("banana pro") is Claude's
-to use. This covers generating, iterating on and discarding images for this site; it does not cover
-spending money elsewhere. The VidLab key lives in the owner's environment or VidLab setup; never write it
-into this repo.
+to use, and money is not the worry. This covers generating, iterating on and discarding images for this
+site; it does not cover spending money elsewhere. The VidLab key lives in the owner's environment or
+VidLab setup; never write it into this repo.
 
 - **No captions on mood art (owner, 2026-12-12):** scenes, backgrounds and lifestyle pictures carry no
-  "imagined" or "AI" label; the owner decided the site does not owe visitors one. The one line that
-  stays: a picture standing in for a specific product (a product page, a listing, a "this is what you
-  get" picture) must be the real product or an accurate render of the real geometry, checked against the
-  product's `spec.md` in the private repo (shapes, counts, materials, finish). Generated art never
-  stands in for a product we sell.
+  "imagined" or "AI" label; the owner decided the site does not owe visitors one. The one line that stays:
+  a picture standing in for a specific product (a product page, a "this is what you get" picture) must be
+  the real product or an accurate render of the real geometry, checked against the product's `spec.md` in
+  the private repo (shapes, counts, materials, finish). A concept picture made from a design's own render
+  (the product pages' scenes) is fine as the page's picture while the page says the product is a concept;
+  the real renders carry their note ("Design render. The drills are plain cylinders...").
 - **Prefer the real thing for products:** use the private repo's accurate renders and prototype photos
   first; use VidLab for atmosphere (Southern gardens, the BBQ, the garage) and for hero and background art.
 - **No fake origin cues:** generated images must not carry flags, "Made in USA" text or other origin
-  claims the facts do not support (see Look and voice).
-- Keep generated assets that ship (web-sized `.webp` or `.jpg`, with alt text) in `img/`, and record the
-  model and prompt for each in `img/CREDITS.md`. Drop the rejects; do not commit them.
+  claims the facts do not support.
+- Record the model and prompt of each generated picture that ships in `assets/img/CREDITS.md`.
 
-## Rules
+## Hosting (read before merging or deploying)
 
-- Keep `CNAME` (contains `heartlandmetalindustries.com`) and `.nojekyll` in the repo root.
-- Product pages and copy are public-facing and need the owner's approval before they are pushed.
-  Origin claims must be honest: do not write "Made in USA"; use process-only wording that matches the
-  facts (for example "Laser cut and bent in the USA") and only once it is true.
-- Prices, specs and claims on the site must match the private repo's records (recommended retail price
-  is fine to publish; cost and margin figures are not); do not invent figures.
-- House rules from the unslop pass (2026-12-12): spacing in multiples of 4px; one accent (gold) used
-  sparingly, with coral kept to the top band; short strings and single-sentence taglines end without a
-  period; no durability, lifetime or strength claims until the private repo's records support them.
-- Make pages responsive down to phone width, keep text readable and focus visible, and use no external
-  scripts, trackers or hosted fonts (fonts are self-hosted in `fonts/`) unless the owner asks.
-
-## Hosting
-
-- GitHub repo: `a-schaefers/heartlandmetalindustries.com` (public, since GitHub Pages on a free plan
-  needs a public repo).
-- DNS is on Cloudflare: apex A/AAAA records pointing at GitHub Pages (185.199.108-111.153 and the
-  matching IPv6 addresses) and `www` CNAME to `a-schaefers.github.io`, all DNS-only (grey cloud), so
-  GitHub can issue and renew the HTTPS certificate. Do not switch them to proxied without checking SSL mode.
-- Wrangler is only used to authenticate against Cloudflare; it has no DNS commands, and its OAuth token
-  has read-only zone access. DNS changes go through the Cloudflare dashboard or API.
+- GitHub repo: `a-schaefers/heartlandmetalindustries.com` (public). Cloudflare holds the zone.
+- **Today the live site is still GitHub Pages**, serving `main`'s root, behind Cloudflare's proxy (the
+  apex A and AAAA records and `www` are proxied; the zone's SSL mode is Full (strict), Always Use HTTPS on,
+  minimum TLS 1.2). This branch replaces the repository's root with an Org build, so **merging it into
+  `main` before the cutover below would take the live site down** (Pages would find no `index.html`).
+- The new host is a Cloudflare Worker with static assets (`site-worker/`, name
+  `heartlandmetalindustries-site`, custom domains at the apex and `www`, no Worker script), as the press
+  site and adamschaefers.com are: `public/` served with `_headers` and `_redirects`, hashed files kept for
+  good, pages revalidated. **Cutover**, in this order: (1) `make build` (CI's way: `DRAFTS=0`, or with
+  `CI=1`); (2) delete the apex `A`/`AAAA` records and the `www` CNAME in Cloudflare DNS (a custom domain
+  refuses to replace a record it did not make); (3) `npx wrangler deploy -c site-worker/wrangler.jsonc`
+  (it creates the proxied records itself), then `sh scripts/smoke.sh`; (4) turn GitHub Pages off
+  (`gh api -X DELETE repos/a-schaefers/heartlandmetalindustries.com/pages`); (5) merge to `main`; (6) add a
+  Cloudflare redirect rule from `www` to the apex. After that, merging deploys: set `CLOUDFLARE_API_TOKEN`
+  (`.claude/rules/cicd.md`). Rollback: `npx wrangler rollback`, or put the Pages A records back.
+- **Infrastructure is managed by hand and with the Cloudflare API for now (no Terraform here).** What is
+  set, so it can be put back: DNS-only-proxied records as above; Email Routing is on for the zone
+  (MX `route1-3.mx.cloudflare.net`, the DKIM key `cf2024-1._domainkey`, SPF `v=spf1
+  include:_spf.mx.cloudflare.net ~all`; DMARC `p=reject` was already there); the contact Worker's custom
+  domain `contact-api.heartlandmetalindustries.com` is proxied. wrangler's OAuth login can deploy Workers
+  and read zones but cannot write DNS; the Cloudflare API connector in Claude Code can.
+- **The contact form:** `contact-worker/` (Worker `heartlandmetalindustries-contact`) checks a Turnstile
+  token (widget "heartlandmetalindustries contact form", hostname heartlandmetalindustries.com), rate
+  limits (3 a minute per IP), and emails the message through Email Routing to the address in its secret
+  `CONTACT_TO` (a verified Email Routing destination; the address is not in this repo), with Reply-To set
+  to the sender. Its secrets are Worker secrets (`wrangler secret put TURNSTILE_SECRET`, `CONTACT_TO`), set
+  once; a deploy leaves them. The public sitekey is in `src/contact.ts` (on localhost Cloudflare's test key
+  is used). Deploy: `npx wrangler deploy -c contact-worker/wrangler.jsonc`.
 
 ## Keep docs in sync
 

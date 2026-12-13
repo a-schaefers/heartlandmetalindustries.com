@@ -1,0 +1,8 @@
+#+TITLE: Yard tool wall rack
+#+STAGE: Idea
+#+ORDER: 9
+#+SUMMARY: A wall rack for the rakes, shovels and hoes that lean in the corner of the garage.
+#+DESCRIPTION: An idea: a steel wall rack for rakes, shovels and hoes.
+#+PIC: idea-tool-rack
+#+PIC_ALT: A black steel wall rack in a garage holding a rake, a shovel, a hoe and a broom, each in its own slot
+#+PAGE: no
