@@ -31,11 +31,11 @@
 
     /* Hero: the photograph is the page. */
     .hero { position: relative; min-height: min(92svh, 62rem); display: grid; align-items: end; overflow: hidden; }
-    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
     .hero::after { content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to top, var(--night) 4%, rgba(13,31,33,.86) 38%, rgba(13,31,33,0) 70%); }
+      background: linear-gradient(to top, var(--night) 2%, rgba(13,31,33,.6) 24%, rgba(13,31,33,0) 52%); }
     .hero-copy { position: relative; z-index: 1; width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 20px clamp(32px, 6vw, 72px); }
-    h1 { margin: 0; font: 400 clamp(2.6rem, 9.5vw, 6.6rem)/.98 "Bevan", Georgia, serif; letter-spacing: -.005em; text-wrap: balance; }
+    h1 { margin: 0; max-width: 7.4em; font: 400 clamp(2.6rem, 9vw, 5.6rem)/1 "Bevan", Georgia, serif; letter-spacing: -.005em; text-wrap: balance; }
     .hero-copy p { margin: 16px 0 0; max-width: 34rem; font-size: clamp(1.1rem, 2.4vw, 1.4rem); line-height: 1.5; color: var(--cream); }
     .plaque { display: inline-block; margin-top: 24px; padding: 8px 16px; background: var(--gold); color: var(--deep);
       font-weight: 600; font-size: 1rem; border-radius: 4px; }
@@ -69,7 +69,7 @@
 
   <header class="hero">
     <img src="img/hero.webp" srcset="img/hero-m.webp 1000w, img/hero.webp 2200w" sizes="100vw" width="2200" height="1228"
-         alt="A Southern backyard at golden hour under a live oak: a black steel smoker, a raised metal garden bed full of tomatoes and zinnias, and a garage with its workbench lit up inside.">
+         alt="Dusk in a Southern backyard: a black steel smoker, a raised metal garden bed full of tomatoes and zinnias, and a garage with its workbench lit up inside, under a live oak.">
     <div class="hero-copy">
       <h1>Heartland Metal Industries</h1>
       <p>Metal things for the garden, the grill and the garage</p>
