@@ -48,11 +48,26 @@ class RequiredCheck(unittest.TestCase):
 
 
 class Secrets(unittest.TestCase):
-    def test_only_the_deploy_names_a_secret(self):
+    def test_only_the_deploy_and_the_purge_button_name_a_secret(self):
         for path in sorted(WORKFLOWS.glob("*.yml")):
-            if path.name == "deploy.yml":
+            if path.name in ("deploy.yml", "purge-cache.yml"):
                 continue
             self.assertNotIn("secrets.", path.read_text(), f"{path.name} names a secret")
+
+    def test_the_purge_button_is_manual_production_only_and_checks_out_nothing(self):
+        purge = text("purge-cache.yml")
+        self.assertRegex(purge, r"(?m)^  workflow_dispatch:")
+        for trigger in ("push:", "pull_request"):
+            self.assertNotIn(trigger, purge)
+        self.assertIn("environment: production", purge)
+        self.assertIn("github.ref == 'refs/heads/main'", purge)
+        self.assertNotIn("actions/checkout", purge)
+        for needle in ("set -x", "--verbose", " -v "):
+            self.assertNotIn(needle, purge)
+
+    def test_the_token_never_goes_in_a_curl_argument(self):
+        for name in ("deploy.yml", "purge-cache.yml"):
+            self.assertNotRegex(text(name), r"-H [\"']Authorization: Bearer \$", f"{name} puts the token in an argument")
 
     def test_deploy_runs_on_main_only_and_in_production(self):
         deploy = text("deploy.yml")

@@ -259,6 +259,11 @@ lazy picture never shifts the page. A change that adds a late-arriving element n
   (`gh api -X DELETE repos/a-schaefers/heartlandmetalindustries.com/pages`); (5) merge to `main`; (6) add a
   Cloudflare redirect rule from `www` to the apex. After that, merging deploys: set `CLOUDFLARE_API_TOKEN`
   (`.claude/rules/cicd.md`). Rollback: `npx wrangler rollback`, or put the Pages A records back.
+- **Cache purge (owner, 2026-12-12):** `deploy.yml` empties the zone's Cloudflare cache after every deploy (its
+  own `purge` job, `CLOUDFLARE_ZONE_ID` variable), and `purge-cache.yml` is a manual button (whole zone, or one
+  host). Both use `CLOUDFLARE_API_TOKEN`, which therefore needs Zone > Cache Purge on this zone; the token goes
+  to curl on stdin, never in an argument or a log, and is never in the repo. Workers Static Assets serves each
+  deploy's own files, so the purge is a safety net.
 - **Infrastructure is managed by hand and with the Cloudflare API for now (no Terraform here).** What is
   set, so it can be put back: DNS-only-proxied records as above; Email Routing is on for the zone
   (MX `route1-3.mx.cloudflare.net`, the DKIM key `cf2024-1._domainkey`, SPF `v=spf1
