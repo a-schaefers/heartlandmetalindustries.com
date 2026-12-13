@@ -8,6 +8,7 @@
 #+RENDER: render-wall-lite
 #+RENDER_ALT: Design render of the lite station: eight drills hanging handle-down from the deck, above two plain shelves
 #+RENDER_NOTE: Design render
+#+MORE: wall-lite-studio|The three galvanized trays on a white wall with eight drills on the deck, chargers on the shelf and S-hooks on the hook shelf
 #+STATUS: Pre-production concept. Not yet built, tested or available.
 
 The lite station keeps what matters (a slot for every drill, a shelf for the chargers and a rail of hooks) and drops the paint and the extra weight.

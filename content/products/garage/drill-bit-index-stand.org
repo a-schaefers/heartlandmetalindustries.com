@@ -8,6 +8,10 @@
 #+RENDER: render-drill-stand
 #+RENDER_ALT: Design render of the stand: a low hat-shaped base with two staggered rows of drill bits, tallest at one end
 #+RENDER_NOTE: Design render
+#+MORE: post-drill-stand-render-3q-bits|Design render of the stand with all 29 bits in place
+#+MORE: post-drill-stand-render-front|Design render of the stand from the front
+#+MORE: post-drill-stand-scene-1|The stainless stand full of bits on a workbench
+#+MORE: post-drill-stand-scene-3|The stainless stand on a shop bench with the bits in size order
 #+STATUS: Design finished and paused. Not built, tested or available.
 #+STORY: 2026-12-12-the-over-built-drill-bit-stand
 

@@ -1,0 +1,25 @@
+#+TITLE: Raised garden bed, bare aluminum
+#+STAGE: In design
+#+ORDER: 5
+#+SUMMARY: The same 4 by 2 foot bed in bare aluminum, with no coating.
+#+DESCRIPTION: The bolt-together 4 by 2 by 1 foot raised garden bed in bare, deburred aluminum, with a cross-tie. A pre-production concept.
+#+PIC: raised-bed-lite
+#+PIC_ALT: A bare aluminum raised bed full of lettuce, peppers and herbs on a gravel path in a backyard garden
+#+RENDER: render-raised-bed-lite
+#+RENDER_ALT: Design render of the empty bare aluminum bed: panels joined at outside corners and splices, with a tie across the middle
+#+RENDER_NOTE: Design render
+#+MORE: render-raised-bed-lite-planted|Design render of the bare aluminum bed filled with soil and plants
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+The same bed and the same parts as the black one, left as bare aluminum: deburred, with no coating.
+
+Two panels make each long side and one makes each end, with angles at the outside corners, a channel over each long side's joint and a tie across the middle.
+
+* Facts
+- Size :: 47.8 in long, 24 in wide, 12 in deep
+- Soil :: About 7.2 cubic feet, filled to 1 in below the rim
+- Panels :: Six identical panels, four corner angles, two splice channels and a cross-tie
+- Material :: 0.063 in 5052 aluminum, laser cut, bent and deburred, uncoated
+- Hardware :: 24 stainless bolts with nylon washers
+- Weight :: About 15 lb, computed from the drawings
+- Planned origin :: Laser cut and bent in the USA

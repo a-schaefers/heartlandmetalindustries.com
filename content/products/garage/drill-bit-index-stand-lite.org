@@ -1,0 +1,27 @@
+#+TITLE: Drill bit index stand, lite
+#+STAGE: Paused
+#+ORDER: 6
+#+SUMMARY: One folded plate of black aluminum with 29 holes in three rows and the size engraved above each hole.
+#+DESCRIPTION: A one-piece drill bit stand in black anodized aluminum: 29 holes in three rows for fractional bits, each size engraved above its hole. A pre-production concept.
+#+PIC: drill-stand-lite
+#+PIC_ALT: A low black aluminum stand on a wooden bench with three rows of holes and a fraction marked above each one
+#+RENDER: render-drill-stand-lite
+#+RENDER_ALT: Design render of the lite stand: a folded plate with three rows of holes on two short legs
+#+RENDER_NOTE: Design render
+#+MORE: drill-stand-lite-macro|Close up of the stand's top: the fractions marked above each hole and a bit standing in one
+#+MORE: drill-stand-lite-bits|The lite stand on a bench with a few drill bits standing in its holes
+#+MORE: render-drill-stand-lite-bits|Design render of the lite stand with bits in every hole
+#+MORE: render-drill-stand-lite-top|Design render from above: the three rows of holes, smallest at the front
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+The drill bit stand taken down to one part: a single plate of aluminum, folded down at the ends into two short legs, black anodized, with the size engraved above every hole. There are no screws and nothing to assemble.
+
+The rows follow the layout of the stands people already know: seven holes at the back, nine in the middle and thirteen at the front. Like the stainless stand, it is set aside for now.
+
+* Facts
+- Holds :: 29 fractional drill bits, 1/16 in to 1/2 in by 64ths
+- Layout :: Three rows of 7, 9 and 13 holes, each size engraved above its hole
+- Size :: 4.71 in by 2.5 in, 1 in tall
+- Material :: 0.063 in 5052 aluminum, laser cut, bent, engraved and black anodized
+- Weight :: About 0.09 lb, computed from the drawings
+- Planned origin :: Laser cut and bent in the USA
