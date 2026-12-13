@@ -570,15 +570,22 @@ tagged :noexport: are switched off; removing the tag switches one back on."
           (mapconcat (lambda (c) (format "<a href=\"%s\">%s</a>" (site--href (cdr c)) (site--attr (car c))))
                      trail "<span aria-hidden=\"true\">/</span>")))
 
+(defun site--back-label (long short)
+  "One back button's text: LONG on wide screens, SHORT on phones (src/site.css), after its arrow."
+  (format "<span aria-hidden=\"true\">←</span> <span class=\"long\">%s</span><span class=\"short\">%s</span>" long short))
+
 (defun site--back-button (&optional lane)
   "The way back, at the top of a lane or product page (owner, 2026-12-12): to the categories on
 the front page, and on a product page, with LANE, also to its lane's page (as the press site
-does).  Standard buttons, side by side."
-  (concat "<p class=\"back\"><a class=\"button\" href=\"/#categories\"><span aria-hidden=\"true\">←</span> Back to categories</a>"
+does).  Standard buttons in one row; on a phone the labels shorten so both fit side by side."
+  (concat "<p class=\"back\"><a class=\"button\" href=\"/#categories\">"
+          (site--back-label "Back to categories" "Categories") "</a>"
           (if lane
-              (format " <a class=\"button\" href=\"%s\"><span aria-hidden=\"true\">←</span> Back to %s</a>"
+              (format " <a class=\"button\" href=\"%s\">%s</a>"
                       (site--href (site--lane-path lane))
-                      (replace-regexp-in-string "\\`The " "the " (alist-get 'name lane) t))
+                      (site--back-label
+                       (concat "Back to " (replace-regexp-in-string "\\`The " "the " (alist-get 'name lane) t))
+                       (capitalize (alist-get 'slug lane))))
             "")
           "</p>"))
 
