@@ -186,7 +186,7 @@ function linkHeadings(root: ParentNode) {
 // A listing entry: a post's excerpt (and its featured picture, small).
 const entry = (route: string, e: Entry) => html`
     <li class="entry flow-root border-t border-t-ridge py-8 [&_p]:m-0 [&_p]:mb-3 [&_p]:text-bone">
-        ${thumb(e) ? html`<a class="float-right mb-2 ml-6 w-32 narrow:w-24" href=${address(route, e.slug)} tabindex="-1" aria-hidden="true"><img class="block aspect-[4/5] w-full bg-mesa object-cover" src=${e.featuredSrc ?? thumb(e)} srcset=${ifDefined(e.featuredSrcset)} sizes=${ifDefined(e.featuredSrcset ? '8rem' : undefined)} width=${ifDefined(e.featuredWidth)} height=${ifDefined(e.featuredHeight)} alt="" loading="lazy" decoding="async"></a>` : nothing}
+        ${thumb(e) ? html`<a class="float-right mb-2 ml-6 w-32 narrow:w-24" href=${address(route, e.slug)} tabindex="-1" aria-hidden="true"><img class="block aspect-[4/5] h-auto w-full bg-mesa object-cover" src=${e.featuredSrc ?? thumb(e)} srcset=${ifDefined(e.featuredSrcset)} sizes=${ifDefined(e.featuredSrcset ? '8rem' : undefined)} width=${ifDefined(e.featuredWidth)} height=${ifDefined(e.featuredHeight)} alt="" loading="lazy" decoding="async"></a>` : nothing}
         ${dated(e, 'text-[.875rem]')}
         <h2 class="mx-0 mt-1 mb-2 font-display text-[1.375rem] leading-[1.25] font-normal"><a class=${TITLE_LINK} href=${address(route, e.slug)}>${e.title}</a></h2>
         ${unsafeHTML(e.excerpt)}
