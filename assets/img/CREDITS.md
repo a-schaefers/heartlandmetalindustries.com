@@ -29,6 +29,7 @@ No text, no lettering, no logos, no flags, no people's faces."
 | `fire-pit-*` | Reference: the fire pit's two renders (2026-12-13). Eight flat brushed 304 stainless panels bolted at outward corner flanges on four channel legs, a slotted grate with a wood fire; a Georgia gravel patio at dusk with live oaks and Adirondack chairs (2K, 3:2; second of three: one had no front panel, one had two fire levels). |
 | `raised-bed-*` | Reference: the bed's two renders (2026-12-13). A bottomless 4 x 2 x 1 ft bed of textured black panels with outside corner angles and splices, planted with tomatoes, peppers, basil and marigolds, pine straw around it, a fence and azaleas behind (2K, 3:2; first of three). |
 | `griddle-caddy-lite-*` | Reference: the lite caddy's two renders (2026-12-13). One open bare aluminum tub clamped to a griddle's side shelf with C-clamps, a magnetic bar with a spatula and a scraper, three squeeze bottles; a Georgia patio in late afternoon (2K, 3:2; second of three: one had words on the bottles). |
+| `fire-pit-lite-*`, `plant-stand-lite-*`, `raised-bed-lite-*`, `trellis-lite-*`, `shoe-rack-lite-*`, `drill-stand-lite*`, `wall-flagship-studio-*`, `wall-lite-studio-*` | From the private repository's image passes (nano-banana-pro, each made from the design's own render and checked there against its spec). |
 
 The pictures beside the blog posts (`content/blog/`) are the same kind: `drill-stand-scene-*` are three
 concept pictures made from the stand's render, `drill-stand-render-*` are the private repository's four

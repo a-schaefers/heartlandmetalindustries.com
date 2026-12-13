@@ -8,6 +8,8 @@
 #+RENDER: render-wall-flagship
 #+RENDER_ALT: Design render of the four trays on a wall: eight drills hanging handle-down from the top deck, a charger shelf with a strip plate, an open shelf and a hook rail
 #+RENDER_NOTE: Design render
+#+MORE: render-wall-flagship-front|Design render of the station from the front: the drill deck, charger shelf, open shelf and hook rail
+#+MORE: wall-flagship-studio|The four black trays on a white wall with eight drills hanging from the deck, a power strip on the charger shelf and S-hooks on the rail
 #+STATUS: Pre-production concept. Not yet built, tested or available.
 
 A garage wall is where cordless tools end up scattered. This station gives every drill a slot, every charger a shelf and every small tool a hook, in steel heavy enough that it is easy to trust.

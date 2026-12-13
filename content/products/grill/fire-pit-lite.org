@@ -1,0 +1,25 @@
+#+TITLE: Octagon fire pit, lite
+#+STAGE: In design
+#+ORDER: 4
+#+SUMMARY: The octagon fire pit made smaller and plainer, in bare steel, with the fire on a floor plate.
+#+DESCRIPTION: A smaller flat-pack octagonal fire pit in bare steel: eight wall panels, four legs and a floor plate that bolt together. A pre-production concept.
+#+PIC: fire-pit-lite
+#+PIC_ALT: A bare steel octagonal fire pit with a wood fire burning, standing on a circle of brick pavers in a backyard
+#+RENDER: render-fire-pit-lite
+#+RENDER_ALT: Design render of the lite fire pit: eight flat steel panels joined at outward corner flanges, on four legs
+#+RENDER_NOTE: Design render
+#+MORE: render-fire-pit-lite-top|Design render from above: the octagon of eight panels with the corner flanges standing outward
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+The same octagon as the stainless pit, smaller and plainer: eight bare steel panels with their corner flanges bolted back to back, four legs, and a solid floor plate that the fire sits on. It has no grate and no ash pan.
+
+The steel is deburred and left uncoated, and it is never galvanized, because zinc doesn't belong in a fire.
+
+* Facts
+- Size :: 32 in across the flats, 34.6 in across the corners, 16 in tall
+- Fire floor :: The floor plate sits about 6.2 in above the ground
+- Steel :: 0.074 in mild steel, laser cut, bent and deburred, uncoated
+- Parts :: Eight identical wall panels, four legs and a floor plate
+- Hardware :: 40 stainless 1/4-20 bolts
+- Weight :: About 52 lb of steel, computed from the drawings
+- Planned origin :: Laser cut and bent in the USA. The bolts are bought parts

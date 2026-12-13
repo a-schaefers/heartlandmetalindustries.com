@@ -1,0 +1,23 @@
+#+TITLE: Pot trellis, lite
+#+STAGE: In design
+#+ORDER: 6
+#+SUMMARY: A smaller one-piece trellis in bare aluminum, for pots 8 in across or larger.
+#+DESCRIPTION: A smaller one-piece pot trellis in bare aluminum: an arched fan of diamond lattice with its own folded stake. A pre-production concept.
+#+PIC: trellis-lite
+#+PIC_ALT: A bare aluminum lattice trellis in a terracotta pot with a climbing pothos, on a wooden windowsill
+#+RENDER: render-trellis-lite
+#+RENDER_ALT: Design render of the lite trellis: a narrow arched fan of diamond openings standing in a pot
+#+RENDER_NOTE: Design render
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+The pot trellis made smaller and left bare: one piece of deburred aluminum, an arched fan of diamonds whose edges fold into its own stake.
+
+* Facts
+- Size :: 8 in wide and 24 in tall, about 19 in of it above the soil
+- Lattice :: 26 diamond openings in an arched fan
+- Stake :: The folded edges form one channel that goes 5 in into the pot
+- Fits :: Pots 8 in across or larger
+- Material :: 0.063 in 5052 aluminum, laser cut, bent and deburred, uncoated
+- Hardware :: None. One part, nothing to assemble
+- Weight :: About 0.75 lb, computed from the drawings
+- Planned origin :: Laser cut and bent in the USA

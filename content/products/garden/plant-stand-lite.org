@@ -1,0 +1,22 @@
+#+TITLE: Corner plant shelf, lite
+#+STAGE: In design
+#+ORDER: 4
+#+SUMMARY: The corner plant shelf cut down to three shelves, in bare aluminum.
+#+DESCRIPTION: A lighter corner plant shelf in bare aluminum: three shelves with a raised front lip on three angle posts. A pre-production concept.
+#+PIC: plant-stand-lite
+#+PIC_ALT: A bare aluminum corner shelf with three tiers of succulents in terracotta and white pots, in the corner of a white room
+#+RENDER: render-plant-stand-lite
+#+RENDER_ALT: Design render of the lite corner shelf: three shelves on three posts in a corner, with pots on each shelf
+#+RENDER_NOTE: Design render
+#+MORE: render-plant-stand-lite-empty|Design render of the empty lite shelf: three shelves with faceted fronts and lips, on three angle posts
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+The corner plant shelf with three shelves instead of four, on shorter 24 in posts, in bare aluminum with the edges deburred and no coating. The shelves keep the faceted front and the lip that stops a pot from sliding off.
+
+* Facts
+- Shelves :: Three, with a raised lip on the front
+- Posts :: Three identical aluminum angles, 24 in tall
+- Material :: 0.063 in 5052 aluminum, laser cut, bent and deburred, uncoated
+- Hardware :: 24 stainless bolts, two at every joint, rubber end caps and an anti-tip wall strap
+- Weight :: About 4.2 lb, computed from the drawings
+- Planned origin :: Laser cut and bent in the USA

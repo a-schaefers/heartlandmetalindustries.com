@@ -1,0 +1,22 @@
+#+TITLE: Shoe rack, lite
+#+STAGE: In design
+#+ORDER: 5
+#+SUMMARY: A wider three-tier shoe rack in bare aluminum.
+#+DESCRIPTION: A wider three-tier shoe rack in bare, deburred aluminum: slotted shelves with heel stops between two side panels. A pre-production concept.
+#+PIC: shoe-rack-lite
+#+PIC_ALT: A bare aluminum three-tier shoe rack by a doorway holding sneakers, dress shoes and boots
+#+RENDER: render-shoe-rack-lite
+#+RENDER_ALT: Design render of the lite shoe rack: three slotted shelves between two side panels with windows
+#+RENDER_NOTE: Design render
+#+MORE: render-shoe-rack-lite-shoes|Design render of the lite rack with shoe boxes on all three shelves
+#+STATUS: Pre-production concept. Not yet built, tested or available.
+
+The shoe rack made a little wider and left bare: deburred aluminum with no coating. The three slotted shelves keep their heel stops at the back.
+
+* Facts
+- Size :: 36.1 in wide, 13 in deep
+- Shelves :: Three, 7 in apart
+- Holds :: About 12 pairs of men's or 15 pairs of women's shoes
+- Material :: 0.063 in 5052 aluminum, laser cut, bent and deburred, uncoated
+- Weight :: About 12 lb, computed from the drawings
+- Planned origin :: Laser cut and bent in the USA
