@@ -232,21 +232,18 @@
   .card-body h3 { @apply m-0 mb-2 text-[1.25rem] leading-[1.25]; }
   .card-body h3 a { @apply text-sand no-underline hover:text-turq; }
   .card-body p { @apply m-0 text-base leading-[1.5] text-dust; }
-  /* Pointing at a card turns the porch light up a little (owner, 2026-12-12): the surface steps
-     one shade lighter, the edge picks up a quiet cream hairline and the photograph brightens.
-     No glow and no coloured shadow: the card keeps its own lane colour on its top edge. */
-  .lane-card, .card { transition: background-color .2s ease, border-color .2s ease; }
-  .lane-card img, .card-media img { transition: filter .25s ease; }
+  /* Pointing at a card turns the porch light up a little (owner, 2026-12-12), on the words and not the
+     picture: the text panel under the photo steps one shade lighter and its title takes the lane colour.
+     The photograph, the card's edge and its lane-coloured top never change. */
+  .lane-card-body, .card-body { transition: background-color .2s ease; }
   @media (hover: hover) {
-    .lane-card:hover, .card:hover, .lane-card:focus-visible, .card:focus-within {
-      background-color: color-mix(in srgb, var(--color-mesa) 94%, var(--color-sand));
-      border-inline-color: color-mix(in srgb, var(--color-sand) 24%, transparent);
-      border-bottom-color: color-mix(in srgb, var(--color-sand) 24%, transparent);
+    .lane-card:hover .lane-card-body, .card:hover .card-body, .lane-card:focus-visible .lane-card-body, .card:focus-within .card-body {
+      background-color: color-mix(in srgb, var(--color-mesa) 90%, var(--color-sand));
     }
-    .lane-card:hover img, .card:hover .card-media img { filter: brightness(1.08); }
+    .card:hover .card-body h3 a { color: var(--accent); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .lane-card, .card, .lane-card img, .card-media img { transition: none; }
+    .lane-card-body, .card-body { transition: none; }
   }
   section.lane { @apply mt-16 border-t border-ridge pt-8; }
   section.lane > h2 { @apply m-0 mb-2 text-[clamp(1.75rem,5vw,2.5rem)] leading-[1.1]; }
