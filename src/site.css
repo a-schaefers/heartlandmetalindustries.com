@@ -192,9 +192,9 @@
   .nudge p { @apply m-0 text-[1.25rem]; }
   .button { @apply inline-block rounded-[4px] bg-turq px-6 py-3 text-base font-semibold text-sky no-underline; }
   .button:hover { @apply bg-surf text-sky; }
-  /* The big way back to the front page's categories, on every lane and product page. */
-  .back { @apply my-6; }
-  .button-back { @apply flex w-full items-center justify-center gap-3 rounded-[8px] px-8 py-5 text-[1.375rem] leading-tight min-[40rem]:inline-flex min-[40rem]:w-auto; }
+  /* The way back to the front page's categories, at the top of every lane and product page: the
+     same .button as every other button. */
+  .back { @apply mt-4 mb-6; }
 
   /* ---- About: the portrait and the owner's own words */
   .about { @apply grid items-start gap-8 min-[40rem]:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]; }

@@ -572,7 +572,7 @@ tagged :noexport: are switched off; removing the tag switches one back on."
 
 (defun site--back-button ()
   "The big button that goes back to the categories on the front page (owner, 2026-12-12)."
-  "<p class=\"back\"><a class=\"button button-back\" href=\"/#categories\"><span aria-hidden=\"true\">←</span> Back to categories</a></p>")
+  "<p class=\"back\"><a class=\"button\" href=\"/#categories\"><span aria-hidden=\"true\">←</span> Back to categories</a></p>")
 
 (defun site--item-card (item lane)
   "ITEM's card: its picture, stage, name and summary; a link to its page when it has one."
@@ -614,8 +614,7 @@ tagged :noexport: are switched off; removing the tag switches one back on."
                        (format "<figure class=\"banner\">%s</figure>"
                                (site--img (site--pic (alist-get 'pic lane) (alist-get 'alt lane)) nil "(min-width: 72rem) 72rem, 100vw" t))
                        (format "<p>%s</p>" (site--attr (alist-get 'intro lane)))
-                       (site--working-and-ideas items lane)
-                       (site--back-button))))))
+                       (site--working-and-ideas items lane))))))
 
 (defun site--item-view (item lane index)
   "The page of ITEM (a design with facts, in LANE)."
@@ -644,8 +643,7 @@ tagged :noexport: are switched off; removing the tag switches one back on."
                        (if (string-empty-p (alist-get 'status item)) ""
                          (format "<p class=\"product-status\">%s</p>" (site--attr (alist-get 'status item))))
                        (if story (format "<p class=\"story\"><a href=\"/blog/%s/\">Read the story</a></p>" story) "")
-                       "<p class=\"cta\"><a href=\"/contact/\">Tell me what you think</a></p>"
-                       (site--back-button))))))
+                       "<p class=\"cta\"><a href=\"/contact/\">Tell me what you think</a></p>")))))
 
 (defun site--index-view (index lanes lane-items)
   "The Products page: each lane a section of its own (src/app.ts fades the page's accent

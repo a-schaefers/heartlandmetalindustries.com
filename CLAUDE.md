@@ -213,8 +213,9 @@ unsupported claims). State between passes: `~/.cache/heartland-site-watch/last-s
   and the video fades out. It starts on the visitor's first move, or six seconds after the load, and pauses when
   off screen. `/?hero=debug` starts it at once and prints what it decides to the console. A new loop gets a
   new directory (`hero-v4`): `/video/*` is cached for good.
-- Every lane and product page has a big "Back to categories" button (top and bottom) that goes to the front
-  page's categories (`/#categories`, the lane cards). Keep it when adding page types.
+- Every lane and product page has a "Back to categories" button at the top only (never at the bottom), the
+  same `.button` size as every other button, that goes to the front page's categories (`/#categories`, the
+  lane cards). Keep it when adding page types.
 
 ## Performance (owner, 2026-12-12: Lighthouse 99 or more everywhere)
 
