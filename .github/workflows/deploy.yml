@@ -87,3 +87,26 @@ jobs:
         run: scripts/deploy-worker.sh contact-worker heartlandmetalindustries-contact
       - name: Smoke test
         run: sh scripts/smoke.sh
+
+  # After a deploy, Cloudflare's edge cache for the zone is emptied (as ../merecatholicity.com does), so
+  # nothing from before it is served stale. Workers Static Assets serves each deploy's own files, so this
+  # is a safety net rather than a need. Its own job: the token reaches nothing else, a failure here (say the
+  # token lost its Cache Purge permission) shows red without undoing the deploy. The token goes to curl on
+  # stdin (never in an argument), is masked by Actions and is never echoed.
+  purge:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - name: Purge Cloudflare's cache
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ZONE: ${{ vars.CLOUDFLARE_ZONE_ID }}
+        run: |
+          set -eu
+          if [ -z "$ZONE" ]; then echo "::error::CLOUDFLARE_ZONE_ID is not set: nothing purged"; exit 1; fi
+          answer=$(printf 'header = "Authorization: Bearer %s"\n' "$TOKEN" | curl -sS -K - -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE/purge_cache" \
+            -H 'Content-Type: application/json' --data '{"purge_everything":true}')
+          printf '%s' "$answer" | grep -q '"success":true' || { echo "::error::purge failed: $answer"; exit 1; }
+          echo "purged the zone's cache"

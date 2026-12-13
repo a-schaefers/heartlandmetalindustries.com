@@ -1,0 +1,50 @@
+# A button that empties Cloudflare's cache of the whole heartlandmetalindustries.com zone, or only of a host,
+# without a deploy (as ../adamschaefers.com and ../merecatholicity.com have). deploy.yml already purges after
+# every deploy; this is for a file served stale that should not be. It runs in the `production` environment, on
+# main only, with CLOUDFLARE_API_TOKEN (which needs the Zone > Cache Purge permission on this zone), and
+# fails loudly without it. Nothing from the repository runs: no checkout. The token goes to curl on stdin,
+# never in an argument, and is never echoed.
+
+name: purge cache
+
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: "Purge only this host (for example www.heartlandmetalindustries.com); empty purges the whole zone"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: purge-cache
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - name: Purge
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ZONE: ${{ vars.CLOUDFLARE_ZONE_ID }}
+          HOST: ${{ inputs.host }}
+        run: |
+          set -eu
+          if [ -z "$TOKEN" ]; then echo "::error::CLOUDFLARE_API_TOKEN is not set in the production environment: nothing purged"; exit 1; fi
+          if [ -z "$ZONE" ]; then echo "::error::CLOUDFLARE_ZONE_ID is not set: nothing purged"; exit 1; fi
+          case "$HOST" in
+            "") body='{"purge_everything":true}' ;;
+            *[!a-zA-Z0-9.-]*) echo "::error::not a host name"; exit 1 ;;
+            *) body=$(printf '{"hosts":["%s"]}' "$HOST") ;;
+          esac
+          echo "purging $body"
+          answer=$(printf 'header = "Authorization: Bearer %s"\n' "$TOKEN" | curl -sS -K - -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE/purge_cache" \
+            -H 'Content-Type: application/json' --data "$body")
+          printf '%s' "$answer" | grep -q '"success":true' || { echo "::error::purge failed: $answer"; exit 1; }
+          echo "purged"
