@@ -27,7 +27,7 @@ No text, no lettering, no logos, no flags, no people's faces."
 | `idea-trellis-*` | A tall arched black steel garden trellis with climbing roses and green beans, a brick path, azaleas, a magnolia, golden hour mist. |
 | `idea-raised-bed-*` | A flat-pack black steel raised bed with clean bent corners, planted with tomatoes, peppers and herbs, beside a wooden fence. |
 | `idea-plant-stand-*` | A slim black steel multi-tier plant stand on a screened Southern porch holding ferns, herbs and a flowering begonia. |
-| `strip-*` | A wide flat layered cut-paper silhouette in a dusk palette (night teal, cream, gold and coral): a live oak with moss, a raised bed with an arched trellis, a smoker with a curl of smoke, a small garage with its door up and a warm light, string lights, a second oak, tall grass. Cropped from a 16:9 image to a strip (second of three). |
+| `strip-*` | Replaced 2026-12-12 (the first version was a flat illustration; the owner wanted a photograph like the hero). A wide photographic strip at dusk: a live oak with moss, a steel raised bed with an arched trellis, a smoker with a ribbon of smoke, a detached garage with its door up and a lit workbench, string lights, a second oak and tall grass. Generated 16:9 with a calm blurred band above and below the sharp middle, then cropped to the sharp band (second of three). |
 
 The pictures beside the blog posts (`content/blog/`) are the same kind: `drill-stand-scene-*` are three
 concept pictures made from the stand's render, `drill-stand-render-*` are the private repository's four
