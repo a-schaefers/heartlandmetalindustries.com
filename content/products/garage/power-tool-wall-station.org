@@ -25,4 +25,4 @@ Each tray is mounted on its own, with no uprights and no shared bracket, so one 
 - Mounting :: Each tray lags to wood studs. Slots reach studs 5 to 27 in apart, so 16 in and 24 in spacing both work
 - In the kit :: 16 lag screws plus 4 spares, and a printed full-size stud ladder
 - Weight :: About 45 lb of steel, computed from the drawings
-- Planned origin :: Laser cut and bent in the USA. We are confirming where the powder coating is done before we say more
+- Planned origin :: Laser cut and bent in the USA. I'm confirming where the powder coating is done before I say more

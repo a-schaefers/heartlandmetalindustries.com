@@ -155,7 +155,6 @@
   .hero-copy { @apply relative z-1 mx-auto w-full max-w-[72rem] px-5 pb-[clamp(32px,6vw,72px)]; }
   .hero h1 { @apply m-0 max-w-[7.4em] text-[clamp(2.6rem,9vw,5.6rem)] leading-none; }
   .hero-copy p { @apply mt-4 mb-0 max-w-[34rem] text-[clamp(1.125rem,2.4vw,1.375rem)] leading-[1.5] text-sand; }
-  .plaque { @apply mt-6 inline-block rounded-[4px] bg-turq px-4 py-2 text-base font-semibold text-sky; }
   .home-lanes { @apply mx-auto grid max-w-[72rem] grid-cols-[repeat(auto-fit,minmax(16rem,1fr))] gap-6 px-5 pt-[clamp(48px,8vw,96px)]; }
   .lane-card { @apply block overflow-hidden rounded-[8px] border border-ridge bg-mesa text-sand no-underline; border-top: 4px solid var(--accent); }
   .lane-card:hover { @apply text-sand; }
@@ -165,7 +164,10 @@
   .lane-card-body span { @apply text-[1rem] text-dust; }
   .lane-card:hover strong { color: var(--accent); }
   .promise { @apply mx-auto max-w-[72rem] px-5 pt-[clamp(56px,9vw,112px)]; }
-  .promise-line { @apply m-0 max-w-[44rem] border-t-4 border-turq pt-6 font-display text-[clamp(1.5rem,4vw,2.25rem)] leading-[1.25]; text-wrap: balance; }
+  .promise-inner { @apply flex max-w-[52rem] flex-col gap-5 border-t-4 border-turq pt-6 min-[40rem]:flex-row min-[40rem]:items-center min-[40rem]:gap-8; }
+  /* The one flag on the site, beside the one statement it is true of (owner, 2026-12-12). */
+  .flag { @apply block h-auto w-[84px] flex-none rounded-[2px] min-[40rem]:w-[120px]; aspect-ratio: 190 / 100; }
+  .promise-line { @apply m-0 max-w-[44rem] font-display text-[clamp(1.5rem,4vw,2.25rem)] leading-[1.25]; text-wrap: balance; }
   .promise-note { @apply mt-4 mb-0 max-w-[34rem] text-base text-dust; }
   .nudge { @apply mx-auto flex max-w-[72rem] flex-wrap items-center gap-x-6 gap-y-4 px-5 pt-[clamp(48px,7vw,80px)]; }
   .nudge p { @apply m-0 text-[1.25rem]; }

@@ -123,6 +123,20 @@ from Lérins America, the American shelf of `../merecatholicity.com` (`press/src
 Network's rules (`../a-new-organization/CLAUDE.md`, "Brand, tone"): serious, adult, understated, plain
 active sentences, no hype or slogans, no filler. Say what a thing is made of, how, and where.
 
+- **One person, first person (owner, 2026-12-12):** the site is one person's. Write "I", "me" and "my"
+  everywhere ("I'm working on it", "Write to me", "I have my parts made in the United States wherever I
+  can"). Never "we", "us" or "our": it would be a lie. Blog posts are already first person. Buttons and
+  headings follow the same rule.
+- **Do not keep saying nothing is for sale (owner, 2026-12-12):** the work moves fast and the site talks about
+  designs and products in progress. No "nothing is for sale", "not built yet" or "coming soon" in About,
+  Privacy and terms, the home page, lane intros, descriptions, kickers or cards (it also costs search
+  ranking). The honest status belongs only on a specific product's page (its `#+STATUS:` line and its
+  stage chip), where it stays. Never claim a product is available, though.
+- **The one flag (owner, 2026-12-12):** a United States flag (inline SVG, accurate stripes and fifty stars)
+  sits beside the promise line on the home page and nowhere else. It goes with that exact statement. Keep
+  every other origin claim process-only as above, and do not put the flag on product pages, cards or pictures.
+- **No "Coming soon" labels** (owner, 2026-12-12): not on the hero, not in a card's kicker. Say what is true.
+- **Buttons:** one style, the 4px gold `.button` (the contact form's Send included). No pills.
 - **Made in America, said exactly:** the company makes as much as it can in the USA, and the site may say
   so, but only in process-only wording that is true of that product ("Laser cut and bent in the USA", or
   "Laser cut, bent and powder coated in the USA"), and for a product that is not built yet only as

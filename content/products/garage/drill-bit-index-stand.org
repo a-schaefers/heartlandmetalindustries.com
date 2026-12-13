@@ -11,7 +11,7 @@
 #+STATUS: Design finished and paused. Not built, tested or available.
 #+STORY: 2026-12-12-the-over-built-drill-bit-stand
 
-The stand is finished on paper and set aside for now. We would rather get the wall stations right first.
+The stand is finished on paper and set aside for now. I'd rather get the wall stations right first.
 
 It holds fractional bits only, 1/16 in to 1/2 in by 64ths. It is not for number, letter or metric bits.
 

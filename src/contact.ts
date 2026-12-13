@@ -49,12 +49,12 @@ const FORM_HTML = `
     <textarea class="${FIELD} min-h-36 resize-y" id="cf-message" name="message" maxlength="5000" rows="6" required></textarea></div>
   <input class="${FIELD} absolute -left-[9999px]" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="cf-turnstile col-span-full"></div>
-  <button class="cursor-pointer [justify-self:start] rounded-full border-0 bg-turq px-8 py-3 font-semibold text-sky hover:bg-surf disabled:cursor-progress disabled:opacity-60" type="submit">Send</button>
+  <button class="button cursor-pointer [justify-self:start] border-0 disabled:cursor-progress disabled:opacity-60" type="submit">Send</button>
   <p id="contact-status" class="col-span-full m-0 text-dust empty:hidden" role="status"></p>
 </form>
 <div class="${SENT_CARD}" tabindex="-1" hidden>
   ${SENT_CHECK}
-  <div><p class="${SENT_TITLE}">Sent. Thank you</p><p class="${SENT_NOTE}">We will reply by email.</p></div>
+  <div><p class="${SENT_TITLE}">Sent. Thank you</p><p class="${SENT_NOTE}">I will reply by email.</p></div>
 </div>
 </div>`;
 
