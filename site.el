@@ -1171,11 +1171,10 @@ THEME (a lane's, or none) on <html>, framed for the page at PATH (`site--frame')
             class file w height alt)))
 
 (defun site--nav ()
-  "The header: the three-band bar, the name as a link home and the menu, static HTML on
+  "The header: the name as a link home and the menu, static HTML on
 every page (there before the script runs, and crawlers read it).  src/app.ts marks the
 open tab (aria-current), and `site--frame' marks it first for a page that has one."
-  (concat "<div class=\"bands\" aria-hidden=\"true\"></div>"
-          "<nav id=\"site-nav\" class=\"site-nav\" aria-label=\"Main\">"
+  (concat "<nav id=\"site-nav\" class=\"site-nav\" aria-label=\"Main\">"
           (format "<a class=\"brand\" href=\"/\" data-route=\"home\">%s</a>" (site--logo-img "logo/lockup-horizontal.svg" "brand-logo" 52 site-name))
           "<div class=\"site-tabs\">"
           (mapconcat (pcase-lambda (`(,route ,href ,label))
