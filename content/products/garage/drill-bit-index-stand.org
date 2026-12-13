@@ -7,7 +7,7 @@
 #+PIC_ALT: A stainless steel stand on a wooden workbench holding twenty-nine drill bits upright in two rows, tallest to shortest
 #+RENDER: render-drill-stand
 #+RENDER_ALT: Design render of the stand: a low hat-shaped base with two staggered rows of drill bits, tallest at one end
-#+RENDER_NOTE: Design render. The bits are illustrative and the colours are not the stainless finish.
+#+RENDER_NOTE: Design render
 #+STATUS: Design finished and paused. Not built, tested or available.
 #+STORY: 2026-12-12-the-over-built-drill-bit-stand
 
