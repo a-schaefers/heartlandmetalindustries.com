@@ -22,6 +22,16 @@ supplier quotes and costs, margins and unit economics, business research (demand
 candidates, evidence), the `docs/` playbooks, owner to-dos and anything about accounts or spending.
 Never commit secrets or API tokens.
 
+## Source of truth (owner, 2026-12-12)
+
+The site is a best effort that gets corrected as the business grows. **The authoritative facts about
+products, prices, specs, origin wording and what exists come from `../domestic_product_manufacturing`
+and change as that repo grows.** When the two disagree, the private repo wins: fix this site to match,
+and drop or soften anything on the site that the private repo no longer supports. Placeholder copy
+(the "On the list" lane notes, the scene descriptions) is not a record of fact and is to be replaced
+as real products arrive. Before publishing a product page, read that product's `spec.md`,
+`decisions.md` and `README.md` there.
+
 ## Look and voice (owner, 2026-12-12)
 
 The site is Americana, imagined from the Deep South (Florida, Georgia): the women want things for their
@@ -30,8 +40,8 @@ look is warm, proud and plain-spoken.
 
 - **Look:** take the colours from Lérins America, the American shelf of `../merecatholicity.com`
   (`press/src/press.css`, the `data-theme="america"` block): the palette of Frederic Church's *Our Banner
-  in the Sky*, with teal, cream, coral and gold. Serif type, banded stripes, restrained stars, light and
-  dark mode. Re-read that shelf for the mood before adding pages.
+  in the Sky*, with teal, cream, coral and gold. One dark "evening on the porch" theme, Bevan (a heavy sign-painter slab) for headlines and Libre
+  Franklin for text, a thin teal, cream and coral band at the top, and full-bleed photographs doing the work. Re-read that shelf for the mood before adding pages.
 - **Voice:** take it from the Pineroot Network's rules (`../a-new-organization/CLAUDE.md`, "Brand, tone"):
   serious, adult, understated, plain active sentences, no hype or slogans, no filler. Say what a thing is
   made of, how, and where.
@@ -71,8 +81,8 @@ into this repo.
   facts (for example "Laser cut and bent in the USA") and only once it is true.
 - Prices, specs and claims on the site must match the private repo's records (recommended retail price
   is fine to publish; cost and margin figures are not); do not invent figures.
-- Make pages responsive and readable in light and dark mode, with no external scripts or trackers
-  unless the owner asks.
+- Make pages responsive down to phone width, keep text readable and focus visible, and use no external
+  scripts, trackers or hosted fonts (fonts are self-hosted in `fonts/`) unless the owner asks.
 
 ## Hosting
 

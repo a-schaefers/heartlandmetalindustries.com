@@ -4,55 +4,130 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Heartland Metal Industries</title>
-  <meta name="description" content="Heartland Metal Industries: plain, sturdy metal things for the garden, the grill and the garage. Coming soon.">
+  <meta name="description" content="Heartland Metal Industries: metal things for the garden, the grill and the garage. Coming soon.">
+  <meta name="theme-color" content="#0d1f21">
+  <meta property="og:title" content="Heartland Metal Industries">
+  <meta property="og:description" content="Metal things for the garden, the grill and the garage. Coming soon.">
+  <meta property="og:image" content="https://heartlandmetalindustries.com/img/hero.webp">
+  <link rel="preload" href="fonts/Bevan-400.woff2" as="font" type="font/woff2" crossorigin>
   <style>
-    /* Americana, after the colours of Church's "Our Banner in the Sky": teal, cream, coral and gold. */
+    @font-face { font-family: "Bevan"; font-weight: 400; font-display: swap; src: url("fonts/Bevan-400.woff2") format("woff2"); }
+    @font-face { font-family: "Libre Franklin"; font-weight: 400 600; font-display: swap; src: url("fonts/LibreFranklin-400.woff2") format("woff2"); }
+
+    /* One evening theme: the teal, cream, coral and gold of Church's "Our Banner in the Sky",
+       dimmed to porch-light after sundown. */
     :root {
-      --bg: #f6ecdf; --card: #fbf5ec; --ink: #2a1f1a; --muted: #5d4f46;
-      --teal: #2f6f73; --coral: #b4472a; --gold: #c8962f; --line: #dcc9b4;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #14201f; --card: #1b2b2a; --ink: #efdccb; --muted: #b9ae9f;
-        --teal: #6fb3b6; --coral: #e8835f; --gold: #e9b65a; --line: #2f4543;
-      }
+      --night: #0d1f21; --deep: #091719; --cream: #f1e3cf; --muted: #b3beb6;
+      --gold: #e9b65a; --coral: #de7856; --teal: #3f8f93; --line: #28403f;
+      color-scheme: dark;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0; background: var(--bg); color: var(--ink);
-      font: 18px/1.6 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    html { background: var(--night); }
+    body { margin: 0; color: var(--cream); background: var(--night);
+      font: 400 1.125rem/1.65 "Libre Franklin", system-ui, sans-serif; }
+    img { display: block; max-width: 100%; }
+
+    .bands { height: 12px; background: linear-gradient(var(--teal) 0 4px, var(--cream) 4px 8px, var(--coral) 8px 12px); }
+
+    /* Hero: the photograph is the page. */
+    .hero { position: relative; min-height: min(92svh, 62rem); display: grid; align-items: end; overflow: hidden; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+    .hero::after { content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--night) 4%, rgba(13,31,33,.86) 38%, rgba(13,31,33,0) 70%); }
+    .hero-copy { position: relative; z-index: 1; width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 20px clamp(2rem, 6vw, 4.5rem); }
+    h1 { margin: 0; font: 400 clamp(2.6rem, 9.5vw, 6.6rem)/.98 "Bevan", Georgia, serif; letter-spacing: -.005em; text-wrap: balance; }
+    .hero-copy p { margin: 1.1rem 0 0; max-width: 34rem; font-size: clamp(1.1rem, 2.4vw, 1.4rem); line-height: 1.5; color: var(--cream); }
+    .plaque { display: inline-block; margin-top: 1.6rem; padding: .45rem 1rem; background: var(--gold); color: var(--deep);
+      font-weight: 600; font-size: 1rem; border-radius: 2px; }
+
+    /* The three lanes. */
+    .lanes { max-width: 72rem; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) 20px 0; display: grid; gap: clamp(3rem, 8vw, 6.5rem); }
+    .lane { display: grid; gap: 1.5rem 3rem; align-items: center; }
+    .lane figure { margin: 0; }
+    .lane img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+    .lane figcaption { margin-top: .5rem; font-size: .85rem; color: var(--muted); }
+    h2 { margin: 0 0 .6rem; font: 400 clamp(1.9rem, 5vw, 2.9rem)/1.08 "Bevan", Georgia, serif; }
+    .lane p { margin: 0 0 .9rem; max-width: 32rem; color: var(--cream); }
+    .lane .state { margin: 0; color: var(--gold); font-weight: 600; font-size: 1rem; }
+    @media (min-width: 52rem) {
+      .lane { grid-template-columns: 7fr 5fr; }
+      .lane:nth-child(even) { grid-template-columns: 5fr 7fr; }
+      .lane:nth-child(even) figure { order: 2; }
     }
-    .bands { height: 18px; background: linear-gradient(var(--teal) 0 6px, var(--bg) 6px 12px, var(--coral) 12px 18px); }
-    main { max-width: 44rem; margin: 0 auto; padding: 3rem 16px 2rem; }
-    header { text-align: center; }
-    h1 { margin: 0; font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.15; letter-spacing: .02em; }
-    .stars { margin: .75rem 0; color: var(--gold); letter-spacing: .6em; font-size: 1rem; }
-    .lede { margin: 0 auto; max-width: 30rem; color: var(--muted); font-size: 1.15rem; }
-    .grid { display: grid; gap: 16px; margin: 2.5rem 0 2rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
-    .card { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--coral); padding: 1.1rem 1.2rem; }
-    .card:nth-child(2) { border-top-color: var(--gold); }
-    .card:nth-child(3) { border-top-color: var(--teal); }
-    .card h2 { margin: 0 0 .35rem; font-size: 1.15rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 1rem; }
-    .soon { text-align: center; font-weight: bold; color: var(--coral); letter-spacing: .08em; text-transform: uppercase; font-size: .95rem; }
-    footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 1.5rem 16px 2.5rem; }
+
+    /* The promise. */
+    .promise { max-width: 72rem; margin: clamp(3.5rem, 9vw, 7rem) auto 0; padding: 0 20px; }
+    .promise div { border-top: 4px solid var(--coral); padding-top: 1.6rem; max-width: 44rem; }
+    .promise p { margin: 0; font: 400 clamp(1.5rem, 4vw, 2.3rem)/1.25 "Bevan", Georgia, serif; text-wrap: balance; }
+    .promise small { display: block; margin-top: 1rem; font-size: 1rem; color: var(--muted); max-width: 34rem; }
+
+    footer { margin-top: clamp(3.5rem, 9vw, 7rem); background: var(--deep); }
+    footer div { max-width: 72rem; margin: 0 auto; padding: 1.6rem 20px 2rem; color: var(--muted); font-size: .95rem; }
   </style>
 </head>
 <body>
   <div class="bands" aria-hidden="true"></div>
-  <main>
-    <header>
+
+  <header class="hero">
+    <img src="img/hero.webp" srcset="img/hero-m.webp 1000w, img/hero.webp 2200w" sizes="100vw" width="2200" height="1228"
+         alt="A Southern backyard at golden hour under a live oak: a black steel smoker, a raised metal garden bed full of tomatoes and zinnias, and a garage with its workbench lit up inside.">
+    <div class="hero-copy">
       <h1>Heartland Metal Industries</h1>
-      <div class="stars" aria-hidden="true">&#9733; &#9733; &#9733;</div>
-      <p class="lede">Plain, sturdy metal things for the garden, the grill and the garage.</p>
-    </header>
-    <section class="grid" aria-label="What we are building">
-      <article class="card"><h2>For the garden</h2><p>Good-value pieces for the yard, the beds and the porch.</p></article>
-      <article class="card"><h2>For the grill</h2><p>Built for the cookout, the smoker and the tailgate.</p></article>
-      <article class="card"><h2>For the garage</h2><p>Over-built for the workbench and the wall, made to last.</p></article>
+      <p>Metal things for the garden, the grill and the garage.</p>
+      <span class="plaque">Coming soon</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="lanes">
+      <section class="lane">
+        <figure>
+          <img src="img/garden.webp" width="1400" height="1045" loading="lazy"
+               alt="A green steel raised garden bed with a tall trellis of morning glories, a galvanized watering can and a basket of tomatoes on a brick path.">
+          <figcaption>Imagined scene.</figcaption>
+        </figure>
+        <div>
+          <h2>The garden</h2>
+          <p>Beds, trellises and porch pieces that stand up to a wet Georgia summer, priced so you can fill the yard.</p>
+          <p class="state">On the list</p>
+        </div>
+      </section>
+
+      <section class="lane">
+        <figure>
+          <img src="img/grill.webp" width="1400" height="1045" loading="lazy"
+               alt="A heavy steel grill with ribs and corn over glowing coals, a utensil rack, and mason jars of sweet tea on a picnic table under string lights.">
+          <figcaption>Imagined scene.</figcaption>
+        </figure>
+        <div>
+          <h2>The grill</h2>
+          <p>Racks and rests for the cookout: heavy steel for the smoker, the fire pit and the tailgate.</p>
+          <p class="state">On the list</p>
+        </div>
+      </section>
+
+      <section class="lane">
+        <figure>
+          <img src="img/garage.webp" width="1400" height="1045" loading="lazy"
+               alt="A garage workshop in evening light: a wall-mounted steel tool station with drills and a drill bit stand over a wooden workbench.">
+          <figcaption>Imagined scene.</figcaption>
+        </figure>
+        <div>
+          <h2>The garage</h2>
+          <p>Over-built for the workbench and the wall, meant to outlast the tools it holds.</p>
+          <p class="state">First designs underway</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="promise">
+      <div>
+        <p>We have our parts made in the United States wherever we can.</p>
+        <small>When a product ships, we will say exactly which steps happen where.</small>
+      </div>
     </section>
-    <p class="soon">Coming soon</p>
   </main>
-  <footer>&copy; Heartland Metal Industries</footer>
+
+  <footer><div>&copy; Heartland Metal Industries</div></footer>
 </body>
 </html>

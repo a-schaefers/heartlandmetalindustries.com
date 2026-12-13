@@ -11,7 +11,8 @@ See `CLAUDE.md` for the exact rules.
 
 ## Look
 
-Americana, warm and plain-spoken: teal, cream, coral and gold, serif type, light and dark mode. Gardens,
+Americana, warm and plain-spoken: one dark evening theme in teal, cream, coral and gold, a heavy slab headline
+face and big photographs. Gardens,
 the grill and the garage. Details and the origin-wording rules are in `CLAUDE.md`.
 
 ## Images
@@ -21,7 +22,8 @@ Images are the private repo's accurate renders and photos, plus imagined picture
 
 ## Layout
 
-- `index.html` is the placeholder home page (plain HTML and CSS, no build step).
+- `index.html` is the placeholder home page (hero photo, the three lanes, the origin promise), plain HTML and CSS with no build step.
+- `img/` holds the optimised pictures and `fonts/` the self-hosted fonts (Bevan and Libre Franklin, both SIL OFL).
 - `CNAME` is the custom domain for GitHub Pages. Do not delete it.
 - `.nojekyll` turns off Jekyll processing, so files are served as they are.
 
