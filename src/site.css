@@ -279,7 +279,7 @@
     .slide-media { width: 100%; max-width: 440px; }
     .slide-wash::after { background: linear-gradient(180deg, rgb(13 31 33 / .22), rgb(13 31 33 / .84) 48%); }
     .slide-lead { margin-left: auto; margin-right: auto; }
-    .slide-actions { justify-content: center; }
+    .slide-actions { flex-direction: column; justify-content: center; }
   }
   @media (prefers-reduced-motion: reduce) {
     .featured-track { scroll-behavior: auto; }
